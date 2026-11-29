@@ -7,6 +7,7 @@ LeetCode 中文講解影片與 C++ 解答。
 
 | 題目 | 難度 | 影片 |
 |---|---|---|
+| 2076. Process Restricted Friend Requests 含限制的好友請求 | Hard | [觀看](https://www.youtube.com/watch?v=UkBAfWAsoIU) |
 | 3947. Maximum Number of Items From Sale II 特賣會最多能拿幾件 II | Medium | [觀看](https://www.youtube.com/watch?v=tneyBBER7Dk) |
 | 3946. Maximum Number of Items From Sale I 特賣會最多能拿幾件 I | Medium | [觀看](https://www.youtube.com/watch?v=UwhqsC9OcKo) |
 | 3360. Stone Removal Game 移除石頭遊戲 | Easy | [觀看](https://www.youtube.com/watch?v=iNjBibug5Es) |
