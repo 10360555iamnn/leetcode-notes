@@ -7,6 +7,7 @@ LeetCode 中文講解影片與 C++ 解答。
 
 | 題目 | 難度 | 影片 |
 |---|---|---|
+| 1202. Smallest String With Swaps 交換字串中的元素 | Medium | 即將上架 |
 | 1201. Ugly Number III 醜數 III | Medium | [觀看](https://www.youtube.com/watch?v=hmxfyKeDjmo) |
 | 1357. Apply Discount Every n Orders 每隔 n 個顧客打折 | Medium | [觀看](https://www.youtube.com/watch?v=F0MXCQ71Hko) |
 | 2076. Process Restricted Friend Requests 含限制的好友請求 | Hard | [觀看](https://www.youtube.com/watch?v=UkBAfWAsoIU) |
