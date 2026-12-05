@@ -7,6 +7,7 @@ LeetCode 中文講解影片與 C++ 解答。
 
 | 題目 | 難度 | 影片 |
 |---|---|---|
+| 3561. Resulting String After Adjacent Removals 移除相鄰字元後的結果字串 | Medium | [觀看](https://www.youtube.com/watch?v=o9oIkzJgCGI) |
 | 3884. First Matching Character From Both Ends 兩端第一個相同字元 | Easy | [觀看](https://www.youtube.com/watch?v=DNOjyc7yR8o) |
 | 1203. Sort Items by Groups Respecting Dependencies 分組排序並遵守先後關係 | Hard | [觀看](https://www.youtube.com/watch?v=JlZnqtkDocQ) |
 | 1202. Smallest String With Swaps 交換字串中的元素 | Medium | [觀看](https://www.youtube.com/watch?v=6fP5mOdZUGs) |
