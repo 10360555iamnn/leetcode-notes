@@ -7,6 +7,7 @@ LeetCode 中文講解影片與 C++ 解答。
 
 | 題目 | 難度 | 影片 |
 |---|---|---|
+| 2086. Minimum Number of Food Buckets to Feed the Hamsters 餵食倉鼠的最少食物桶數 | Medium | [觀看](https://www.youtube.com/watch?v=ZwnN2pYK_eM) |
 | 2097. Valid Arrangement of Pairs 合法重新排列數對 | Hard | [觀看](https://www.youtube.com/watch?v=gj6tDUlB8Pw) |
 | 3561. Resulting String After Adjacent Removals 移除相鄰字元後的結果字串 | Medium | [觀看](https://www.youtube.com/watch?v=o9oIkzJgCGI) |
 | 3884. First Matching Character From Both Ends 兩端第一個相同字元 | Easy | [觀看](https://www.youtube.com/watch?v=DNOjyc7yR8o) |
