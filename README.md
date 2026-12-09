@@ -7,6 +7,7 @@ LeetCode 中文講解影片與 C++ 解答。
 
 | 題目 | 難度 | 影片 |
 |---|---|---|
+| 2301. Match Substring After Replacement 替換字元後匹配 | Hard | 即將上架 |
 | 2256. Minimum Average Difference 最小平均差 | Medium | [觀看](https://www.youtube.com/watch?v=nNqZI2hGUfE) |
 | 2086. Minimum Number of Food Buckets to Feed the Hamsters 餵食倉鼠的最少食物桶數 | Medium | [觀看](https://www.youtube.com/watch?v=ZwnN2pYK_eM) |
 | 2097. Valid Arrangement of Pairs 合法重新排列數對 | Hard | [觀看](https://www.youtube.com/watch?v=gj6tDUlB8Pw) |
