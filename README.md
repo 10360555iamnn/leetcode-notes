@@ -7,6 +7,7 @@ LeetCode 中文講解影片與 C++ 解答。
 
 | 題目 | 難度 | 影片 |
 |---|---|---|
+| 3983. Subsequence After One Replacement 一次替換後的子序列 | Medium | [觀看](https://www.youtube.com/watch?v=v5PRs5bOaPE) |
 | 2295. Replace Elements in an Array 替換陣列中的元素 | Medium | [觀看](https://www.youtube.com/watch?v=ijGFLiaW5Ts) |
 | 2301. Match Substring After Replacement 替換字元後匹配 | Hard | [觀看](https://www.youtube.com/watch?v=6wCXz-SFSxg) |
 | 2256. Minimum Average Difference 最小平均差 | Medium | [觀看](https://www.youtube.com/watch?v=nNqZI2hGUfE) |
