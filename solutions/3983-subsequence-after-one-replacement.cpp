@@ -1,4 +1,4 @@
-// ===== 做法一：每一格都試 =====
+// ===== 做法一：每一格都試（TLE） =====
 class Solution {
 public:
     bool canMakeSubsequence(string s, string t) {   // 每一格都試著換掉，O(n·m)，會超時，僅供理解

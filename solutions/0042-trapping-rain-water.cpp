@@ -1,4 +1,4 @@
-// ===== 暴力法 O(n²) =====
+// ===== 暴力法 O(n²)（可能 TLE） =====
 int trap(vector<int>& height) {
     int n = height.size(), ans = 0;
     for (int i = 0; i < n; i++) {

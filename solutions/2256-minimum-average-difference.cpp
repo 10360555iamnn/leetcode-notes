@@ -1,4 +1,4 @@
-// ===== 做法一：每次重算 =====
+// ===== 做法一：每次重算（TLE） =====
 class Solution {
 public:
     int minimumAverageDifference(vector<int>& nums) {   // 每一刀都重算兩邊的和，O(n²)，會超時，僅供理解

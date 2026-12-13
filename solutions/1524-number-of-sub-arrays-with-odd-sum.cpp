@@ -1,4 +1,4 @@
-// ===== 直覺解法：枚舉 O(n²) =====
+// ===== 直覺解法：枚舉 O(n²)（TLE） =====
 class Solution {
 public:
     int numOfSubarrays(vector<int>& arr) {      // 直覺解法：枚舉每一段，O(n²) 會超時，僅供理解

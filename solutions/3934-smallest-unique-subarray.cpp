@@ -1,4 +1,4 @@
-// ===== 做法一：暴力 O(n³) =====
+// ===== 做法一：暴力 O(n³)（TLE） =====
 class Solution {
 public:
     int smallestUniqueSubarray(vector<int>& nums) {   // 暴力做法：O(n³)，會超時，僅供理解

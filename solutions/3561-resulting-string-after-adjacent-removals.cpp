@@ -1,7 +1,7 @@
-// ===== 做法一：每次從頭找 =====
+// ===== 做法一：每次從頭找（可能 TLE） =====
 class Solution {
 public:
-    string resultingString(string s) {              // 每次都從頭找，O(n²)，會超時，僅供理解
+    string resultingString(string s) {              // 每次都從頭找，O(n²)，可能會超時，僅供理解
         bool found = true;
         while (found) {
             found = false;

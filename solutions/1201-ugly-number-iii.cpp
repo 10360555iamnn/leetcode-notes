@@ -1,4 +1,4 @@
-// ===== 做法一：一個一個檢查 =====
+// ===== 做法一：一個一個檢查（TLE） =====
 class Solution {
 public:
     int nthUglyNumber(int n, int a, int b, int c) {   // 答案可能到 20 億，會超時，僅供理解

@@ -1,4 +1,4 @@
-// ===== 做法一：每次乘一遍 O(k) =====
+// ===== 做法一：每次乘一遍 O(k)（可能 TLE） =====
 class ProductOfNumbers {
     vector<int> a;                               // 存下所有加進來的數
 public:

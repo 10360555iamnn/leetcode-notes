@@ -1,4 +1,4 @@
-// ===== 做法一：每次從頭找 =====
+// ===== 做法一：每次從頭找（TLE） =====
 class Solution {
 public:
     vector<int> arrayChange(vector<int>& nums, vector<vector<int>>& operations) {   // 每次從頭找，O(n·m)，會超時，僅供理解
