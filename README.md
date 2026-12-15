@@ -7,6 +7,7 @@ LeetCode 中文講解影片與 C++ 解答。
 
 | 題目 | 難度 | 影片 |
 |---|---|---|
+| 1992. Find All Groups of Farmland 找到所有的農場組 | Medium | [觀看](https://www.youtube.com/watch?v=a4p4o7_nsY4) |
 | 2088. Count Fertile Pyramids in a Land 統計農場中肥沃金字塔的數目 | Hard | [觀看](https://www.youtube.com/watch?v=nMJbHOammsQ) |
 | 1844. Replace All Digits with Characters 將所有數字用字元替換 | Easy | [觀看](https://www.youtube.com/watch?v=O71OSdMJx1k) |
 | 3732. Maximum Product of Three Elements After One Replacement 一次替換後的三元素最大乘積 | Medium | [觀看](https://www.youtube.com/watch?v=QM-F4--9D68) |
