@@ -7,6 +7,7 @@ LeetCode 中文講解影片與 C++ 解答。
 
 | 題目 | 難度 | 影片 |
 |---|---|---|
+| 3738. Longest Non-Decreasing Subarray After Replacing at Most One Element 最多替換一個元素後的最長非遞減子陣列 | Medium | [觀看](https://www.youtube.com/watch?v=P4oWITo9XqU) |
 | 1992. Find All Groups of Farmland 找到所有的農場組 | Medium | [觀看](https://www.youtube.com/watch?v=a4p4o7_nsY4) |
 | 2088. Count Fertile Pyramids in a Land 統計農場中肥沃金字塔的數目 | Hard | [觀看](https://www.youtube.com/watch?v=nMJbHOammsQ) |
 | 1844. Replace All Digits with Characters 將所有數字用字元替換 | Easy | [觀看](https://www.youtube.com/watch?v=O71OSdMJx1k) |
