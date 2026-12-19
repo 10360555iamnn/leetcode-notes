@@ -7,6 +7,7 @@ LeetCode 中文講解影片與 C++ 解答。
 
 | 題目 | 難度 | 影片 |
 |---|---|---|
+| 1961. Check If String Is a Prefix of Array 檢查字串是否為陣列前綴 | Easy | [觀看](https://www.youtube.com/watch?v=Z1F4ArKg3TQ) |
 | 3500. Minimum Cost to Divide Array Into Subarrays 將陣列分割成子陣列的最小成本 | Hard | [觀看](https://www.youtube.com/watch?v=PEVqweolAiQ) |
 | 3872. Longest Arithmetic Sequence After Changing At Most One Element 最多修改一個元素後的最長等差子陣列 | Medium | [觀看](https://www.youtube.com/watch?v=UR2zOAJgM1Y) |
 | 3738. Longest Non-Decreasing Subarray After Replacing at Most One Element 最多替換一個元素後的最長非遞減子陣列 | Medium | [觀看](https://www.youtube.com/watch?v=P4oWITo9XqU) |
