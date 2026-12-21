@@ -52,7 +52,7 @@ public:
         return false;
     }
 };
-// ===== 做法二：雙指標 + 差距記憶化 =====
+// ===== 做法二：差距記憶化（每筆重開陣列） =====
 class Solution {
 public:
     string a, b;
@@ -86,5 +86,41 @@ public:
         }
         m = ok ? 1 : 2;
         return ok;
+    }
+};
+// ===== 做法三：只記走過沒＋共用位元陣列 =====
+class Solution {
+public:
+    string a, b;
+    int n, m;
+    static inline uint64_t seen[41 * 41 * 2000 / 64 + 1];  // 一個狀態一個位元：走過沒
+    bool possiblyEquals(string s1, string s2) {
+        a = s1; b = s2; n = a.size(); m = b.size();
+        int words = (n + 1) * (m + 1) * 2000 / 64 + 1;     // 這一筆用得到的整數個數
+        memset(seen, 0, words * 8);                        // 只清用得到的部分
+        return dfs(0, 0, 0);
+    }
+    bool dfs(int i, int j, int d) {                        // d = a 多產生的字元數
+        if (i == n && j == m) return d == 0;
+        int id = (i * (m + 1) + j) * 2000 + d + 1000;      // d 可能是負的，加 1000
+        if (seen[id / 64] >> (id % 64) & 1) return false;  // 走過 = 失敗過
+        seen[id / 64] |= 1ULL << (id % 64);
+        if (i < n && isdigit(a[i])) {                      // a 的數字：可以拆成好幾段
+            for (int k = i, v = 0; k < n && isdigit(a[k]); k++) {
+                v = v * 10 + (a[k] - '0');
+                if (dfs(k + 1, j, d + v)) return true;
+            }
+            return false;
+        }
+        if (j < m && isdigit(b[j])) {                      // b 的數字
+            for (int k = j, v = 0; k < m && isdigit(b[k]); k++) {
+                v = v * 10 + (b[k] - '0');
+                if (dfs(i, k + 1, d - v)) return true;
+            }
+            return false;
+        }
+        if (d > 0) return j < m && dfs(i, j + 1, d - 1);   // a 領先：b 的字母對到問號
+        if (d < 0) return i < n && dfs(i + 1, j, d + 1);   // b 領先：a 的字母對到問號
+        return i < n && j < m && a[i] == b[j] && dfs(i + 1, j + 1, 0);
     }
 };
