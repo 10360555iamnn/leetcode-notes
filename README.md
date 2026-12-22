@@ -7,6 +7,7 @@ LeetCode 中文講解影片與 C++ 解答。
 
 | 題目 | 難度 | 影片 |
 |---|---|---|
+| 3545. Minimum Deletions for At Most K Distinct Characters 不同字元數量最多為 K 時的最少刪除數 | Easy | [觀看](https://www.youtube.com/watch?v=GRONwvNLFuc) |
 | 2060. Check if an Original String Exists Given Two Encoded Strings 給兩個編碼字串，檢查原字串是否存在 | Hard | [觀看](https://www.youtube.com/watch?v=gpBHuwoNJKk) |
 | 2104. Sum of Subarray Ranges 子陣列範圍和 | Medium | [觀看](https://www.youtube.com/watch?v=Gr7c3mCvF20) |
 | 1961. Check If String Is a Prefix of Array 檢查字串是否為陣列前綴 | Easy | [觀看](https://www.youtube.com/watch?v=Z1F4ArKg3TQ) |
