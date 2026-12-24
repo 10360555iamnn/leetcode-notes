@@ -7,6 +7,7 @@ LeetCode 中文講解影片與 C++ 解答。
 
 | 題目 | 難度 | 影片 |
 |---|---|---|
+| 319. Bulb Switcher 燈泡開關 | Medium | [觀看](https://www.youtube.com/watch?v=w3ORUjSBjdU) |
 | 2262. Total Appeal of A String 字串的總引力 | Hard | [觀看](https://www.youtube.com/watch?v=5oR89qD_1ao) |
 | 3545. Minimum Deletions for At Most K Distinct Characters 不同字元數量最多為 K 時的最少刪除數 | Easy | [觀看](https://www.youtube.com/watch?v=GRONwvNLFuc) |
 | 2060. Check if an Original String Exists Given Two Encoded Strings 給兩個編碼字串，檢查原字串是否存在 | Hard | [觀看](https://www.youtube.com/watch?v=gpBHuwoNJKk) |
