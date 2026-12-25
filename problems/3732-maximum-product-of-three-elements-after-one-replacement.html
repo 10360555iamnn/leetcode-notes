@@ -4,29 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3732. Maximum Product of Three Elements After One Replacement 一次替換後的三元素最大乘積 · 每日 LeetCode 筆記</title>
-<meta name="description" content="換掉的那個數一定要用，而且換到最大：100000 或 −100000，正負號就由它負責。所以另外兩個數只看絕對值，找最大的兩個 a、b，答案就是 a × b × 100000。排序可以找到前兩名，但掃一遍記住第一名、第二名就夠了，O(n) 時間、O(1) 空間，記得用 long long。">
+<meta name="description" content="一次替換後的三元素最大乘積：換掉的數一定要用，而且換成 100000 或 −100000，正負號由它負責；另外兩個只要絕對值最大。">
+<link rel="canonical" href="https://10360555iamnn.github.io/leetcode-notes/problems/3732-maximum-product-of-three-elements-after-one-replacement.html">
+<meta property="og:site_name" content="每日 LeetCode 筆記">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="article">
+<meta property="og:title" content="3732. Maximum Product of Three Elements After One Replacement 一次替換後的三元素最大乘積 · 每日 LeetCode 筆記">
+<meta property="og:description" content="一次替換後的三元素最大乘積：換掉的數一定要用，而且換成 100000 或 −100000，正負號由它負責；另外兩個只要絕對值最大。">
+<meta property="og:url" content="https://10360555iamnn.github.io/leetcode-notes/problems/3732-maximum-product-of-three-elements-after-one-replacement.html">
+<meta property="og:image" content="https://10360555iamnn.github.io/leetcode-notes/assets/og/3732-maximum-product-of-three-elements-after-one-replacement.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"3732. Maximum Product of Three Elements After One Replacement 一次替換後的三元素最大乘積","description":"一次替換後的三元素最大乘積：換掉的數一定要用，而且換成 100000 或 −100000，正負號由它負責；另外兩個只要絕對值最大。","inLanguage":"zh-Hant","thumbnailUrl":["https://10360555iamnn.github.io/leetcode-notes/assets/og/3732-maximum-product-of-three-elements-after-one-replacement.jpg"],"uploadDate":"2026-12-12T00:00:00+08:00","embedUrl":"https://www.youtube.com/embed/QM-F4--9D68","duration":"PT7M46S","hasPart":[{"@type":"Clip","name":"開場","startOffset":0,"endOffset":19,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3732-maximum-product-of-three-elements-after-one-replacement.html?t=0"},{"@type":"Clip","name":"先認識兩個觀念","startOffset":19,"endOffset":39,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3732-maximum-product-of-three-elements-after-one-replacement.html?t=19"},{"@type":"Clip","name":"題目","startOffset":39,"endOffset":65,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3732-maximum-product-of-three-elements-after-one-replacement.html?t=39"},{"@type":"Clip","name":"範例","startOffset":65,"endOffset":93,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3732-maximum-product-of-three-elements-after-one-replacement.html?t=65"},{"@type":"Clip","name":"觀察①：換掉的數一定要用，而且換到最大","startOffset":93,"endOffset":126,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3732-maximum-product-of-three-elements-after-one-replacement.html?t=93"},{"@type":"Clip","name":"觀察②：正負號不用擔心","startOffset":126,"endOffset":160,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3732-maximum-product-of-three-elements-after-one-replacement.html?t=126"},{"@type":"Clip","name":"觀察③：掃一遍找前兩名","startOffset":160,"endOffset":185,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3732-maximum-product-of-three-elements-after-one-replacement.html?t=160"},{"@type":"Clip","name":"實際跑一次（範例二）","startOffset":185,"endOffset":224,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3732-maximum-product-of-three-elements-after-one-replacement.html?t=185"},{"@type":"Clip","name":"邊寫程式邊講解","startOffset":224,"endOffset":317,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3732-maximum-product-of-three-elements-after-one-replacement.html?t=224"},{"@type":"Clip","name":"程式複習①：整份程式分四塊","startOffset":317,"endOffset":349,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3732-maximum-product-of-three-elements-after-one-replacement.html?t=317"},{"@type":"Clip","name":"程式複習②：跟著程式走一遍","startOffset":349,"endOffset":389,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3732-maximum-product-of-three-elements-after-one-replacement.html?t=349"},{"@type":"Clip","name":"複雜度","startOffset":389,"endOffset":410,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3732-maximum-product-of-three-elements-after-one-replacement.html?t=389"},{"@type":"Clip","name":"易錯點","startOffset":410,"endOffset":436,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3732-maximum-product-of-three-elements-after-one-replacement.html?t=410"},{"@type":"Clip","name":"總結 & 相關練習","startOffset":436,"endOffset":466,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3732-maximum-product-of-three-elements-after-one-replacement.html?t=436"}]}</script>
 <link rel="icon" href="../assets/img/avatar.jpg" type="image/jpeg">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=5f98f6f2">
+<link rel="stylesheet" href="../assets/style.css?v=5d95b819">
 </head>
 <body data-root="../">
 <header class="nav" id="nav">
   <a class="nav-brand" href="../index.html"><img src="../assets/img/avatar.jpg" alt="">每日 LeetCode 筆記</a>
   <nav class="nav-links" id="nav-links">
-    <a href="../index.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>首頁</a>
-    <a href="../problems.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>題單</a>
-    <a href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>經典題</a>
-    <a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題</a>
-    <a href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>動態規劃刷題單</a>
-    <a href="../about.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
-    <a href="https://www.youtube.com/@nn-leetcode" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>YouTube</a>
+    <a href="../index.html" data-nav="home"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>首頁</a>
+    <a href="../roadmap.html" data-nav="roadmap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>刷題路線</a>
+    <a href="../problems.html" data-nav="problems"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>全部題目</a>
+    <div class="nav-drop"><button type="button" id="nav-series" data-nav="series" aria-expanded="false" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>影片系列<svg class="ic caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-sub"><a href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C">經典題<em>1</em></a><a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C">每日一題<em>48</em></a><a href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE">動態規劃刷題單<em>4</em></a></div></div>
+    <a href="../about.html" data-nav="about"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
   </nav>
   <div class="nav-tools">
     <button class="icon-btn" id="search-btn" type="button" aria-label="搜尋（Ctrl+K）"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
     <button class="icon-btn" id="theme-btn" type="button" aria-label="切換深色模式"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+    <a class="icon-btn nav-yt" href="https://www.youtube.com/@nn-leetcode" target="_blank" rel="noopener" aria-label="YouTube 頻道" title="YouTube 頻道"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
     <button class="icon-btn nav-menu" id="menu-btn" type="button" aria-label="選單" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
@@ -40,7 +52,7 @@
   </div>
 </section>
 <div class="container">
-<aside class="sidebar"><div class="sticky"><div class="side-card profile">
+<aside class="sidebar has-toc"><div class="side-card profile">
   <img class="avatar" src="../assets/img/avatar.jpg" alt="頭像">
   <div class="author">每日leetcode</div>
   <div class="bio">用手寫筆記講解 LeetCode</div>
@@ -58,23 +70,37 @@
     <a class="" href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C" data-series-link="經典題"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>經典題<em>1</em></a>
     <a class="on" href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C" data-series-link="每日一題"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題<em>48</em></a>
     <a class="" href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE" data-series-link="動態規劃刷題單"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>動態規劃刷題單<em>4</em></a>
-    <a class="" href="../problems.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>題目清單<em>58</em></a>
+    <a class="" href="../roadmap.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>刷題路線<em>10</em></a>
+    <a class="" href="../problems.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>全部題目<em>58</em></a>
     <a class="" href="../about.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
   </nav>
 </div>
 <div class="side-card widget toc">
   <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>目錄</h3>
-  <ol><li><a href="#video">講解影片</a></li><li><a href="#notes">重點整理</a></li><li><a href="#code">C++ 解答</a></li><li class="sub"><a href="#code" data-goto-tab="0">做法一：排序 O(n log n)</a></li><li class="sub"><a href="#code" data-goto-tab="1">做法二：掃一遍 O(n)</a></li></ol>
+  <ol><li><a href="#video">講解影片</a></li><li><a href="#chapters">影片章節</a></li><li><a href="#notes">重點整理</a></li><li><a href="#code">C++ 解答</a></li><li class="sub"><a href="#code" data-goto-tab="0">做法一：排序 O(n log n)</a></li><li class="sub"><a href="#code" data-goto-tab="1">做法二：掃一遍 O(n)</a></li><li><a href="#related">相關題目</a></li></ol>
 </div>
-</div></aside>
-<main class="main">
+</aside>
+<main class="main with-toc">
+  <nav class="toc-m" aria-label="目錄"><a href="#video">講解影片</a><a href="#chapters">影片章節</a><a href="#notes">重點整理</a><a href="#code">C++ 解答</a><a href="#related">相關題目</a></nav>
   <article class="article">
     <p class="art-cat"><a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題</a></p>
     <h2 class="sec" id="video">講解影片</h2>
-    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/QM-F4--9D68" title="3732. Maximum Product of Three Elements After One Replacement" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    <div class="video"><iframe id="player" src="https://www.youtube-nocookie.com/embed/QM-F4--9D68" title="3732. Maximum Product of Three Elements After One Replacement" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
     <p class="art-links"><a class="btn lc" href="https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/" target="_blank" rel="noopener">LeetCode 3732 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a><a class="btn yt" href="https://www.youtube.com/watch?v=QM-F4--9D68" target="_blank" rel="noopener">在 YouTube 觀看 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></p>
+    <details class="chaps" id="chapters" open><summary>影片章節<em>14 段 · 點了就跳到那裡</em></summary>
+      <ol><li><a href="https://www.youtube.com/watch?v=QM-F4--9D68&amp;t=0s" data-t="0" target="_blank" rel="noopener"><time>0:00</time><span>開場</span></a></li><li><a href="https://www.youtube.com/watch?v=QM-F4--9D68&amp;t=19s" data-t="19" target="_blank" rel="noopener"><time>0:19</time><span>先認識兩個觀念</span></a></li><li><a href="https://www.youtube.com/watch?v=QM-F4--9D68&amp;t=39s" data-t="39" target="_blank" rel="noopener"><time>0:39</time><span>題目</span></a></li><li><a href="https://www.youtube.com/watch?v=QM-F4--9D68&amp;t=65s" data-t="65" target="_blank" rel="noopener"><time>1:05</time><span>範例</span></a></li><li><a href="https://www.youtube.com/watch?v=QM-F4--9D68&amp;t=93s" data-t="93" target="_blank" rel="noopener"><time>1:33</time><span>觀察①：換掉的數一定要用，而且換到最大</span></a></li><li><a href="https://www.youtube.com/watch?v=QM-F4--9D68&amp;t=126s" data-t="126" target="_blank" rel="noopener"><time>2:06</time><span>觀察②：正負號不用擔心</span></a></li><li><a href="https://www.youtube.com/watch?v=QM-F4--9D68&amp;t=160s" data-t="160" target="_blank" rel="noopener"><time>2:40</time><span>觀察③：掃一遍找前兩名</span></a></li><li><a href="https://www.youtube.com/watch?v=QM-F4--9D68&amp;t=185s" data-t="185" target="_blank" rel="noopener"><time>3:05</time><span>實際跑一次（範例二）</span></a></li><li><a href="https://www.youtube.com/watch?v=QM-F4--9D68&amp;t=224s" data-t="224" target="_blank" rel="noopener"><time>3:44</time><span>邊寫程式邊講解</span></a></li><li><a href="https://www.youtube.com/watch?v=QM-F4--9D68&amp;t=317s" data-t="317" target="_blank" rel="noopener"><time>5:17</time><span>程式複習①：整份程式分四塊</span></a></li><li><a href="https://www.youtube.com/watch?v=QM-F4--9D68&amp;t=349s" data-t="349" target="_blank" rel="noopener"><time>5:49</time><span>程式複習②：跟著程式走一遍</span></a></li><li><a href="https://www.youtube.com/watch?v=QM-F4--9D68&amp;t=389s" data-t="389" target="_blank" rel="noopener"><time>6:29</time><span>複雜度</span></a></li><li><a href="https://www.youtube.com/watch?v=QM-F4--9D68&amp;t=410s" data-t="410" target="_blank" rel="noopener"><time>6:50</time><span>易錯點</span></a></li><li><a href="https://www.youtube.com/watch?v=QM-F4--9D68&amp;t=436s" data-t="436" target="_blank" rel="noopener"><time>7:16</time><span>總結 &amp; 相關練習</span></a></li></ol>
+    </details><script>if(matchMedia('(max-width:767px)').matches)document.getElementById('chapters').open=false</script>
+    <div class="prog"><div class="prog-head"><b>學習紀錄</b><small>存在這個瀏覽器裡，換裝置不會同步</small></div>
+      <div class="prog-row"><span>3732. Maximum Product of Three Elements After One Replacement</span><button type="button" data-prog="3732" data-set="done" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>已完成</button><button type="button" data-prog="3732" data-set="review" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v5h-5"/></svg>要複習</button></div>
+    </div>
     <h2 class="sec" id="notes">重點整理</h2>
-    <p>換掉的那個數一定要用，而且換到最大：100000 或 −100000，正負號就由它負責。所以另外兩個數只看絕對值，找最大的兩個 a、b，答案就是 a × b × 100000。排序可以找到前兩名，但掃一遍記住第一名、第二名就夠了，O(n) 時間、O(1) 空間，記得用 long long。</p>
+    <div class="note-idea"><b>核心想法</b><p>換掉的數一定要用，而且換成 100000 或 −100000，正負號由它負責；另外兩個只要絕對值最大。</p></div>
+    <h3 class="note-h">步驟</h3>
+    <ol class="note-steps"><li>掃一遍，記住絕對值的第一名 a 和第二名 b。</li><li>答案是 a × b × 100000。</li></ol>
+    <h3 class="note-h">複雜度</h3>
+    <div class="note-cx"><table><thead><tr><th>做法</th><th>時間</th><th>空間</th></tr></thead><tbody><tr><td>排序</td><td>O(n log n)</td><td>O(log n)</td></tr><tr><td>掃一遍</td><td>O(n)</td><td>O(1)</td></tr></tbody></table></div>
+    <h3 class="note-h">易錯點</h3>
+    <ul class="note-pits"><li>換第一名之前，先讓舊的第一名退到第二名。</li><li>要比絕對值，−9 比 5 更有用。</li><li>答案最大 10¹⁵，要用 <code>long long</code>。</li></ul>
     <p class="art-tags"><a href="../index.html#tag%3A%E6%95%B8%E5%AD%B8"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>數學</a><a href="../index.html#tag%3A%E8%B2%AA%E5%BF%83"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>貪心</a><a href="../index.html#tag%3A%E4%B8%80%E6%AC%A1%E6%8E%83%E6%8F%8F"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>一次掃描</a></p>
     <h2 class="sec" id="code">C++ 解答 <a class="dl" href="../solutions/3732-maximum-product-of-three-elements-after-one-replacement.cpp" download>下載 .cpp</a></h2>
     <div class="code"><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="0">做法一：排序 O(n log n)</button><button role="tab" aria-selected="false" data-tab="1" class="best" title="最佳解">做法二：掃一遍 O(n)</button></div><div class="pane" data-pane="0"><div class="pane-bar"><span class="dots"><i></i><i></i><i></i></span><span>C++</span><button class="copy" type="button">複製</button></div><pre><code class="language-cpp">class Solution {
@@ -100,6 +126,8 @@ public:
     }
 };
 </code></pre></div></div>
+    <h2 class="sec" id="related">相關題目</h2>
+    <div class="rel"><a href="3947-maximum-number-of-items-from-sale-ii.html"><img src="../assets/img/3947-maximum-number-of-items-from-sale-ii.webp" alt="" loading="lazy"><b>3947. Maximum Number of Items From Sale II</b><small>特賣會最多能拿幾件 II</small><span><i class="lv medium">Medium</i>數學、貪心</span></a><a href="3789-minimum-cost-to-acquire-required-items.html"><img src="../assets/img/3789-minimum-cost-to-acquire-required-items.webp" alt="" loading="lazy"><b>3789. Minimum Cost to Acquire Required Items</b><small>取得所需物品的最小花費</small><span><i class="lv medium">Medium</i>數學、貪心</span></a><a href="2262-total-appeal-of-a-string.html"><img src="../assets/img/2262-total-appeal-of-a-string.webp" alt="" loading="lazy"><b>2262. Total Appeal of A String</b><small>字串的總引力</small><span><i class="lv hard">Hard</i>一次掃描</span></a><a href="2124-check-if-all-as-appears-before-all-bs.html"><img src="../assets/img/2124-check-if-all-as-appears-before-all-bs.webp" alt="" loading="lazy"><b>2124. Check if All A's Appears Before All B's</b><small>檢查是否所有 A 都在 B 之前</small><span><i class="lv easy">Easy</i>一次掃描</span></a></div>
   </article>
   <nav class="art-nav">
       <a class="prev" href="3983-subsequence-after-one-replacement.html" style="--cover:url('img/3983-subsequence-after-one-replacement.webp')"><small><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>上一篇</small><b>3983. Subsequence After One Replacement</b></a>
@@ -120,7 +148,7 @@ public:
     <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 選擇</span><span><kbd>Enter</kbd> 開啟</span><span><kbd>Esc</kbd> 關閉</span></div>
   </div>
 </div>
-<script src="../assets/search-index.js?v=5f98f6f2"></script>
-<script src="../assets/site.js?v=5f98f6f2"></script>
+<script src="../assets/search-index.js?v=5d95b819"></script>
+<script src="../assets/site.js?v=5d95b819"></script>
 </body>
 </html>

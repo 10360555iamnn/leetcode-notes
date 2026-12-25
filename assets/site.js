@@ -27,12 +27,23 @@ document.addEventListener('pointerdown', e => { if (menuOpen() && !$('#nav').con
 document.addEventListener('touchstart', e => { touchY = $('#nav').contains(e.target) ? null : e.touches[0].clientY; }, { passive: true });
 document.addEventListener('touchmove', e => { if (touchY !== null && Math.abs(e.touches[0].clientY - touchY) > 8) closeMenu(); }, { passive: true });
 
+// 影片系列：滑鼠移過去會打開（CSS）；點一下或用鍵盤也能開關
+const drop = $('.nav-drop'), dropBtn = $('#nav-series');
+const setDrop = open => { drop.classList.toggle('open', open); dropBtn.setAttribute('aria-expanded', String(open)); };
+dropBtn?.addEventListener('click', () => setDrop(!drop.classList.contains('open')));
+document.addEventListener('click', e => { if (drop && !drop.contains(e.target)) setDrop(false); });
+drop?.addEventListener('keydown', e => { if (e.key === 'Escape') { setDrop(false); dropBtn.focus(); } });
+$$('.nav-sub a').forEach(a => a.addEventListener('click', () => { setDrop(false); a.blur(); }));
+
 // 往下捲時藏起導覽列，往上捲再出現
 let lastY = scrollY;
 addEventListener('scroll', () => {
   const y = scrollY;
   if (menuOpen() && Math.abs(y - menuY) > 30) closeMenu();   // 頁面捲動了也收起選單
-  $('#nav')?.classList.toggle('hide', y > lastY && y > 200 && !menuOpen());
+  const hide = y > lastY && y > 200 && !menuOpen();
+  if (hide && drop) setDrop(false);
+  $('#nav')?.classList.toggle('hide', hide);
+  document.documentElement.classList.toggle('nav-hide', hide);   // 手機版目錄列要跟著往上靠
   lastY = y;
 }, { passive: true });
 
@@ -69,7 +80,9 @@ function applyFilter(fromPager) {
   const head = $('#cat-head');
   head.hidden = !valid;
   if (valid) { $('#cat-title').textContent = (isTag ? '# ' : '') + val; $('#cat-count').textContent = `${match.length} 支影片`; }
-  $$('.side-nav a').forEach(a => a.classList.toggle('on', valid ? a.dataset.seriesLink === val : !a.dataset.seriesLink));
+  $$('.side-nav a').forEach(a => a.classList.toggle('on', valid ? a.dataset.seriesLink === val : a.getAttribute('href') === 'index.html'));
+  const inSeries = valid && !isTag;                     // 導覽列：看某個系列時亮「影片系列」，否則亮「首頁」
+  $$('#nav-links [data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === (inSeries ? 'series' : 'home')));
   if (fromPager === true) (valid ? head : $('.posts')).scrollIntoView({ behavior: 'smooth', block: 'start' });
   else if (valid) head.scrollIntoView({ behavior: 'smooth', block: 'start' });
   $('#nav-links')?.classList.remove('open');
@@ -91,50 +104,190 @@ function showTab(box, i) {
 $$('.tabs button').forEach(b => b.addEventListener('click', () => showTab(b.closest('.code'), b.dataset.tab)));
 $$('[data-goto-tab]').forEach(a => a.addEventListener('click', () => { const box = $('.code'); if (box) showTab(box, a.dataset.gotoTab); }));
 
-// 目錄：捲動時標出目前段落
-const secs = $$('.sec');
-if (secs.length && $('.toc')) {
-  const links = $$('.toc li:not(.sub) a');
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
-  }), { rootMargin: '-80px 0px -60% 0px' });
-  secs.forEach(s => io.observe(s));
+// 目錄：捲動時標出目前段落（桌機左邊的目錄和手機上方的目錄列一起更新）
+const tocLinks = $$('.toc li:not(.sub) a, .toc-m a');
+if (tocLinks.length) {
+  const ids = [...new Set(tocLinks.map(a => a.getAttribute('href').slice(1)))];
+  const secs = ids.map(id => document.getElementById(id)).filter(Boolean);
+  let now = null, queued = false;
+  const update = () => {
+    queued = false;
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    // 目前段落 = 已經捲過畫面上方 1/4 的最後一段；捲到底就是最後一段
+    const cur = atEnd ? secs.at(-1) : secs.filter(s => s.getBoundingClientRect().top <= innerHeight / 4).at(-1);
+    const id = cur?.id ?? null;
+    if (id === now) return;
+    now = id;
+    tocLinks.forEach(a => {
+      const on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('on', on);
+      const bar = on && a.closest('.toc-m');   // 手機：把目前的按鈕捲到看得見的地方
+      if (bar) bar.scrollTo({ left: a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
+    });
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  update();
 }
 
-// 複製按鈕
-$$('.copy').forEach(b => b.addEventListener('click', async () => {
-  const txt = b.closest('.pane').querySelector('code').innerText;
-  try { await navigator.clipboard.writeText(txt); b.textContent = '已複製！'; }
-  catch { b.textContent = '複製失敗'; }
-  setTimeout(() => { b.textContent = '複製'; }, 1500);
-}));
+// 影片章節：在頁面裡的播放器跳到那一段；網址加 ?t=秒數 也會從那裡開始
+const player = $('#player');
+if (player) {
+  const base = player.src;
+  let ready = false;                                    // 播放器可以接收指令了沒
+  const load = (t, play) => { ready = false; player.loading = 'eager'; player.src = `${base}?start=${t}${play ? '&autoplay=1' : ''}&enablejsapi=1`; };
+  const send = (func, args = []) => player.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
+  player.addEventListener('load', () => { ready = player.src.includes('enablejsapi=1'); });
+  $$('.chaps a').forEach(a => a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;   // 想開新分頁就讓它開
+    e.preventDefault();
+    const t = +a.dataset.t;
+    if (ready) { send('seekTo', [t, true]); send('playVideo'); } else load(t, true);
+    $$('.chaps a').forEach(x => x.classList.toggle('on', x === a));
+    const box = player.getBoundingClientRect();         // 影片不在畫面裡才捲回去
+    if (box.top < 60 || box.bottom > innerHeight) $('#video').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+  const t0 = parseInt(new URLSearchParams(location.search).get('t'), 10);
+  if (t0 > 0) load(t0, false);
+}
 
-// 熱力圖在窄螢幕要捲動時，預設顯示最近的日期
-$$('.heat-scroll').forEach(el => { el.scrollLeft = el.scrollWidth; });
-// 點熱力圖格子：顯示當天發佈的影片（再點一次收起）
-$$('.heat-grid i').forEach(cell => cell.addEventListener('click', () => {
-  const day = cell.dataset.day, was = cell.classList.contains('sel');
-  $$('.heat-grid i.sel').forEach(c => c.classList.remove('sel'));
-  $$('.heat-day').forEach(p => { p.hidden = true; });
-  if (was) return;
-  cell.classList.add('sel');
-  const panel = $(`.heat-day[data-day="${day}"]`);
-  if (panel) panel.hidden = false;
-  else { const none = $('.heat-none'); $('span', none).textContent = day.replace(/-/g, '/'); none.hidden = false; }
-}));
+// ---- 學習紀錄（存在 localStorage，不會傳到任何地方） ----
+const PKEY = 'lc-progress';                             // { 題號: 'done' | 'review' }
+const readProg = () => { try { const o = JSON.parse(localStorage.getItem(PKEY)); return o && typeof o === 'object' ? o : {}; } catch { return {}; } };
+let prog = readProg();
+const progHooks = [];                                   // 紀錄改變時要更新的東西
+const showProg = () => progHooks.forEach(f => f());
+function setProg(n, v) {
+  prog = readProg();                                    // 先讀最新的，避免蓋掉別的分頁剛存的
+  if (v) prog[n] = v; else delete prog[n];
+  try { localStorage.setItem(PKEY, JSON.stringify(prog)); } catch {}
+  showProg();
+}
+addEventListener('storage', e => { if (e.key === PKEY || e.key === null) { prog = readProg(); showProg(); } });
+addEventListener('pageshow', e => { if (e.persisted) { prog = readProg(); showProg(); } });   // 按上一頁回來時也更新
 
-// ---- 題目清單：排序與難度篩選 ----
+const SVG = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ST = {
+  done: { name: '已完成', next: 'review', tip: '再點一下改成要複習', svg: SVG('<path d="M5 12.5l4.5 4.5L19 7.5"/>') },
+  review: { name: '要複習', next: '', tip: '再點一下清除', svg: SVG('<path d="M19 12a7 7 0 1 1-2.2-5.1"/><path d="M19 3.5V8h-4.5"/>') },
+  '': { name: '還沒做', next: 'done', tip: '點一下標成已完成', svg: '' },
+};
+// 清單前面的圓圈：還沒做 → 已完成 → 要複習 → 還沒做
+$$('.st').forEach(b => {
+  b.innerHTML = '<span></span>';
+  b.addEventListener('click', () => setProg(b.dataset.n, ST[prog[b.dataset.n] ?? ''].next));
+});
+if ($('.st')) progHooks.push(() => $$('.st').forEach(b => {
+  const st = prog[b.dataset.n] ?? '';
+  if (b.dataset.st === st) return;
+  b.dataset.st = st;
+  b.firstChild.innerHTML = ST[st].svg;
+  b.title = `${ST[st].name}（${ST[st].tip}）`;
+  b.setAttribute('aria-label', `${b.dataset.n}：${ST[st].name}，${ST[st].tip}`);
+}));
+// 題目頁的兩個按鈕：再點一次就取消
+$$('[data-prog]').forEach(b => b.addEventListener('click', () => setProg(b.dataset.prog, prog[b.dataset.prog] === b.dataset.set ? '' : b.dataset.set)));
+if ($('[data-prog]')) progHooks.push(() => $$('[data-prog]').forEach(b => b.setAttribute('aria-pressed', String(prog[b.dataset.prog] === b.dataset.set))));
+// 首頁卡片：這一集的題目都做完了，或有題目要複習，就加一個小標
+if ($('.post[data-ns]')) progHooks.push(() => $$('.post[data-ns]').forEach(p => {
+  const ns = p.dataset.ns.split(','), done = ns.filter(n => prog[n] === 'done').length, rev = ns.some(n => prog[n] === 'review');
+  p.querySelector('.p-st')?.remove();
+  const txt = rev ? '要複習' : done === ns.length ? '已完成' : done ? `完成 ${done}/${ns.length}` : '';
+  if (txt) $('.post-meta', p).insertAdjacentHTML('afterbegin', `<span class="p-st ${rev ? 'review' : 'done'}">${txt}</span>`);
+}));
+// 一組題目的進度條
+const progBar = (done, review, total) => ({ pct: total ? done / total * 100 : 0, txt: `已完成 ${done} / ${total}${review ? `　要複習 ${review}` : ''}` });
+const countProg = ns => [ns.filter(n => prog[n] === 'done').length, ns.filter(n => prog[n] === 'review').length];
+const barHTML = (name, ns) => { const { pct, txt } = progBar(...countProg(ns), ns.length); return `<b>${name}</b><i><u style="width:${pct}%"></u></i><em>${txt}</em>`; };
+
+// ---- 刷題路線：流程圖的方塊打開旁邊的面板；目前開哪一份以網址的 #list-xxx 為準（可以分享，也能按上一頁關掉） ----
+const dlg = $('#rm-dlg');
+if (dlg) {
+  const only = $('#rm-only'), panels = $$('.rm', dlg), nsOf = r => $$('.st', r).map(b => b.dataset.n);
+  const cur = () => panels.find(x => '#' + x.id === location.hash);
+  let pushed = false;                                   // 是從這一頁點開的 → 關掉時退回上一筆紀錄
+  const sync = () => {
+    const el = cur();
+    if (!el) { if (dlg.open) dlg.close(); return; }
+    panels.forEach(x => { x.hidden = x !== el; });
+    dlg.setAttribute('aria-label', $('h2', el).textContent);
+    if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0;
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#list-"]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (dlg.contains(a)) { e.preventDefault(); location.replace(a.getAttribute('href')); }   // 面板裡換題單：不留紀錄，上一頁才會直接回到流程圖
+    else pushed = true;
+  });
+  dlg.addEventListener('close', () => {
+    if (!cur()) return;
+    if (pushed) history.back(); else history.replaceState(null, '', location.pathname + location.search);
+    pushed = false;
+  });
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });   // 點面板外面
+  $('#rm-close').addEventListener('click', () => dlg.close());
+  addEventListener('hashchange', sync);
+  const filter = () => {
+    const on = only.checked;
+    $$('.rm-p', dlg).forEach(p => { p.hidden = on && !p.hasAttribute('data-v'); });
+    $$('.rm-stage', dlg).forEach(d => { d.hidden = on && !$('.rm-p[data-v]', d); d.open = on && !d.hidden; });
+    panels.forEach(x => { $('.rm-none', x).hidden = !on || !!$('.rm-p[data-v]', x); });
+  };
+  only.checked = false;                                 // 重新整理時瀏覽器可能記住打勾，但畫面沒篩選
+  only.addEventListener('change', filter);
+  progHooks.push(() => {
+    $('#rm-prog').innerHTML = barHTML('我的進度', nsOf(dlg));
+    $('#fn-start').hidden = nsOf(dlg).some(n => prog[n]);
+    panels.forEach(x => {
+      const ns = nsOf(x), [done, rev] = countProg(ns), { pct, txt } = progBar(done, rev, ns.length), node = $(`.fn[href="#${x.id}"]`);
+      $('.my-prog u', x).style.width = $('s', node).style.width = pct + '%';
+      $('.my-prog em', x).textContent = txt;
+      node.classList.toggle('done', done === ns.length);
+      $$('.rm-stage', x).forEach(d => {
+        const m = nsOf(d), [k] = countProg(m);
+        $('em', d).textContent = k ? `${k} / ${m.length}` : `${m.length} 題`;
+        d.classList.toggle('done', k === m.length);
+      });
+    });
+  });
+  sync();
+}
+
+// ---- 全部題目：排序與篩選（難度、標籤、進度可以一起用，條件會寫進網址） ----
 const prList = $('#pr-list');
 if (prList) {
-  let lvF = null;
+  const sel = { lv: $('#f-lv'), tag: $('#f-tag'), st: $('#f-st') };
+  const total = $$('li', prList).length;
+  const qs = new URLSearchParams(location.search);
+  for (const k in sel) { const v = qs.get(k); sel[k].value = [...sel[k].options].some(o => o.value === v) ? v : ''; }
+  const stOf = li => prog[li.dataset.n] ?? 'none';
   const render = () => {
-    $$('li', prList).forEach(li => { li.hidden = !!lvF && li.dataset.lv !== lvF; });
-    $$('.lv-box').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === lvF)));
-    const f = $('#pr-filter'), n = $$('li', prList).filter(li => !li.hidden).length;
-    f.hidden = !lvF; if (lvF) f.innerHTML = `只顯示 ${lvF}（${n} 題）<a href="#" id="pr-clear">顯示全部</a>`;
-    $('#pr-clear')?.addEventListener('click', e => { e.preventDefault(); lvF = null; render(); });
+    const lv = sel.lv.value, tag = sel.tag.value, st = sel.st.value, on = !!(lv || tag || st);
+    let n = 0;
+    $$('li', prList).forEach(li => {
+      li.hidden = !((!lv || li.dataset.lv === lv) && (!tag || li.dataset.tags.split('|').includes(tag)) && (!st || stOf(li) === st));
+      if (!li.hidden) li.classList.toggle('alt', n++ % 2 === 0);   // 隔行底色只算看得到的
+    });
+    $$('.lv-box').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === lv)));
+    const f = $('#pr-filter');
+    f.textContent = on ? `符合 ${n} 題` : `共 ${total} 題`;
+    if (on) { f.insertAdjacentHTML('beforeend', '<button type="button" id="pr-clear">清除條件</button>'); $('#pr-clear').addEventListener('click', () => { for (const k in sel) sel[k].value = ''; changed(); }); }
+    $('#pr-empty').hidden = n > 0;
   };
-  $$('.lv-box').forEach(b => b.addEventListener('click', () => { lvF = lvF === b.dataset.filter ? null : b.dataset.filter; render(); }));
+  const changed = () => {
+    const u = new URL(location.href);
+    for (const k in sel) if (sel[k].value) u.searchParams.set(k, sel[k].value); else u.searchParams.delete(k);
+    history.replaceState(null, '', u);
+    render();
+  };
+  for (const k in sel) sel[k].addEventListener('change', changed);
+  $$('.lv-box').forEach(b => b.addEventListener('click', () => { sel.lv.value = sel.lv.value === b.dataset.filter ? '' : b.dataset.filter; changed(); }));
+  progHooks.push(() => {
+    $('#my-prog').innerHTML = barHTML('我的進度', $$('li', prList).map(li => li.dataset.n));
+    if (!sel.st.value) render();                        // 正在看「還沒做／要複習」時先不把剛點的那一題藏起來
+  });
   // 排序：點別的按鈕換排序方式，再點同一個按鈕就反過來（箭頭顯示目前方向）
   const LV = { Easy: 0, Medium: 1, Hard: 2 };
   const by = {
@@ -157,6 +310,7 @@ if (prList) {
     const cmp = by[sortKey] || by.date, items = $$('li', prList);
     items.sort(desc ? (x, y) => cmp(y, x) : cmp);
     items.forEach(li => prList.appendChild(li));
+    render();
   };
   tabs.forEach(b => b.addEventListener('click', () => {
     if (b.dataset.sort === sortKey) desc = !desc; else { sortKey = b.dataset.sort; desc = false; }
@@ -164,6 +318,7 @@ if (prList) {
   }));
   sortList();
 }
+showProg();
 
 // ---- 站內搜尋（Ctrl+K 或 / 開啟） ----
 const ALIAS = { 動態規劃: 'dp dynamic programming', 優先佇列: 'heap 堆積 priority_queue pq', 雙指針: 'two pointers 雙指標', 單調棧: 'monotonic stack 單調堆疊 stack', 有序集合: 'set ordered set', 模擬: 'simulation 博弈 game', 記憶化: 'memo memoization', 計數: 'count', 矩陣: 'matrix grid', 前綴最大值: 'prefix max 前綴', 數學: 'math gcd lcm 最大公因數 最小公倍數 互質 質數', 貪心: 'greedy 貪婪', 陣列: 'array', 一次掃描: 'one pass 線性掃描 linear scan', 滑動視窗: 'sliding window 雙指針', 單調佇列: 'monotonic deque queue 雙端佇列 單調隊列', 枚舉: 'enumeration brute force 暴力', 前綴和: 'prefix sum 前綴 奇偶 parity 前綴乘積 prefix product', 字串: 'string 回文 palindrome', 因數: 'divisor factor 約數 數論', 排序: 'sort sorting 計數排序 counting sort', 雜湊表: 'hash map unordered_map 哈希', 樹: 'tree 子樹 subtree', 深度優先搜尋: 'dfs depth first search 遞迴', 設計: 'design class 資料結構設計', 二分搜尋: 'binary search 二分 lower_bound', 滾動雜湊: 'rolling hash 字串雜湊 前綴雜湊 rabin karp', 背包: 'knapsack 0/1 背包 01背包', 並查集: 'union find disjoint set dsu', 圖: 'graph 連通塊', 排容原理: 'inclusion exclusion 容斥', 拓撲排序: 'topological sort topo kahn bfs 入度', 堆疊: 'stack 棧', 歐拉路徑: 'euler path eulerian hierholzer 一筆畫', 廣度優先搜尋: 'bfs breadth first search queue 佇列' };
@@ -173,10 +328,11 @@ const IDX = (window.SEARCH_INDEX || []).map(it => ({ ...it,
 const sEl = $('#search'), sIn = $('#search-input'), sRes = $('#search-results');
 let sSel = 0;
 const escH = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+// 標出符合的字：所有關鍵字合成一個規則，對原本的文字切一次，每段再各自轉成 HTML（分開做會切到前一次加上的標籤）
 function mark(text, toks) {
-  let h = escH(text);
-  for (const t of toks) if (t) h = h.replace(new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), m => `<mark>${m}</mark>`);
-  return h;
+  if (!toks.length) return escH(text);
+  const any = [...toks].sort((a, b) => b.length - a.length).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  return text.split(new RegExp(`(${any})`, 'gi')).map((x, i) => i % 2 ? `<mark>${escH(x)}</mark>` : escH(x)).join('');
 }
 function runSearch() {
   const toks = sIn.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -192,7 +348,7 @@ function runSearch() {
     <span class="r-sub">${mark(it.zh, toks)} · ${escH(it.series)} · ${it.level}</span><span class="r-sub">${it.tags.map(t => mark(t, toks)).join('、')}</span></span></a></li>`).join('')
     : `<li class="search-empty">找不到「${escH(sIn.value)}」相關的題目</li>`;
 }
-function openSearch() { sEl.hidden = false; sIn.value = ''; runSearch(); setTimeout(() => sIn.focus(), 0); document.body.style.overflow = 'hidden'; }
+function openSearch() { $('#rm-dlg')?.close(); sEl.hidden = false; sIn.value = ''; runSearch(); setTimeout(() => sIn.focus(), 0); document.body.style.overflow = 'hidden'; }
 function closeSearch() { sEl.hidden = true; document.body.style.overflow = ''; }
 if (sEl) {
   $('#search-btn').addEventListener('click', openSearch);

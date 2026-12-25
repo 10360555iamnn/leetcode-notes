@@ -4,29 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2097. Valid Arrangement of Pairs 合法重新排列數對 · 每日 LeetCode 筆記</title>
-<meta name="description" content="把每一對看成一條箭頭，接龍就是一筆畫（歐拉路徑）。從「出度比入度多一」的點出發（沒有就隨便選），沿著箭頭走、走過就拆掉；亂走可能提早卡住，所以卡住了才把這個點記下來，最後把記錄倒過來就是路線（Hierholzer 演算法），O(邊數)。">
+<meta name="description" content="合法重新排列數對：把每一對看成一條箭頭，接龍就是一筆畫（歐拉路徑）。">
+<link rel="canonical" href="https://10360555iamnn.github.io/leetcode-notes/problems/2097-valid-arrangement-of-pairs.html">
+<meta property="og:site_name" content="每日 LeetCode 筆記">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="article">
+<meta property="og:title" content="2097. Valid Arrangement of Pairs 合法重新排列數對 · 每日 LeetCode 筆記">
+<meta property="og:description" content="合法重新排列數對：把每一對看成一條箭頭，接龍就是一筆畫（歐拉路徑）。">
+<meta property="og:url" content="https://10360555iamnn.github.io/leetcode-notes/problems/2097-valid-arrangement-of-pairs.html">
+<meta property="og:image" content="https://10360555iamnn.github.io/leetcode-notes/assets/og/2097-valid-arrangement-of-pairs.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"2097. Valid Arrangement of Pairs 合法重新排列數對","description":"合法重新排列數對：把每一對看成一條箭頭，接龍就是一筆畫（歐拉路徑）。","inLanguage":"zh-Hant","thumbnailUrl":["https://10360555iamnn.github.io/leetcode-notes/assets/og/2097-valid-arrangement-of-pairs.jpg"],"uploadDate":"2026-12-06T00:00:00+08:00","embedUrl":"https://www.youtube.com/embed/gj6tDUlB8Pw","duration":"PT11M49S","hasPart":[{"@type":"Clip","name":"開場","startOffset":0,"endOffset":19,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2097-valid-arrangement-of-pairs.html?t=0"},{"@type":"Clip","name":"先認識幾個名詞","startOffset":19,"endOffset":70,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2097-valid-arrangement-of-pairs.html?t=19"},{"@type":"Clip","name":"題目","startOffset":70,"endOffset":98,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2097-valid-arrangement-of-pairs.html?t=70"},{"@type":"Clip","name":"範例","startOffset":98,"endOffset":130,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2097-valid-arrangement-of-pairs.html?t=98"},{"@type":"Clip","name":"觀察①：接龍 = 一筆畫","startOffset":130,"endOffset":156,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2097-valid-arrangement-of-pairs.html?t=130"},{"@type":"Clip","name":"觀察②：從哪裡出發","startOffset":156,"endOffset":188,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2097-valid-arrangement-of-pairs.html?t=156"},{"@type":"Clip","name":"觀察③：亂走會提早卡住","startOffset":188,"endOffset":216,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2097-valid-arrangement-of-pairs.html?t=188"},{"@type":"Clip","name":"觀察④：卡住了才記下來","startOffset":216,"endOffset":256,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2097-valid-arrangement-of-pairs.html?t=216"},{"@type":"Clip","name":"實際跑一次（範例三）","startOffset":256,"endOffset":316,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2097-valid-arrangement-of-pairs.html?t=256"},{"@type":"Clip","name":"為什麼一定對？（證明）","startOffset":316,"endOffset":442,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2097-valid-arrangement-of-pairs.html?t=316"},{"@type":"Clip","name":"邊寫程式邊講解","startOffset":442,"endOffset":552,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2097-valid-arrangement-of-pairs.html?t=442"},{"@type":"Clip","name":"程式複習①：整份程式分四塊","startOffset":552,"endOffset":586,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2097-valid-arrangement-of-pairs.html?t=552"},{"@type":"Clip","name":"程式複習②：跟著程式走一遍","startOffset":586,"endOffset":624,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2097-valid-arrangement-of-pairs.html?t=586"},{"@type":"Clip","name":"複雜度","startOffset":624,"endOffset":645,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2097-valid-arrangement-of-pairs.html?t=624"},{"@type":"Clip","name":"易錯點","startOffset":645,"endOffset":674,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2097-valid-arrangement-of-pairs.html?t=645"},{"@type":"Clip","name":"總結 & 相關練習","startOffset":674,"endOffset":709,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2097-valid-arrangement-of-pairs.html?t=674"}]}</script>
 <link rel="icon" href="../assets/img/avatar.jpg" type="image/jpeg">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=5f98f6f2">
+<link rel="stylesheet" href="../assets/style.css?v=5d95b819">
 </head>
 <body data-root="../">
 <header class="nav" id="nav">
   <a class="nav-brand" href="../index.html"><img src="../assets/img/avatar.jpg" alt="">每日 LeetCode 筆記</a>
   <nav class="nav-links" id="nav-links">
-    <a href="../index.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>首頁</a>
-    <a href="../problems.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>題單</a>
-    <a href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>經典題</a>
-    <a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題</a>
-    <a href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>動態規劃刷題單</a>
-    <a href="../about.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
-    <a href="https://www.youtube.com/@nn-leetcode" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>YouTube</a>
+    <a href="../index.html" data-nav="home"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>首頁</a>
+    <a href="../roadmap.html" data-nav="roadmap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>刷題路線</a>
+    <a href="../problems.html" data-nav="problems"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>全部題目</a>
+    <div class="nav-drop"><button type="button" id="nav-series" data-nav="series" aria-expanded="false" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>影片系列<svg class="ic caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-sub"><a href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C">經典題<em>1</em></a><a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C">每日一題<em>48</em></a><a href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE">動態規劃刷題單<em>4</em></a></div></div>
+    <a href="../about.html" data-nav="about"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
   </nav>
   <div class="nav-tools">
     <button class="icon-btn" id="search-btn" type="button" aria-label="搜尋（Ctrl+K）"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
     <button class="icon-btn" id="theme-btn" type="button" aria-label="切換深色模式"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+    <a class="icon-btn nav-yt" href="https://www.youtube.com/@nn-leetcode" target="_blank" rel="noopener" aria-label="YouTube 頻道" title="YouTube 頻道"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
     <button class="icon-btn nav-menu" id="menu-btn" type="button" aria-label="選單" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
@@ -40,7 +52,7 @@
   </div>
 </section>
 <div class="container">
-<aside class="sidebar"><div class="sticky"><div class="side-card profile">
+<aside class="sidebar has-toc"><div class="side-card profile">
   <img class="avatar" src="../assets/img/avatar.jpg" alt="頭像">
   <div class="author">每日leetcode</div>
   <div class="bio">用手寫筆記講解 LeetCode</div>
@@ -58,23 +70,38 @@
     <a class="" href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C" data-series-link="經典題"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>經典題<em>1</em></a>
     <a class="on" href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C" data-series-link="每日一題"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題<em>48</em></a>
     <a class="" href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE" data-series-link="動態規劃刷題單"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>動態規劃刷題單<em>4</em></a>
-    <a class="" href="../problems.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>題目清單<em>58</em></a>
+    <a class="" href="../roadmap.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>刷題路線<em>10</em></a>
+    <a class="" href="../problems.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>全部題目<em>58</em></a>
     <a class="" href="../about.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
   </nav>
 </div>
 <div class="side-card widget toc">
   <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>目錄</h3>
-  <ol><li><a href="#video">講解影片</a></li><li><a href="#notes">重點整理</a></li><li><a href="#code">C++ 解答</a></li></ol>
+  <ol><li><a href="#video">講解影片</a></li><li><a href="#chapters">影片章節</a></li><li><a href="#notes">重點整理</a></li><li><a href="#code">C++ 解答</a></li><li><a href="#related">相關題目</a></li></ol>
 </div>
-</div></aside>
-<main class="main">
+</aside>
+<main class="main with-toc">
+  <nav class="toc-m" aria-label="目錄"><a href="#video">講解影片</a><a href="#chapters">影片章節</a><a href="#notes">重點整理</a><a href="#code">C++ 解答</a><a href="#related">相關題目</a></nav>
   <article class="article">
     <p class="art-cat"><a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題</a></p>
     <h2 class="sec" id="video">講解影片</h2>
-    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/gj6tDUlB8Pw" title="2097. Valid Arrangement of Pairs" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    <div class="video"><iframe id="player" src="https://www.youtube-nocookie.com/embed/gj6tDUlB8Pw" title="2097. Valid Arrangement of Pairs" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
     <p class="art-links"><a class="btn lc" href="https://leetcode.com/problems/valid-arrangement-of-pairs/" target="_blank" rel="noopener">LeetCode 2097 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a><a class="btn yt" href="https://www.youtube.com/watch?v=gj6tDUlB8Pw" target="_blank" rel="noopener">在 YouTube 觀看 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></p>
+    <details class="chaps" id="chapters" open><summary>影片章節<em>16 段 · 點了就跳到那裡</em></summary>
+      <ol><li><a href="https://www.youtube.com/watch?v=gj6tDUlB8Pw&amp;t=0s" data-t="0" target="_blank" rel="noopener"><time>0:00</time><span>開場</span></a></li><li><a href="https://www.youtube.com/watch?v=gj6tDUlB8Pw&amp;t=19s" data-t="19" target="_blank" rel="noopener"><time>0:19</time><span>先認識幾個名詞</span></a></li><li><a href="https://www.youtube.com/watch?v=gj6tDUlB8Pw&amp;t=70s" data-t="70" target="_blank" rel="noopener"><time>1:10</time><span>題目</span></a></li><li><a href="https://www.youtube.com/watch?v=gj6tDUlB8Pw&amp;t=98s" data-t="98" target="_blank" rel="noopener"><time>1:38</time><span>範例</span></a></li><li><a href="https://www.youtube.com/watch?v=gj6tDUlB8Pw&amp;t=130s" data-t="130" target="_blank" rel="noopener"><time>2:10</time><span>觀察①：接龍 = 一筆畫</span></a></li><li><a href="https://www.youtube.com/watch?v=gj6tDUlB8Pw&amp;t=156s" data-t="156" target="_blank" rel="noopener"><time>2:36</time><span>觀察②：從哪裡出發</span></a></li><li><a href="https://www.youtube.com/watch?v=gj6tDUlB8Pw&amp;t=188s" data-t="188" target="_blank" rel="noopener"><time>3:08</time><span>觀察③：亂走會提早卡住</span></a></li><li><a href="https://www.youtube.com/watch?v=gj6tDUlB8Pw&amp;t=216s" data-t="216" target="_blank" rel="noopener"><time>3:36</time><span>觀察④：卡住了才記下來</span></a></li><li><a href="https://www.youtube.com/watch?v=gj6tDUlB8Pw&amp;t=256s" data-t="256" target="_blank" rel="noopener"><time>4:16</time><span>實際跑一次（範例三）</span></a></li><li><a href="https://www.youtube.com/watch?v=gj6tDUlB8Pw&amp;t=316s" data-t="316" target="_blank" rel="noopener"><time>5:16</time><span>為什麼一定對？（證明）</span></a></li><li><a href="https://www.youtube.com/watch?v=gj6tDUlB8Pw&amp;t=442s" data-t="442" target="_blank" rel="noopener"><time>7:22</time><span>邊寫程式邊講解</span></a></li><li><a href="https://www.youtube.com/watch?v=gj6tDUlB8Pw&amp;t=552s" data-t="552" target="_blank" rel="noopener"><time>9:12</time><span>程式複習①：整份程式分四塊</span></a></li><li><a href="https://www.youtube.com/watch?v=gj6tDUlB8Pw&amp;t=586s" data-t="586" target="_blank" rel="noopener"><time>9:46</time><span>程式複習②：跟著程式走一遍</span></a></li><li><a href="https://www.youtube.com/watch?v=gj6tDUlB8Pw&amp;t=624s" data-t="624" target="_blank" rel="noopener"><time>10:24</time><span>複雜度</span></a></li><li><a href="https://www.youtube.com/watch?v=gj6tDUlB8Pw&amp;t=645s" data-t="645" target="_blank" rel="noopener"><time>10:45</time><span>易錯點</span></a></li><li><a href="https://www.youtube.com/watch?v=gj6tDUlB8Pw&amp;t=674s" data-t="674" target="_blank" rel="noopener"><time>11:14</time><span>總結 &amp; 相關練習</span></a></li></ol>
+    </details><script>if(matchMedia('(max-width:767px)').matches)document.getElementById('chapters').open=false</script>
+    <div class="prog"><div class="prog-head"><b>學習紀錄</b><small>存在這個瀏覽器裡，換裝置不會同步</small></div>
+      <div class="prog-row"><span>2097. Valid Arrangement of Pairs</span><button type="button" data-prog="2097" data-set="done" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>已完成</button><button type="button" data-prog="2097" data-set="review" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v5h-5"/></svg>要複習</button></div>
+    </div>
     <h2 class="sec" id="notes">重點整理</h2>
-    <p>把每一對看成一條箭頭，接龍就是一筆畫（歐拉路徑）。從「出度比入度多一」的點出發（沒有就隨便選），沿著箭頭走、走過就拆掉；亂走可能提早卡住，所以卡住了才把這個點記下來，最後把記錄倒過來就是路線（Hierholzer 演算法），O(邊數)。</p>
+    <div class="note-idea"><b>核心想法</b><p>把每一對看成一條箭頭，接龍就是一筆畫（歐拉路徑）。</p></div>
+    <h3 class="note-h">步驟</h3>
+    <ol class="note-steps"><li>建圖，算出每個點的出度和入度。</li><li>從「出度比入度多 1」的點出發，沒有就隨便選一個起點。</li><li>沿著箭頭走，走過就拆掉；卡住了才把這個點記下來。</li><li>最後把記錄倒過來，就是路線。</li></ol>
+    <h3 class="note-h">複雜度</h3>
+    <div class="note-cx"><table><thead><tr><th>做法</th><th>時間</th><th>空間</th></tr></thead><tbody><tr><td>Hierholzer 一筆畫</td><td>O(n)</td><td>O(n)</td></tr></tbody></table></div>
+    <p class="note-sub">n = 數對的數量</p>
+    <h3 class="note-h">易錯點</h3>
+    <ul class="note-pits"><li>卡住才記，不能一走到就記。</li><li>最先記下來的是終點，所以記錄要倒過來。</li><li>起點要找度數差 1 的點，不能直接從第一對開始。</li></ul>
     <p class="art-tags"><a href="../index.html#tag%3A%E5%9C%96"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>圖</a><a href="../index.html#tag%3A%E6%B7%B1%E5%BA%A6%E5%84%AA%E5%85%88%E6%90%9C%E5%B0%8B"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>深度優先搜尋</a><a href="../index.html#tag%3A%E6%AD%90%E6%8B%89%E8%B7%AF%E5%BE%91"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>歐拉路徑</a></p>
     <h2 class="sec" id="code">C++ 解答 <a class="dl" href="../solutions/2097-valid-arrangement-of-pairs.cpp" download>下載 .cpp</a></h2>
     <div class="code"><div class="pane" data-pane="0"><div class="pane-bar"><span class="dots"><i></i><i></i><i></i></span><span>C++ · Hierholzer 一筆畫</span><button class="copy" type="button">複製</button></div><pre><code class="language-cpp">class Solution {
@@ -106,6 +133,8 @@ public:
     }
 };
 </code></pre></div></div>
+    <h2 class="sec" id="related">相關題目</h2>
+    <div class="rel"><a href="3331-find-subtree-sizes-after-changes.html"><img src="../assets/img/3331-find-subtree-sizes-after-changes.webp" alt="" loading="lazy"><b>3331. Find Subtree Sizes After Changes</b><small>修改後的子樹大小</small><span><i class="lv medium">Medium</i>深度優先搜尋</span></a><a href="1203-sort-items-by-groups-respecting-dependencies.html"><img src="../assets/img/1203-sort-items-by-groups-respecting-dependencies.webp" alt="" loading="lazy"><b>1203. Sort Items by Groups Respecting Dependencies</b><small>分組排序並遵守先後關係</small><span><i class="lv hard">Hard</i>圖</span></a><a href="2076-process-restricted-friend-requests.html"><img src="../assets/img/2076-process-restricted-friend-requests.webp" alt="" loading="lazy"><b>2076. Process Restricted Friend Requests</b><small>含限制的好友請求</small><span><i class="lv hard">Hard</i>圖</span></a></div>
   </article>
   <nav class="art-nav">
       <a class="prev" href="3561-resulting-string-after-adjacent-removals.html" style="--cover:url('img/3561-resulting-string-after-adjacent-removals.webp')"><small><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>上一篇</small><b>3561. Resulting String After Adjacent Removals</b></a>
@@ -126,7 +155,7 @@ public:
     <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 選擇</span><span><kbd>Enter</kbd> 開啟</span><span><kbd>Esc</kbd> 關閉</span></div>
   </div>
 </div>
-<script src="../assets/search-index.js?v=5f98f6f2"></script>
-<script src="../assets/site.js?v=5f98f6f2"></script>
+<script src="../assets/search-index.js?v=5d95b819"></script>
+<script src="../assets/site.js?v=5d95b819"></script>
 </body>
 </html>

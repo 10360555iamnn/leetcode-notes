@@ -4,29 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>319. Bulb Switcher 燈泡開關 · 每日 LeetCode 筆記</title>
-<meta name="description" content="暴力模擬每一輪要 O(n log n) 時間與 O(n) 空間，n 高達 10 億會超時又爆記憶體。觀察每顆燈泡被按的次數剛好等於編號的正因數個數，從關開始按奇數次才會亮；因數總是成雙成對，只有完全平方數會自己配自己、擁有奇數個因數。因此 1 到 n 最後亮著的燈泡數就是完全平方數個數 floor(√n)。實作上先用 sqrt(n) 取初值，再用 1LL 轉 long long 做整數平方微調，避免浮點誤差與溢位。時間 O(1)，空間 O(1)。">
+<meta name="description" content="燈泡開關：每顆燈泡被按的次數 = 編號的因數個數。因數成雙成對，只有完全平方數有奇數個，所以最後只有它們亮著。">
+<link rel="canonical" href="https://10360555iamnn.github.io/leetcode-notes/problems/0319-bulb-switcher.html">
+<meta property="og:site_name" content="每日 LeetCode 筆記">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="article">
+<meta property="og:title" content="319. Bulb Switcher 燈泡開關 · 每日 LeetCode 筆記">
+<meta property="og:description" content="燈泡開關：每顆燈泡被按的次數 = 編號的因數個數。因數成雙成對，只有完全平方數有奇數個，所以最後只有它們亮著。">
+<meta property="og:url" content="https://10360555iamnn.github.io/leetcode-notes/problems/0319-bulb-switcher.html">
+<meta property="og:image" content="https://10360555iamnn.github.io/leetcode-notes/assets/og/0319-bulb-switcher.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"319. Bulb Switcher 燈泡開關","description":"燈泡開關：每顆燈泡被按的次數 = 編號的因數個數。因數成雙成對，只有完全平方數有奇數個，所以最後只有它們亮著。","inLanguage":"zh-Hant","thumbnailUrl":["https://10360555iamnn.github.io/leetcode-notes/assets/og/0319-bulb-switcher.jpg"],"uploadDate":"2026-12-24T00:00:00+08:00","embedUrl":"https://www.youtube.com/embed/w3ORUjSBjdU","duration":"PT10M2S","hasPart":[{"@type":"Clip","name":"開場","startOffset":0,"endOffset":20,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0319-bulb-switcher.html?t=0"},{"@type":"Clip","name":"先認識兩個觀念","startOffset":20,"endOffset":56,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0319-bulb-switcher.html?t=20"},{"@type":"Clip","name":"題目","startOffset":56,"endOffset":92,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0319-bulb-switcher.html?t=56"},{"@type":"Clip","name":"範例","startOffset":92,"endOffset":125,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0319-bulb-switcher.html?t=92"},{"@type":"Clip","name":"直接做法：暴力模擬會怎樣？","startOffset":125,"endOffset":159,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0319-bulb-switcher.html?t=125"},{"@type":"Clip","name":"觀察①：用 n = 9 實驗找規律","startOffset":159,"endOffset":207,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0319-bulb-switcher.html?t=159"},{"@type":"Clip","name":"觀察②：為什麼剛好是完全平方數？","startOffset":207,"endOffset":259,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0319-bulb-switcher.html?t=207"},{"@type":"Clip","name":"觀察③：1 到 n 有幾個完全平方數？","startOffset":259,"endOffset":306,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0319-bulb-switcher.html?t=259"},{"@type":"Clip","name":"觀察④：浮點開根號的安全寫法","startOffset":306,"endOffset":361,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0319-bulb-switcher.html?t=306"},{"@type":"Clip","name":"邊寫程式邊講解","startOffset":361,"endOffset":426,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0319-bulb-switcher.html?t=361"},{"@type":"Clip","name":"程式複習①：三個區塊","startOffset":426,"endOffset":455,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0319-bulb-switcher.html?t=426"},{"@type":"Clip","name":"程式複習②：跟著程式走一遍","startOffset":455,"endOffset":504,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0319-bulb-switcher.html?t=455"},{"@type":"Clip","name":"複雜度：三種做法比較","startOffset":504,"endOffset":533,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0319-bulb-switcher.html?t=504"},{"@type":"Clip","name":"易錯點","startOffset":533,"endOffset":568,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0319-bulb-switcher.html?t=533"},{"@type":"Clip","name":"總結 & 相關練習","startOffset":568,"endOffset":602,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0319-bulb-switcher.html?t=568"}]}</script>
 <link rel="icon" href="../assets/img/avatar.jpg" type="image/jpeg">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=5f98f6f2">
+<link rel="stylesheet" href="../assets/style.css?v=5d95b819">
 </head>
 <body data-root="../">
 <header class="nav" id="nav">
   <a class="nav-brand" href="../index.html"><img src="../assets/img/avatar.jpg" alt="">每日 LeetCode 筆記</a>
   <nav class="nav-links" id="nav-links">
-    <a href="../index.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>首頁</a>
-    <a href="../problems.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>題單</a>
-    <a href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>經典題</a>
-    <a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題</a>
-    <a href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>動態規劃刷題單</a>
-    <a href="../about.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
-    <a href="https://www.youtube.com/@nn-leetcode" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>YouTube</a>
+    <a href="../index.html" data-nav="home"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>首頁</a>
+    <a href="../roadmap.html" data-nav="roadmap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>刷題路線</a>
+    <a href="../problems.html" data-nav="problems"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>全部題目</a>
+    <div class="nav-drop"><button type="button" id="nav-series" data-nav="series" aria-expanded="false" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>影片系列<svg class="ic caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-sub"><a href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C">經典題<em>1</em></a><a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C">每日一題<em>48</em></a><a href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE">動態規劃刷題單<em>4</em></a></div></div>
+    <a href="../about.html" data-nav="about"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
   </nav>
   <div class="nav-tools">
     <button class="icon-btn" id="search-btn" type="button" aria-label="搜尋（Ctrl+K）"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
     <button class="icon-btn" id="theme-btn" type="button" aria-label="切換深色模式"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+    <a class="icon-btn nav-yt" href="https://www.youtube.com/@nn-leetcode" target="_blank" rel="noopener" aria-label="YouTube 頻道" title="YouTube 頻道"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
     <button class="icon-btn nav-menu" id="menu-btn" type="button" aria-label="選單" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
@@ -40,7 +52,7 @@
   </div>
 </section>
 <div class="container">
-<aside class="sidebar"><div class="sticky"><div class="side-card profile">
+<aside class="sidebar has-toc"><div class="side-card profile">
   <img class="avatar" src="../assets/img/avatar.jpg" alt="頭像">
   <div class="author">每日leetcode</div>
   <div class="bio">用手寫筆記講解 LeetCode</div>
@@ -58,23 +70,37 @@
     <a class="" href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C" data-series-link="經典題"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>經典題<em>1</em></a>
     <a class="on" href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C" data-series-link="每日一題"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題<em>48</em></a>
     <a class="" href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE" data-series-link="動態規劃刷題單"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>動態規劃刷題單<em>4</em></a>
-    <a class="" href="../problems.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>題目清單<em>58</em></a>
+    <a class="" href="../roadmap.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>刷題路線<em>10</em></a>
+    <a class="" href="../problems.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>全部題目<em>58</em></a>
     <a class="" href="../about.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
   </nav>
 </div>
 <div class="side-card widget toc">
   <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>目錄</h3>
-  <ol><li><a href="#video">講解影片</a></li><li><a href="#notes">重點整理</a></li><li><a href="#code">C++ 解答</a></li><li class="sub"><a href="#code" data-goto-tab="0">做法一：暴力模擬每一輪 O(n log n)</a></li><li class="sub"><a href="#code" data-goto-tab="1">做法二：安全整數開根號 O(1)</a></li></ol>
+  <ol><li><a href="#video">講解影片</a></li><li><a href="#chapters">影片章節</a></li><li><a href="#notes">重點整理</a></li><li><a href="#code">C++ 解答</a></li><li class="sub"><a href="#code" data-goto-tab="0">做法一：暴力模擬每一輪 O(n log n)</a></li><li class="sub"><a href="#code" data-goto-tab="1">做法二：安全整數開根號 O(1)</a></li><li><a href="#related">相關題目</a></li></ol>
 </div>
-</div></aside>
-<main class="main">
+</aside>
+<main class="main with-toc">
+  <nav class="toc-m" aria-label="目錄"><a href="#video">講解影片</a><a href="#chapters">影片章節</a><a href="#notes">重點整理</a><a href="#code">C++ 解答</a><a href="#related">相關題目</a></nav>
   <article class="article">
     <p class="art-cat"><a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題</a></p>
     <h2 class="sec" id="video">講解影片</h2>
-    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/w3ORUjSBjdU" title="319. Bulb Switcher" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    <div class="video"><iframe id="player" src="https://www.youtube-nocookie.com/embed/w3ORUjSBjdU" title="319. Bulb Switcher" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
     <p class="art-links"><a class="btn lc" href="https://leetcode.com/problems/bulb-switcher/" target="_blank" rel="noopener">LeetCode 319 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a><a class="btn yt" href="https://www.youtube.com/watch?v=w3ORUjSBjdU" target="_blank" rel="noopener">在 YouTube 觀看 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></p>
+    <details class="chaps" id="chapters" open><summary>影片章節<em>15 段 · 點了就跳到那裡</em></summary>
+      <ol><li><a href="https://www.youtube.com/watch?v=w3ORUjSBjdU&amp;t=0s" data-t="0" target="_blank" rel="noopener"><time>0:00</time><span>開場</span></a></li><li><a href="https://www.youtube.com/watch?v=w3ORUjSBjdU&amp;t=20s" data-t="20" target="_blank" rel="noopener"><time>0:20</time><span>先認識兩個觀念</span></a></li><li><a href="https://www.youtube.com/watch?v=w3ORUjSBjdU&amp;t=56s" data-t="56" target="_blank" rel="noopener"><time>0:56</time><span>題目</span></a></li><li><a href="https://www.youtube.com/watch?v=w3ORUjSBjdU&amp;t=92s" data-t="92" target="_blank" rel="noopener"><time>1:32</time><span>範例</span></a></li><li><a href="https://www.youtube.com/watch?v=w3ORUjSBjdU&amp;t=125s" data-t="125" target="_blank" rel="noopener"><time>2:05</time><span>直接做法：暴力模擬會怎樣？</span></a></li><li><a href="https://www.youtube.com/watch?v=w3ORUjSBjdU&amp;t=159s" data-t="159" target="_blank" rel="noopener"><time>2:39</time><span>觀察①：用 n = 9 實驗找規律</span></a></li><li><a href="https://www.youtube.com/watch?v=w3ORUjSBjdU&amp;t=207s" data-t="207" target="_blank" rel="noopener"><time>3:27</time><span>觀察②：為什麼剛好是完全平方數？</span></a></li><li><a href="https://www.youtube.com/watch?v=w3ORUjSBjdU&amp;t=259s" data-t="259" target="_blank" rel="noopener"><time>4:19</time><span>觀察③：1 到 n 有幾個完全平方數？</span></a></li><li><a href="https://www.youtube.com/watch?v=w3ORUjSBjdU&amp;t=306s" data-t="306" target="_blank" rel="noopener"><time>5:06</time><span>觀察④：浮點開根號的安全寫法</span></a></li><li><a href="https://www.youtube.com/watch?v=w3ORUjSBjdU&amp;t=361s" data-t="361" target="_blank" rel="noopener"><time>6:01</time><span>邊寫程式邊講解</span></a></li><li><a href="https://www.youtube.com/watch?v=w3ORUjSBjdU&amp;t=426s" data-t="426" target="_blank" rel="noopener"><time>7:06</time><span>程式複習①：三個區塊</span></a></li><li><a href="https://www.youtube.com/watch?v=w3ORUjSBjdU&amp;t=455s" data-t="455" target="_blank" rel="noopener"><time>7:35</time><span>程式複習②：跟著程式走一遍</span></a></li><li><a href="https://www.youtube.com/watch?v=w3ORUjSBjdU&amp;t=504s" data-t="504" target="_blank" rel="noopener"><time>8:24</time><span>複雜度：三種做法比較</span></a></li><li><a href="https://www.youtube.com/watch?v=w3ORUjSBjdU&amp;t=533s" data-t="533" target="_blank" rel="noopener"><time>8:53</time><span>易錯點</span></a></li><li><a href="https://www.youtube.com/watch?v=w3ORUjSBjdU&amp;t=568s" data-t="568" target="_blank" rel="noopener"><time>9:28</time><span>總結 &amp; 相關練習</span></a></li></ol>
+    </details><script>if(matchMedia('(max-width:767px)').matches)document.getElementById('chapters').open=false</script>
+    <div class="prog"><div class="prog-head"><b>學習紀錄</b><small>存在這個瀏覽器裡，換裝置不會同步</small></div>
+      <div class="prog-row"><span>319. Bulb Switcher</span><button type="button" data-prog="319" data-set="done" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>已完成</button><button type="button" data-prog="319" data-set="review" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v5h-5"/></svg>要複習</button></div>
+    </div>
     <h2 class="sec" id="notes">重點整理</h2>
-    <p>暴力模擬每一輪要 O(n log n) 時間與 O(n) 空間，n 高達 10 億會超時又爆記憶體。觀察每顆燈泡被按的次數剛好等於編號的正因數個數，從關開始按奇數次才會亮；因數總是成雙成對，只有完全平方數會自己配自己、擁有奇數個因數。因此 1 到 n 最後亮著的燈泡數就是完全平方數個數 floor(√n)。實作上先用 sqrt(n) 取初值，再用 1LL 轉 long long 做整數平方微調，避免浮點誤差與溢位。時間 O(1)，空間 O(1)。</p>
+    <div class="note-idea"><b>核心想法</b><p>每顆燈泡被按的次數 = 編號的因數個數。因數成雙成對，只有完全平方數有奇數個，所以最後只有它們亮著。</p></div>
+    <h3 class="note-h">步驟</h3>
+    <ol class="note-steps"><li>1 到 n 的完全平方數有 ⌊√n⌋ 個，就是答案。</li><li>先用 <code>sqrt(n)</code> 取一個初值。</li><li>再用整數平方往上、往下微調，避免浮點誤差。</li></ol>
+    <h3 class="note-h">複雜度</h3>
+    <div class="note-cx"><table><thead><tr><th>做法</th><th>時間</th><th>空間</th></tr></thead><tbody><tr><td>暴力模擬</td><td>O(n log n)</td><td>O(n)</td></tr><tr><td>安全整數開根號</td><td>O(1)</td><td>O(1)</td></tr></tbody></table></div>
+    <h3 class="note-h">易錯點</h3>
+    <ul class="note-pits"><li>n = 0 要回傳 0。</li><li>檢查平方時要先轉 <code>long long</code>，<code>(r + 1)²</code> 會超過 <code>int</code> 上限。</li><li>不要只背「開根號」，記得理由是因數成對。</li></ul>
     <p class="art-tags"><a href="../index.html#tag%3A%E6%95%B8%E5%AD%B8"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>數學</a><a href="../index.html#tag%3A%E5%9B%A0%E6%95%B8"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>因數</a></p>
     <h2 class="sec" id="code">C++ 解答 <a class="dl" href="../solutions/0319-bulb-switcher.cpp" download>下載 .cpp</a></h2>
     <div class="code"><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="0" title="資料量大時會超過時間限制（Time Limit Exceeded）">做法一：暴力模擬每一輪 O(n log n)<span class="tle">TLE</span></button><button role="tab" aria-selected="false" data-tab="1" class="best" title="最佳解">做法二：安全整數開根號 O(1)</button></div><div class="pane" data-pane="0"><div class="pane-bar"><span class="dots"><i></i><i></i><i></i></span><span>C++</span><button class="copy" type="button">複製</button></div><pre><code class="language-cpp">class Solution {
@@ -102,6 +128,8 @@ public:
     }
 };
 </code></pre></div></div>
+    <h2 class="sec" id="related">相關題目</h2>
+    <div class="rel"><a href="2911-minimum-changes-to-make-k-semi-palindromes.html"><img src="../assets/img/2911-minimum-changes-to-make-k-semi-palindromes.webp" alt="" loading="lazy"><b>2911. Minimum Changes to Make K Semi-palindromes</b><small>得到 K 個半回文串的最少修改次數</small><span><i class="lv hard">Hard</i>因數</span></a><a href="3732-maximum-product-of-three-elements-after-one-replacement.html"><img src="../assets/img/3732-maximum-product-of-three-elements-after-one-replacement.webp" alt="" loading="lazy"><b>3732. Maximum Product of Three Elements After One Replacement</b><small>一次替換後的三元素最大乘積</small><span><i class="lv medium">Medium</i>數學</span></a><a href="1201-ugly-number-iii.html"><img src="../assets/img/1201-ugly-number-iii.webp" alt="" loading="lazy"><b>1201. Ugly Number III</b><small>醜數 III</small><span><i class="lv medium">Medium</i>數學</span></a><a href="3947-maximum-number-of-items-from-sale-ii.html"><img src="../assets/img/3947-maximum-number-of-items-from-sale-ii.webp" alt="" loading="lazy"><b>3947. Maximum Number of Items From Sale II</b><small>特賣會最多能拿幾件 II</small><span><i class="lv medium">Medium</i>數學</span></a></div>
   </article>
   <nav class="art-nav">
       <a class="prev" href="2262-total-appeal-of-a-string.html" style="--cover:url('img/2262-total-appeal-of-a-string.webp')"><small><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>上一篇</small><b>2262. Total Appeal of A String</b></a>
@@ -122,7 +150,7 @@ public:
     <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 選擇</span><span><kbd>Enter</kbd> 開啟</span><span><kbd>Esc</kbd> 關閉</span></div>
   </div>
 </div>
-<script src="../assets/search-index.js?v=5f98f6f2"></script>
-<script src="../assets/site.js?v=5f98f6f2"></script>
+<script src="../assets/search-index.js?v=5d95b819"></script>
+<script src="../assets/site.js?v=5d95b819"></script>
 </body>
 </html>

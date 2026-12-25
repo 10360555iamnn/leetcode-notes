@@ -4,29 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2104. Sum of Subarray Ranges 子陣列範圍和 · 每日 LeetCode 筆記</title>
-<meta name="description" content="直接做法是固定左端往右延伸，邊走邊更新最大和最小，O(n²)。進階要 O(n)：範圍總和 = 每段最大值的總和 − 每段最小值的總和。每個數字算自己在幾段裡當最大，用單調堆疊找左右第一個比它大的牆，一樣大的數字一邊用 &lt;、一邊用 ≤ 才不會重複算；最小值把全部數字變號，重用同一個函式。時間 O(n)，空間 O(n)。">
+<meta name="description" content="子陣列範圍和：範圍總和 = 每段最大值的總和 − 每段最小值的總和。改成算每個數字在幾段裡當最大。">
+<link rel="canonical" href="https://10360555iamnn.github.io/leetcode-notes/problems/2104-sum-of-subarray-ranges.html">
+<meta property="og:site_name" content="每日 LeetCode 筆記">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="article">
+<meta property="og:title" content="2104. Sum of Subarray Ranges 子陣列範圍和 · 每日 LeetCode 筆記">
+<meta property="og:description" content="子陣列範圍和：範圍總和 = 每段最大值的總和 − 每段最小值的總和。改成算每個數字在幾段裡當最大。">
+<meta property="og:url" content="https://10360555iamnn.github.io/leetcode-notes/problems/2104-sum-of-subarray-ranges.html">
+<meta property="og:image" content="https://10360555iamnn.github.io/leetcode-notes/assets/og/2104-sum-of-subarray-ranges.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"2104. Sum of Subarray Ranges 子陣列範圍和","description":"子陣列範圍和：範圍總和 = 每段最大值的總和 − 每段最小值的總和。改成算每個數字在幾段裡當最大。","inLanguage":"zh-Hant","thumbnailUrl":["https://10360555iamnn.github.io/leetcode-notes/assets/og/2104-sum-of-subarray-ranges.jpg"],"uploadDate":"2026-12-20T00:00:00+08:00","embedUrl":"https://www.youtube.com/embed/Gr7c3mCvF20","duration":"PT11M28S","hasPart":[{"@type":"Clip","name":"開場","startOffset":0,"endOffset":18,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2104-sum-of-subarray-ranges.html?t=0"},{"@type":"Clip","name":"先認識兩個名詞","startOffset":18,"endOffset":44,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2104-sum-of-subarray-ranges.html?t=18"},{"@type":"Clip","name":"題目","startOffset":44,"endOffset":63,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2104-sum-of-subarray-ranges.html?t=44"},{"@type":"Clip","name":"範例","startOffset":63,"endOffset":87,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2104-sum-of-subarray-ranges.html?t=63"},{"@type":"Clip","name":"直接的做法：固定左端，往右延伸","startOffset":87,"endOffset":117,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2104-sum-of-subarray-ranges.html?t=87"},{"@type":"Clip","name":"觀察①：拆成兩半","startOffset":117,"endOffset":145,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2104-sum-of-subarray-ranges.html?t=117"},{"@type":"Clip","name":"觀察②：每個數字，當幾次最大？","startOffset":145,"endOffset":207,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2104-sum-of-subarray-ranges.html?t=145"},{"@type":"Clip","name":"觀察③：一樣大的數字","startOffset":207,"endOffset":252,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2104-sum-of-subarray-ranges.html?t=207"},{"@type":"Clip","name":"觀察④：單調堆疊找牆壁","startOffset":252,"endOffset":303,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2104-sum-of-subarray-ranges.html?t=252"},{"@type":"Clip","name":"觀察⑤：最小值？全部變號","startOffset":303,"endOffset":334,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2104-sum-of-subarray-ranges.html?t=303"},{"@type":"Clip","name":"實際跑一次","startOffset":334,"endOffset":396,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2104-sum-of-subarray-ranges.html?t=334"},{"@type":"Clip","name":"邊寫程式邊講解","startOffset":396,"endOffset":507,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2104-sum-of-subarray-ranges.html?t=396"},{"@type":"Clip","name":"程式複習①：整份程式分四塊","startOffset":507,"endOffset":540,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2104-sum-of-subarray-ranges.html?t=507"},{"@type":"Clip","name":"程式複習②：跟著程式走一遍","startOffset":540,"endOffset":592,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2104-sum-of-subarray-ranges.html?t=540"},{"@type":"Clip","name":"複雜度","startOffset":592,"endOffset":617,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2104-sum-of-subarray-ranges.html?t=592"},{"@type":"Clip","name":"易錯點","startOffset":617,"endOffset":656,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2104-sum-of-subarray-ranges.html?t=617"},{"@type":"Clip","name":"總結 & 相關練習","startOffset":656,"endOffset":688,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2104-sum-of-subarray-ranges.html?t=656"}]}</script>
 <link rel="icon" href="../assets/img/avatar.jpg" type="image/jpeg">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=5f98f6f2">
+<link rel="stylesheet" href="../assets/style.css?v=5d95b819">
 </head>
 <body data-root="../">
 <header class="nav" id="nav">
   <a class="nav-brand" href="../index.html"><img src="../assets/img/avatar.jpg" alt="">每日 LeetCode 筆記</a>
   <nav class="nav-links" id="nav-links">
-    <a href="../index.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>首頁</a>
-    <a href="../problems.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>題單</a>
-    <a href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>經典題</a>
-    <a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題</a>
-    <a href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>動態規劃刷題單</a>
-    <a href="../about.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
-    <a href="https://www.youtube.com/@nn-leetcode" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>YouTube</a>
+    <a href="../index.html" data-nav="home"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>首頁</a>
+    <a href="../roadmap.html" data-nav="roadmap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>刷題路線</a>
+    <a href="../problems.html" data-nav="problems"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>全部題目</a>
+    <div class="nav-drop"><button type="button" id="nav-series" data-nav="series" aria-expanded="false" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>影片系列<svg class="ic caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-sub"><a href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C">經典題<em>1</em></a><a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C">每日一題<em>48</em></a><a href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE">動態規劃刷題單<em>4</em></a></div></div>
+    <a href="../about.html" data-nav="about"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
   </nav>
   <div class="nav-tools">
     <button class="icon-btn" id="search-btn" type="button" aria-label="搜尋（Ctrl+K）"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
     <button class="icon-btn" id="theme-btn" type="button" aria-label="切換深色模式"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+    <a class="icon-btn nav-yt" href="https://www.youtube.com/@nn-leetcode" target="_blank" rel="noopener" aria-label="YouTube 頻道" title="YouTube 頻道"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
     <button class="icon-btn nav-menu" id="menu-btn" type="button" aria-label="選單" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
@@ -40,7 +52,7 @@
   </div>
 </section>
 <div class="container">
-<aside class="sidebar"><div class="sticky"><div class="side-card profile">
+<aside class="sidebar has-toc"><div class="side-card profile">
   <img class="avatar" src="../assets/img/avatar.jpg" alt="頭像">
   <div class="author">每日leetcode</div>
   <div class="bio">用手寫筆記講解 LeetCode</div>
@@ -58,23 +70,37 @@
     <a class="" href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C" data-series-link="經典題"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>經典題<em>1</em></a>
     <a class="on" href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C" data-series-link="每日一題"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題<em>48</em></a>
     <a class="" href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE" data-series-link="動態規劃刷題單"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>動態規劃刷題單<em>4</em></a>
-    <a class="" href="../problems.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>題目清單<em>58</em></a>
+    <a class="" href="../roadmap.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>刷題路線<em>10</em></a>
+    <a class="" href="../problems.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>全部題目<em>58</em></a>
     <a class="" href="../about.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
   </nav>
 </div>
 <div class="side-card widget toc">
   <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>目錄</h3>
-  <ol><li><a href="#video">講解影片</a></li><li><a href="#notes">重點整理</a></li><li><a href="#code">C++ 解答</a></li><li class="sub"><a href="#code" data-goto-tab="0">做法一：固定左端往右延伸 O(n²)</a></li><li class="sub"><a href="#code" data-goto-tab="1">做法二：單調堆疊 O(n)</a></li></ol>
+  <ol><li><a href="#video">講解影片</a></li><li><a href="#chapters">影片章節</a></li><li><a href="#notes">重點整理</a></li><li><a href="#code">C++ 解答</a></li><li class="sub"><a href="#code" data-goto-tab="0">做法一：固定左端往右延伸 O(n²)</a></li><li class="sub"><a href="#code" data-goto-tab="1">做法二：單調堆疊 O(n)</a></li><li><a href="#related">相關題目</a></li></ol>
 </div>
-</div></aside>
-<main class="main">
+</aside>
+<main class="main with-toc">
+  <nav class="toc-m" aria-label="目錄"><a href="#video">講解影片</a><a href="#chapters">影片章節</a><a href="#notes">重點整理</a><a href="#code">C++ 解答</a><a href="#related">相關題目</a></nav>
   <article class="article">
     <p class="art-cat"><a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題</a></p>
     <h2 class="sec" id="video">講解影片</h2>
-    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/Gr7c3mCvF20" title="2104. Sum of Subarray Ranges" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    <div class="video"><iframe id="player" src="https://www.youtube-nocookie.com/embed/Gr7c3mCvF20" title="2104. Sum of Subarray Ranges" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
     <p class="art-links"><a class="btn lc" href="https://leetcode.com/problems/2104-sum-of-subarray-ranges/" target="_blank" rel="noopener">LeetCode 2104 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a><a class="btn yt" href="https://www.youtube.com/watch?v=Gr7c3mCvF20" target="_blank" rel="noopener">在 YouTube 觀看 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></p>
+    <details class="chaps" id="chapters" open><summary>影片章節<em>17 段 · 點了就跳到那裡</em></summary>
+      <ol><li><a href="https://www.youtube.com/watch?v=Gr7c3mCvF20&amp;t=0s" data-t="0" target="_blank" rel="noopener"><time>0:00</time><span>開場</span></a></li><li><a href="https://www.youtube.com/watch?v=Gr7c3mCvF20&amp;t=18s" data-t="18" target="_blank" rel="noopener"><time>0:18</time><span>先認識兩個名詞</span></a></li><li><a href="https://www.youtube.com/watch?v=Gr7c3mCvF20&amp;t=44s" data-t="44" target="_blank" rel="noopener"><time>0:44</time><span>題目</span></a></li><li><a href="https://www.youtube.com/watch?v=Gr7c3mCvF20&amp;t=63s" data-t="63" target="_blank" rel="noopener"><time>1:03</time><span>範例</span></a></li><li><a href="https://www.youtube.com/watch?v=Gr7c3mCvF20&amp;t=87s" data-t="87" target="_blank" rel="noopener"><time>1:27</time><span>直接的做法：固定左端，往右延伸</span></a></li><li><a href="https://www.youtube.com/watch?v=Gr7c3mCvF20&amp;t=117s" data-t="117" target="_blank" rel="noopener"><time>1:57</time><span>觀察①：拆成兩半</span></a></li><li><a href="https://www.youtube.com/watch?v=Gr7c3mCvF20&amp;t=145s" data-t="145" target="_blank" rel="noopener"><time>2:25</time><span>觀察②：每個數字，當幾次最大？</span></a></li><li><a href="https://www.youtube.com/watch?v=Gr7c3mCvF20&amp;t=207s" data-t="207" target="_blank" rel="noopener"><time>3:27</time><span>觀察③：一樣大的數字</span></a></li><li><a href="https://www.youtube.com/watch?v=Gr7c3mCvF20&amp;t=252s" data-t="252" target="_blank" rel="noopener"><time>4:12</time><span>觀察④：單調堆疊找牆壁</span></a></li><li><a href="https://www.youtube.com/watch?v=Gr7c3mCvF20&amp;t=303s" data-t="303" target="_blank" rel="noopener"><time>5:03</time><span>觀察⑤：最小值？全部變號</span></a></li><li><a href="https://www.youtube.com/watch?v=Gr7c3mCvF20&amp;t=334s" data-t="334" target="_blank" rel="noopener"><time>5:34</time><span>實際跑一次</span></a></li><li><a href="https://www.youtube.com/watch?v=Gr7c3mCvF20&amp;t=396s" data-t="396" target="_blank" rel="noopener"><time>6:36</time><span>邊寫程式邊講解</span></a></li><li><a href="https://www.youtube.com/watch?v=Gr7c3mCvF20&amp;t=507s" data-t="507" target="_blank" rel="noopener"><time>8:27</time><span>程式複習①：整份程式分四塊</span></a></li><li><a href="https://www.youtube.com/watch?v=Gr7c3mCvF20&amp;t=540s" data-t="540" target="_blank" rel="noopener"><time>9:00</time><span>程式複習②：跟著程式走一遍</span></a></li><li><a href="https://www.youtube.com/watch?v=Gr7c3mCvF20&amp;t=592s" data-t="592" target="_blank" rel="noopener"><time>9:52</time><span>複雜度</span></a></li><li><a href="https://www.youtube.com/watch?v=Gr7c3mCvF20&amp;t=617s" data-t="617" target="_blank" rel="noopener"><time>10:17</time><span>易錯點</span></a></li><li><a href="https://www.youtube.com/watch?v=Gr7c3mCvF20&amp;t=656s" data-t="656" target="_blank" rel="noopener"><time>10:56</time><span>總結 &amp; 相關練習</span></a></li></ol>
+    </details><script>if(matchMedia('(max-width:767px)').matches)document.getElementById('chapters').open=false</script>
+    <div class="prog"><div class="prog-head"><b>學習紀錄</b><small>存在這個瀏覽器裡，換裝置不會同步</small></div>
+      <div class="prog-row"><span>2104. Sum of Subarray Ranges</span><button type="button" data-prog="2104" data-set="done" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>已完成</button><button type="button" data-prog="2104" data-set="review" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v5h-5"/></svg>要複習</button></div>
+    </div>
     <h2 class="sec" id="notes">重點整理</h2>
-    <p>直接做法是固定左端往右延伸，邊走邊更新最大和最小，O(n²)。進階要 O(n)：範圍總和 = 每段最大值的總和 − 每段最小值的總和。每個數字算自己在幾段裡當最大，用單調堆疊找左右第一個比它大的牆，一樣大的數字一邊用 &lt;、一邊用 ≤ 才不會重複算；最小值把全部數字變號，重用同一個函式。時間 O(n)，空間 O(n)。</p>
+    <div class="note-idea"><b>核心想法</b><p>範圍總和 = 每段最大值的總和 − 每段最小值的總和。改成算每個數字在幾段裡當最大。</p></div>
+    <h3 class="note-h">步驟</h3>
+    <ol class="note-steps"><li>用單調棧找每個數字左右第一個比它大的牆。</li><li>貢獻 = 數字 × 左邊距離 × 右邊距離，全部加起來就是最大值的總和。</li><li>把全部數字變號，再跑一次同一個函式，處理最小值。</li></ol>
+    <h3 class="note-h">複雜度</h3>
+    <div class="note-cx"><table><thead><tr><th>做法</th><th>時間</th><th>空間</th></tr></thead><tbody><tr><td>固定左端往右延伸</td><td>O(n²)</td><td>O(1)</td></tr><tr><td>單調棧</td><td>O(n)</td><td>O(n)</td></tr></tbody></table></div>
+    <h3 class="note-h">易錯點</h3>
+    <ul class="note-pits"><li>結尾要把棧清空（右牆當作 n），不然越來越大的數字會漏算。</li><li>一樣大的數字，一邊找「大於」、另一邊找「大於或等於」，才不會重複算。</li><li>先轉 <code>long long</code> 再乘。</li></ul>
     <p class="art-tags"><a href="../index.html#tag%3A%E9%99%A3%E5%88%97"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>陣列</a><a href="../index.html#tag%3A%E5%A0%86%E7%96%8A"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>堆疊</a><a href="../index.html#tag%3A%E5%96%AE%E8%AA%BF%E6%A3%A7"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>單調棧</a></p>
     <h2 class="sec" id="code">C++ 解答 <a class="dl" href="../solutions/2104-sum-of-subarray-ranges.cpp" download>下載 .cpp</a></h2>
     <div class="code"><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="0">做法一：固定左端往右延伸 O(n²)</button><button role="tab" aria-selected="false" data-tab="1" class="best" title="最佳解">做法二：單調堆疊 O(n)</button></div><div class="pane" data-pane="0"><div class="pane-bar"><span class="dots"><i></i><i></i><i></i></span><span>C++</span><button class="copy" type="button">複製</button></div><pre><code class="language-cpp">class Solution {
@@ -116,6 +142,8 @@ public:
     }
 };
 </code></pre></div></div>
+    <h2 class="sec" id="related">相關題目</h2>
+    <div class="rel"><a href="3561-resulting-string-after-adjacent-removals.html"><img src="../assets/img/3561-resulting-string-after-adjacent-removals.webp" alt="" loading="lazy"><b>3561. Resulting String After Adjacent Removals</b><small>移除相鄰字元後的結果字串</small><span><i class="lv medium">Medium</i>堆疊</span></a><a href="0042-trapping-rain-water.html"><img src="../assets/img/0042-trapping-rain-water.webp" alt="" loading="lazy"><b>42. Trapping Rain Water</b><small>接雨水</small><span><i class="lv hard">Hard</i>單調棧</span></a><a href="3872-longest-arithmetic-sequence-after-changing-at-most-one-element.html"><img src="../assets/img/3872-longest-arithmetic-sequence-after-changing-at-most-one-element.webp" alt="" loading="lazy"><b>3872. Longest Arithmetic Sequence After Changing At Most One Element</b><small>最多修改一個元素後的最長等差子陣列</small><span><i class="lv medium">Medium</i>陣列</span></a><a href="3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element.html"><img src="../assets/img/3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element.webp" alt="" loading="lazy"><b>3738. Longest Non-Decreasing Subarray After Replacing at Most One Element</b><small>最多替換一個元素後的最長非遞減子陣列</small><span><i class="lv medium">Medium</i>陣列</span></a></div>
   </article>
   <nav class="art-nav">
       <a class="prev" href="1961-check-if-string-is-a-prefix-of-array.html" style="--cover:url('img/1961-check-if-string-is-a-prefix-of-array.webp')"><small><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>上一篇</small><b>1961. Check If String Is a Prefix of Array</b></a>
@@ -136,7 +164,7 @@ public:
     <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 選擇</span><span><kbd>Enter</kbd> 開啟</span><span><kbd>Esc</kbd> 關閉</span></div>
   </div>
 </div>
-<script src="../assets/search-index.js?v=5f98f6f2"></script>
-<script src="../assets/site.js?v=5f98f6f2"></script>
+<script src="../assets/search-index.js?v=5d95b819"></script>
+<script src="../assets/site.js?v=5d95b819"></script>
 </body>
 </html>

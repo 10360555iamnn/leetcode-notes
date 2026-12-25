@@ -4,29 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3331. Find Subtree Sizes After Changes 修改後的子樹大小 · 每日 LeetCode 筆記</title>
-<meta name="description" content="一次 DFS 搞定：每個字母放一個書籤 last[c]，記住目前路徑上最近的同字母節點。進入 x 時用舊書籤決定新父節點（沒有就用原本的父節點），把書籤改成 x；離開 x 時還原書籤，並把 x 的子樹大小加給新父節點。O(n) 時間。">
+<meta name="description" content="修改後的子樹大小：一次 DFS 搞定：每個字母放一個書籤，記住目前路徑上最近的同字母節點。">
+<link rel="canonical" href="https://10360555iamnn.github.io/leetcode-notes/problems/3331-find-subtree-sizes-after-changes.html">
+<meta property="og:site_name" content="每日 LeetCode 筆記">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="article">
+<meta property="og:title" content="3331. Find Subtree Sizes After Changes 修改後的子樹大小 · 每日 LeetCode 筆記">
+<meta property="og:description" content="修改後的子樹大小：一次 DFS 搞定：每個字母放一個書籤，記住目前路徑上最近的同字母節點。">
+<meta property="og:url" content="https://10360555iamnn.github.io/leetcode-notes/problems/3331-find-subtree-sizes-after-changes.html">
+<meta property="og:image" content="https://10360555iamnn.github.io/leetcode-notes/assets/og/3331-find-subtree-sizes-after-changes.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"3331. Find Subtree Sizes After Changes 修改後的子樹大小","description":"修改後的子樹大小：一次 DFS 搞定：每個字母放一個書籤，記住目前路徑上最近的同字母節點。","inLanguage":"zh-Hant","thumbnailUrl":["https://10360555iamnn.github.io/leetcode-notes/assets/og/3331-find-subtree-sizes-after-changes.jpg"],"uploadDate":"2026-11-21T00:00:00+08:00","embedUrl":"https://www.youtube.com/embed/sxCylLPdw7g","duration":"PT11M4S","hasPart":[{"@type":"Clip","name":"開場","startOffset":0,"endOffset":13,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3331-find-subtree-sizes-after-changes.html?t=0"},{"@type":"Clip","name":"先認識幾個名詞","startOffset":13,"endOffset":59,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3331-find-subtree-sizes-after-changes.html?t=13"},{"@type":"Clip","name":"題目","startOffset":59,"endOffset":102,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3331-find-subtree-sizes-after-changes.html?t=59"},{"@type":"Clip","name":"範例一","startOffset":102,"endOffset":159,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3331-find-subtree-sizes-after-changes.html?t=102"},{"@type":"Clip","name":"範例二","startOffset":159,"endOffset":194,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3331-find-subtree-sizes-after-changes.html?t=159"},{"@type":"Clip","name":"直接做為什麼太慢","startOffset":194,"endOffset":231,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3331-find-subtree-sizes-after-changes.html?t=194"},{"@type":"Clip","name":"想法一：深度優先搜尋","startOffset":231,"endOffset":281,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3331-find-subtree-sizes-after-changes.html?t=231"},{"@type":"Clip","name":"想法二：每個字母一個書籤","startOffset":281,"endOffset":347,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3331-find-subtree-sizes-after-changes.html?t=281"},{"@type":"Clip","name":"想法三：子樹大小","startOffset":347,"endOffset":394,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3331-find-subtree-sizes-after-changes.html?t=347"},{"@type":"Clip","name":"實際跑一次（範例二）","startOffset":394,"endOffset":491,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3331-find-subtree-sizes-after-changes.html?t=394"},{"@type":"Clip","name":"程式碼","startOffset":491,"endOffset":556,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3331-find-subtree-sizes-after-changes.html?t=491"},{"@type":"Clip","name":"複雜度","startOffset":556,"endOffset":582,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3331-find-subtree-sizes-after-changes.html?t=556"},{"@type":"Clip","name":"易錯點","startOffset":582,"endOffset":625,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3331-find-subtree-sizes-after-changes.html?t=582"},{"@type":"Clip","name":"總結 & 相關練習","startOffset":625,"endOffset":664,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3331-find-subtree-sizes-after-changes.html?t=625"}]}</script>
 <link rel="icon" href="../assets/img/avatar.jpg" type="image/jpeg">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=5f98f6f2">
+<link rel="stylesheet" href="../assets/style.css?v=5d95b819">
 </head>
 <body data-root="../">
 <header class="nav" id="nav">
   <a class="nav-brand" href="../index.html"><img src="../assets/img/avatar.jpg" alt="">每日 LeetCode 筆記</a>
   <nav class="nav-links" id="nav-links">
-    <a href="../index.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>首頁</a>
-    <a href="../problems.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>題單</a>
-    <a href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>經典題</a>
-    <a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題</a>
-    <a href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>動態規劃刷題單</a>
-    <a href="../about.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
-    <a href="https://www.youtube.com/@nn-leetcode" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>YouTube</a>
+    <a href="../index.html" data-nav="home"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>首頁</a>
+    <a href="../roadmap.html" data-nav="roadmap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>刷題路線</a>
+    <a href="../problems.html" data-nav="problems"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>全部題目</a>
+    <div class="nav-drop"><button type="button" id="nav-series" data-nav="series" aria-expanded="false" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>影片系列<svg class="ic caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-sub"><a href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C">經典題<em>1</em></a><a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C">每日一題<em>48</em></a><a href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE">動態規劃刷題單<em>4</em></a></div></div>
+    <a href="../about.html" data-nav="about"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
   </nav>
   <div class="nav-tools">
     <button class="icon-btn" id="search-btn" type="button" aria-label="搜尋（Ctrl+K）"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
     <button class="icon-btn" id="theme-btn" type="button" aria-label="切換深色模式"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+    <a class="icon-btn nav-yt" href="https://www.youtube.com/@nn-leetcode" target="_blank" rel="noopener" aria-label="YouTube 頻道" title="YouTube 頻道"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
     <button class="icon-btn nav-menu" id="menu-btn" type="button" aria-label="選單" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
@@ -40,7 +52,7 @@
   </div>
 </section>
 <div class="container">
-<aside class="sidebar"><div class="sticky"><div class="side-card profile">
+<aside class="sidebar has-toc"><div class="side-card profile">
   <img class="avatar" src="../assets/img/avatar.jpg" alt="頭像">
   <div class="author">每日leetcode</div>
   <div class="bio">用手寫筆記講解 LeetCode</div>
@@ -58,23 +70,37 @@
     <a class="" href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C" data-series-link="經典題"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>經典題<em>1</em></a>
     <a class="on" href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C" data-series-link="每日一題"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題<em>48</em></a>
     <a class="" href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE" data-series-link="動態規劃刷題單"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>動態規劃刷題單<em>4</em></a>
-    <a class="" href="../problems.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>題目清單<em>58</em></a>
+    <a class="" href="../roadmap.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>刷題路線<em>10</em></a>
+    <a class="" href="../problems.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>全部題目<em>58</em></a>
     <a class="" href="../about.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
   </nav>
 </div>
 <div class="side-card widget toc">
   <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>目錄</h3>
-  <ol><li><a href="#video">講解影片</a></li><li><a href="#notes">重點整理</a></li><li><a href="#code">C++ 解答</a></li></ol>
+  <ol><li><a href="#video">講解影片</a></li><li><a href="#chapters">影片章節</a></li><li><a href="#notes">重點整理</a></li><li><a href="#code">C++ 解答</a></li><li><a href="#related">相關題目</a></li></ol>
 </div>
-</div></aside>
-<main class="main">
+</aside>
+<main class="main with-toc">
+  <nav class="toc-m" aria-label="目錄"><a href="#video">講解影片</a><a href="#chapters">影片章節</a><a href="#notes">重點整理</a><a href="#code">C++ 解答</a><a href="#related">相關題目</a></nav>
   <article class="article">
     <p class="art-cat"><a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題</a></p>
     <h2 class="sec" id="video">講解影片</h2>
-    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/sxCylLPdw7g" title="3331. Find Subtree Sizes After Changes" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    <div class="video"><iframe id="player" src="https://www.youtube-nocookie.com/embed/sxCylLPdw7g" title="3331. Find Subtree Sizes After Changes" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
     <p class="art-links"><a class="btn lc" href="https://leetcode.com/problems/find-subtree-sizes-after-changes/" target="_blank" rel="noopener">LeetCode 3331 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a><a class="btn yt" href="https://www.youtube.com/watch?v=sxCylLPdw7g" target="_blank" rel="noopener">在 YouTube 觀看 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></p>
+    <details class="chaps" id="chapters" open><summary>影片章節<em>14 段 · 點了就跳到那裡</em></summary>
+      <ol><li><a href="https://www.youtube.com/watch?v=sxCylLPdw7g&amp;t=0s" data-t="0" target="_blank" rel="noopener"><time>0:00</time><span>開場</span></a></li><li><a href="https://www.youtube.com/watch?v=sxCylLPdw7g&amp;t=13s" data-t="13" target="_blank" rel="noopener"><time>0:13</time><span>先認識幾個名詞</span></a></li><li><a href="https://www.youtube.com/watch?v=sxCylLPdw7g&amp;t=59s" data-t="59" target="_blank" rel="noopener"><time>0:59</time><span>題目</span></a></li><li><a href="https://www.youtube.com/watch?v=sxCylLPdw7g&amp;t=102s" data-t="102" target="_blank" rel="noopener"><time>1:42</time><span>範例一</span></a></li><li><a href="https://www.youtube.com/watch?v=sxCylLPdw7g&amp;t=159s" data-t="159" target="_blank" rel="noopener"><time>2:39</time><span>範例二</span></a></li><li><a href="https://www.youtube.com/watch?v=sxCylLPdw7g&amp;t=194s" data-t="194" target="_blank" rel="noopener"><time>3:14</time><span>直接做為什麼太慢</span></a></li><li><a href="https://www.youtube.com/watch?v=sxCylLPdw7g&amp;t=231s" data-t="231" target="_blank" rel="noopener"><time>3:51</time><span>想法一：深度優先搜尋</span></a></li><li><a href="https://www.youtube.com/watch?v=sxCylLPdw7g&amp;t=281s" data-t="281" target="_blank" rel="noopener"><time>4:41</time><span>想法二：每個字母一個書籤</span></a></li><li><a href="https://www.youtube.com/watch?v=sxCylLPdw7g&amp;t=347s" data-t="347" target="_blank" rel="noopener"><time>5:47</time><span>想法三：子樹大小</span></a></li><li><a href="https://www.youtube.com/watch?v=sxCylLPdw7g&amp;t=394s" data-t="394" target="_blank" rel="noopener"><time>6:34</time><span>實際跑一次（範例二）</span></a></li><li><a href="https://www.youtube.com/watch?v=sxCylLPdw7g&amp;t=491s" data-t="491" target="_blank" rel="noopener"><time>8:11</time><span>程式碼</span></a></li><li><a href="https://www.youtube.com/watch?v=sxCylLPdw7g&amp;t=556s" data-t="556" target="_blank" rel="noopener"><time>9:16</time><span>複雜度</span></a></li><li><a href="https://www.youtube.com/watch?v=sxCylLPdw7g&amp;t=582s" data-t="582" target="_blank" rel="noopener"><time>9:42</time><span>易錯點</span></a></li><li><a href="https://www.youtube.com/watch?v=sxCylLPdw7g&amp;t=625s" data-t="625" target="_blank" rel="noopener"><time>10:25</time><span>總結 &amp; 相關練習</span></a></li></ol>
+    </details><script>if(matchMedia('(max-width:767px)').matches)document.getElementById('chapters').open=false</script>
+    <div class="prog"><div class="prog-head"><b>學習紀錄</b><small>存在這個瀏覽器裡，換裝置不會同步</small></div>
+      <div class="prog-row"><span>3331. Find Subtree Sizes After Changes</span><button type="button" data-prog="3331" data-set="done" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>已完成</button><button type="button" data-prog="3331" data-set="review" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v5h-5"/></svg>要複習</button></div>
+    </div>
     <h2 class="sec" id="notes">重點整理</h2>
-    <p>一次 DFS 搞定：每個字母放一個書籤 last[c]，記住目前路徑上最近的同字母節點。進入 x 時用舊書籤決定新父節點（沒有就用原本的父節點），把書籤改成 x；離開 x 時還原書籤，並把 x 的子樹大小加給新父節點。O(n) 時間。</p>
+    <div class="note-idea"><b>核心想法</b><p>一次 DFS 搞定：每個字母放一個書籤，記住目前路徑上最近的同字母節點。</p></div>
+    <h3 class="note-h">步驟</h3>
+    <ol class="note-steps"><li>進入 x：用舊書籤決定新父節點，沒有就用原本的父節點。</li><li>把這個字母的書籤改成 x，再往下走。</li><li>離開 x：還原書籤，並把 x 的子樹大小加給新父節點。</li></ol>
+    <h3 class="note-h">複雜度</h3>
+    <div class="note-cx"><table><thead><tr><th>做法</th><th>時間</th><th>空間</th></tr></thead><tbody><tr><td>一次 DFS + 字母書籤</td><td>O(n)</td><td>O(n)</td></tr></tbody></table></div>
+    <h3 class="note-h">易錯點</h3>
+    <ul class="note-pits"><li>所有節點要「同時」改，一個一個改會得到不同的答案。</li><li>離開時要還原書籤，不然別的分支會接到不是祖先的節點。</li><li>先用舊書籤找新父節點，再更新書籤，否則 x 會變成自己的父節點。</li></ul>
     <p class="art-tags"><a href="../index.html#tag%3A%E6%A8%B9"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>樹</a><a href="../index.html#tag%3A%E6%B7%B1%E5%BA%A6%E5%84%AA%E5%85%88%E6%90%9C%E5%B0%8B"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>深度優先搜尋</a><a href="../index.html#tag%3A%E5%AD%97%E4%B8%B2"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>字串</a></p>
     <h2 class="sec" id="code">C++ 解答 <a class="dl" href="../solutions/3331-find-subtree-sizes-after-changes.cpp" download>下載 .cpp</a></h2>
     <div class="code"><div class="pane" data-pane="0"><div class="pane-bar"><span class="dots"><i></i><i></i><i></i></span><span>C++ · 一次 DFS + 字母書籤</span><button class="copy" type="button">複製</button></div><pre><code class="language-cpp">class Solution {
@@ -98,6 +124,8 @@ public:
     }
 };
 </code></pre></div></div>
+    <h2 class="sec" id="related">相關題目</h2>
+    <div class="rel"><a href="2097-valid-arrangement-of-pairs.html"><img src="../assets/img/2097-valid-arrangement-of-pairs.webp" alt="" loading="lazy"><b>2097. Valid Arrangement of Pairs</b><small>合法重新排列數對</small><span><i class="lv hard">Hard</i>深度優先搜尋</span></a><a href="2914-minimum-number-of-changes-to-make-binary-string-beautiful.html"><img src="../assets/img/2914-minimum-number-of-changes-to-make-binary-string-beautiful.webp" alt="" loading="lazy"><b>2914. Minimum Number of Changes to Make Binary String Beautiful</b><small>使二進位字串變美麗的最少修改次數</small><span><i class="lv medium">Medium</i>字串</span></a><a href="1202-smallest-string-with-swaps.html"><img src="../assets/img/1202-smallest-string-with-swaps.webp" alt="" loading="lazy"><b>1202. Smallest String With Swaps</b><small>交換字串中的元素</small><span><i class="lv medium">Medium</i>字串</span></a><a href="3561-resulting-string-after-adjacent-removals.html"><img src="../assets/img/3561-resulting-string-after-adjacent-removals.webp" alt="" loading="lazy"><b>3561. Resulting String After Adjacent Removals</b><small>移除相鄰字元後的結果字串</small><span><i class="lv medium">Medium</i>字串</span></a></div>
   </article>
   <nav class="art-nav">
       <a class="prev" href="3041-maximize-consecutive-elements-in-an-array-after-modification.html" style="--cover:url('img/3041-maximize-consecutive-elements-in-an-array-after-modification.webp')"><small><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>上一篇</small><b>3041. Maximize Consecutive Elements in an Array After Modification</b></a>
@@ -118,7 +146,7 @@ public:
     <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 選擇</span><span><kbd>Enter</kbd> 開啟</span><span><kbd>Esc</kbd> 關閉</span></div>
   </div>
 </div>
-<script src="../assets/search-index.js?v=5f98f6f2"></script>
-<script src="../assets/site.js?v=5f98f6f2"></script>
+<script src="../assets/search-index.js?v=5d95b819"></script>
+<script src="../assets/site.js?v=5d95b819"></script>
 </body>
 </html>

@@ -3,36 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>題目清單 · 每日 LeetCode 筆記</title>
-<meta name="description" content="已講解 58 道 LeetCode 題目。">
+<title>全部題目 · 每日 LeetCode 筆記</title>
+<meta name="description" content="已講解 58 道 LeetCode 題目，可以依難度、標籤和學習進度篩選。">
+<link rel="canonical" href="https://10360555iamnn.github.io/leetcode-notes/problems.html">
+<meta property="og:site_name" content="每日 LeetCode 筆記">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="website">
+<meta property="og:title" content="全部題目 · 每日 LeetCode 筆記">
+<meta property="og:description" content="已講解 58 道 LeetCode 題目，可以依難度、標籤和學習進度篩選。">
+<meta property="og:url" content="https://10360555iamnn.github.io/leetcode-notes/problems.html">
+<meta property="og:image" content="https://10360555iamnn.github.io/leetcode-notes/assets/og/site.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/avatar.jpg" type="image/jpeg">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=5f98f6f2">
+<link rel="stylesheet" href="assets/style.css?v=5d95b819">
 </head>
 <body data-root="">
 <header class="nav" id="nav">
   <a class="nav-brand" href="index.html"><img src="assets/img/avatar.jpg" alt="">每日 LeetCode 筆記</a>
   <nav class="nav-links" id="nav-links">
-    <a href="index.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>首頁</a>
-    <a href="problems.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>題單</a>
-    <a href="index.html#%E7%B6%93%E5%85%B8%E9%A1%8C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>經典題</a>
-    <a href="index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題</a>
-    <a href="index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>動態規劃刷題單</a>
-    <a href="about.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
-    <a href="https://www.youtube.com/@nn-leetcode" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>YouTube</a>
+    <a href="index.html" data-nav="home"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>首頁</a>
+    <a href="roadmap.html" data-nav="roadmap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>刷題路線</a>
+    <a href="problems.html" data-nav="problems" class="on" aria-current="page"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>全部題目</a>
+    <div class="nav-drop"><button type="button" id="nav-series" data-nav="series" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>影片系列<svg class="ic caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-sub"><a href="index.html#%E7%B6%93%E5%85%B8%E9%A1%8C">經典題<em>1</em></a><a href="index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C">每日一題<em>48</em></a><a href="index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE">動態規劃刷題單<em>4</em></a></div></div>
+    <a href="about.html" data-nav="about"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
   </nav>
   <div class="nav-tools">
     <button class="icon-btn" id="search-btn" type="button" aria-label="搜尋（Ctrl+K）"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
     <button class="icon-btn" id="theme-btn" type="button" aria-label="切換深色模式"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+    <a class="icon-btn nav-yt" href="https://www.youtube.com/@nn-leetcode" target="_blank" rel="noopener" aria-label="YouTube 頻道" title="YouTube 頻道"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
     <button class="icon-btn nav-menu" id="menu-btn" type="button" aria-label="選單" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
 <section class="banner" style="--banner:url('img/banner-anim.gif')">
   <div class="banner-inner">
-    <h1>題目清單</h1>
+    <h1>全部題目</h1>
     <p class="banner-sub">目前講解過 58 道題目</p>
     
   </div>
@@ -56,7 +67,8 @@
     <a class="" href="index.html#%E7%B6%93%E5%85%B8%E9%A1%8C" data-series-link="經典題"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>經典題<em>1</em></a>
     <a class="" href="index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C" data-series-link="每日一題"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題<em>48</em></a>
     <a class="" href="index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE" data-series-link="動態規劃刷題單"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>動態規劃刷題單<em>4</em></a>
-    <a class="on" href="problems.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>題目清單<em>58</em></a>
+    <a class="" href="roadmap.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>刷題路線<em>10</em></a>
+    <a class="on" href="problems.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>全部題目<em>58</em></a>
     <a class="" href="about.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
   </nav>
 </div>
@@ -77,413 +89,477 @@
     <circle class="ring-bg" r="92" cx="110" cy="110" stroke-dasharray="433.5 578.1"/><circle class="ring-seg easy" r="92" cx="110" cy="110" stroke-dasharray="98.6 578.1" stroke-dashoffset="0.0"/><circle class="ring-seg medium" r="92" cx="110" cy="110" stroke-dasharray="218.2 578.1" stroke-dashoffset="-104.6"/><circle class="ring-seg hard" r="92" cx="110" cy="110" stroke-dasharray="98.6 578.1" stroke-dashoffset="-328.9"/></g></svg><div class="ring-text"><b>58</b><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg>已講解</span><small>53 支影片</small></div></div>
       <div class="lv-boxes"><button type="button" class="lv-box easy" data-filter="Easy"><span>Easy</span><b>14</b></button><button type="button" class="lv-box medium" data-filter="Medium"><span>Med.</span><b>30</b></button><button type="button" class="lv-box hard" data-filter="Hard"><span>Hard</span><b>14</b></button></div>
     </div>
+    <div class="my-prog" id="my-prog" data-total="58"></div>
     <div class="pr-tabs" role="tablist">
       <button type="button" role="tab" aria-selected="true" data-sort="date"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>最近更新</button>
       <button type="button" role="tab" aria-selected="false" data-sort="num"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>依題號</button>
       <button type="button" role="tab" aria-selected="false" data-sort="level"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>依難易度</button>
-      <span class="pr-filter" id="pr-filter" hidden></span>
+    </div>
+    <div class="pr-filters">
+      <label>難度<select id="f-lv"><option value="">全部</option><option value="Easy">Easy（14）</option><option value="Medium">Medium（30）</option><option value="Hard">Hard（14）</option></select></label>
+      <label>標籤<select id="f-tag"><option value="">全部</option><option value="動態規劃">動態規劃（19）</option><option value="字串">字串（16）</option><option value="數學">數學（9）</option><option value="貪心">貪心（9）</option><option value="陣列">陣列（9）</option><option value="模擬">模擬（6）</option><option value="計數">計數（5）</option><option value="記憶化">記憶化（5）</option><option value="排序">排序（5）</option><option value="雜湊表">雜湊表（5）</option><option value="雙指針">雙指針（4）</option><option value="一次掃描">一次掃描（4）</option><option value="前綴和">前綴和（4）</option><option value="矩陣">矩陣（3）</option><option value="枚舉">枚舉（3）</option><option value="圖">圖（3）</option><option value="單調棧">單調棧（2）</option><option value="優先佇列">優先佇列（2）</option><option value="滑動視窗">滑動視窗（2）</option><option value="因數">因數（2）</option><option value="深度優先搜尋">深度優先搜尋（2）</option><option value="設計">設計（2）</option><option value="二分搜尋">二分搜尋（2）</option><option value="並查集">並查集（2）</option><option value="堆疊">堆疊（2）</option><option value="前綴最大值">前綴最大值（1）</option><option value="有序集合">有序集合（1）</option><option value="單調佇列">單調佇列（1）</option><option value="樹">樹（1）</option><option value="滾動雜湊">滾動雜湊（1）</option><option value="背包">背包（1）</option><option value="排容原理">排容原理（1）</option><option value="拓撲排序">拓撲排序（1）</option><option value="歐拉路徑">歐拉路徑（1）</option><option value="廣度優先搜尋">廣度優先搜尋（1）</option></select></label>
+      <label>進度<select id="f-st"><option value="">全部</option><option value="none">還沒做</option><option value="review">要複習</option><option value="done">已完成</option></select></label>
+      <span class="pr-filter" id="pr-filter" role="status"></span>
     </div>
     <ul class="pr-list" id="pr-list">
-    <li data-lv="Medium" data-n="319" data-date="2026-12-24">
+    <li data-lv="Medium" data-n="319" data-date="2026-12-24" data-tags="數學|因數">
+      <button class="st" type="button" data-n="319" aria-label="319 的學習紀錄"></button>
       <span class="pr-num">319.</span>
       <a class="pr-name" href="problems/0319-bulb-switcher.html"><b>Bulb Switcher</b><small>燈泡開關</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-12-24</span>
       <span class="pr-links"><a href="problems/0319-bulb-switcher.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/bulb-switcher/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Hard" data-n="2262" data-date="2026-12-23">
+    <li data-lv="Hard" data-n="2262" data-date="2026-12-23" data-tags="字串|動態規劃|一次掃描">
+      <button class="st" type="button" data-n="2262" aria-label="2262 的學習紀錄"></button>
       <span class="pr-num">2262.</span>
       <a class="pr-name" href="problems/2262-total-appeal-of-a-string.html"><b>Total Appeal of A String</b><small>字串的總引力</small></a>
       <span class="lv hard">Hard</span>
       <span class="pr-date">2026-12-23</span>
       <span class="pr-links"><a href="problems/2262-total-appeal-of-a-string.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/total-appeal-of-a-string/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Easy" data-n="3545" data-date="2026-12-22">
+    <li data-lv="Easy" data-n="3545" data-date="2026-12-22" data-tags="字串|計數|貪心|排序">
+      <button class="st" type="button" data-n="3545" aria-label="3545 的學習紀錄"></button>
       <span class="pr-num">3545.</span>
       <a class="pr-name" href="problems/3545-minimum-deletions-for-at-most-k-distinct-characters.html"><b>Minimum Deletions for At Most K Distinct Characters</b><small>不同字元數量最多為 K 時的最少刪除數</small></a>
       <span class="lv easy">Easy</span>
       <span class="pr-date">2026-12-22</span>
       <span class="pr-links"><a href="problems/3545-minimum-deletions-for-at-most-k-distinct-characters.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/minimum-deletions-for-at-most-k-distinct-characters/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Hard" data-n="2060" data-date="2026-12-21">
+    <li data-lv="Hard" data-n="2060" data-date="2026-12-21" data-tags="字串|動態規劃|記憶化">
+      <button class="st" type="button" data-n="2060" aria-label="2060 的學習紀錄"></button>
       <span class="pr-num">2060.</span>
       <a class="pr-name" href="problems/2060-check-if-an-original-string-exists-given-two-encoded-strings.html"><b>Check if an Original String Exists Given Two Encoded Strings</b><small>給兩個編碼字串，檢查原字串是否存在</small></a>
       <span class="lv hard">Hard</span>
       <span class="pr-date">2026-12-21</span>
       <span class="pr-links"><a href="problems/2060-check-if-an-original-string-exists-given-two-encoded-strings.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/2060-check-if-an-original-string-exists-given-two-encoded-strings/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="2104" data-date="2026-12-20">
+    <li data-lv="Medium" data-n="2104" data-date="2026-12-20" data-tags="陣列|堆疊|單調棧">
+      <button class="st" type="button" data-n="2104" aria-label="2104 的學習紀錄"></button>
       <span class="pr-num">2104.</span>
       <a class="pr-name" href="problems/2104-sum-of-subarray-ranges.html"><b>Sum of Subarray Ranges</b><small>子陣列範圍和</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-12-20</span>
       <span class="pr-links"><a href="problems/2104-sum-of-subarray-ranges.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/2104-sum-of-subarray-ranges/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Easy" data-n="1961" data-date="2026-12-19">
+    <li data-lv="Easy" data-n="1961" data-date="2026-12-19" data-tags="陣列|字串|雙指針">
+      <button class="st" type="button" data-n="1961" aria-label="1961 的學習紀錄"></button>
       <span class="pr-num">1961.</span>
       <a class="pr-name" href="problems/1961-check-if-string-is-a-prefix-of-array.html"><b>Check If String Is a Prefix of Array</b><small>檢查字串是否為陣列前綴</small></a>
       <span class="lv easy">Easy</span>
       <span class="pr-date">2026-12-19</span>
       <span class="pr-links"><a href="problems/1961-check-if-string-is-a-prefix-of-array.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/1961-check-if-string-is-a-prefix-of-array/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Hard" data-n="3500" data-date="2026-12-18">
+    <li data-lv="Hard" data-n="3500" data-date="2026-12-18" data-tags="陣列|動態規劃|前綴和">
+      <button class="st" type="button" data-n="3500" aria-label="3500 的學習紀錄"></button>
       <span class="pr-num">3500.</span>
       <a class="pr-name" href="problems/3500-minimum-cost-to-divide-array-into-subarrays.html"><b>Minimum Cost to Divide Array Into Subarrays</b><small>將陣列分割成子陣列的最小成本</small></a>
       <span class="lv hard">Hard</span>
       <span class="pr-date">2026-12-18</span>
       <span class="pr-links"><a href="problems/3500-minimum-cost-to-divide-array-into-subarrays.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/3500-minimum-cost-to-divide-array-into-subarrays/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="3872" data-date="2026-12-17">
+    <li data-lv="Medium" data-n="3872" data-date="2026-12-17" data-tags="陣列|動態規劃">
+      <button class="st" type="button" data-n="3872" aria-label="3872 的學習紀錄"></button>
       <span class="pr-num">3872.</span>
       <a class="pr-name" href="problems/3872-longest-arithmetic-sequence-after-changing-at-most-one-element.html"><b>Longest Arithmetic Sequence After Changing At Most One Element</b><small>最多修改一個元素後的最長等差子陣列</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-12-17</span>
       <span class="pr-links"><a href="problems/3872-longest-arithmetic-sequence-after-changing-at-most-one-element.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/3872-longest-arithmetic-sequence-after-changing-at-most-one-element/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="3738" data-date="2026-12-16">
+    <li data-lv="Medium" data-n="3738" data-date="2026-12-16" data-tags="陣列|動態規劃">
+      <button class="st" type="button" data-n="3738" aria-label="3738 的學習紀錄"></button>
       <span class="pr-num">3738.</span>
       <a class="pr-name" href="problems/3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element.html"><b>Longest Non-Decreasing Subarray After Replacing at Most One Element</b><small>最多替換一個元素後的最長非遞減子陣列</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-12-16</span>
       <span class="pr-links"><a href="problems/3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="1992" data-date="2026-12-15">
+    <li data-lv="Medium" data-n="1992" data-date="2026-12-15" data-tags="矩陣|廣度優先搜尋">
+      <button class="st" type="button" data-n="1992" aria-label="1992 的學習紀錄"></button>
       <span class="pr-num">1992.</span>
       <a class="pr-name" href="problems/1992-find-all-groups-of-farmland.html"><b>Find All Groups of Farmland</b><small>找到所有的農場組</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-12-15</span>
       <span class="pr-links"><a href="problems/1992-find-all-groups-of-farmland.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/find-all-groups-of-farmland/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Hard" data-n="2088" data-date="2026-12-14">
+    <li data-lv="Hard" data-n="2088" data-date="2026-12-14" data-tags="動態規劃|矩陣">
+      <button class="st" type="button" data-n="2088" aria-label="2088 的學習紀錄"></button>
       <span class="pr-num">2088.</span>
       <a class="pr-name" href="problems/2088-count-fertile-pyramids-in-a-land.html"><b>Count Fertile Pyramids in a Land</b><small>統計農場中肥沃金字塔的數目</small></a>
       <span class="lv hard">Hard</span>
       <span class="pr-date">2026-12-14</span>
       <span class="pr-links"><a href="problems/2088-count-fertile-pyramids-in-a-land.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/count-fertile-pyramids-in-a-land/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Easy" data-n="1844" data-date="2026-12-13">
+    <li data-lv="Easy" data-n="1844" data-date="2026-12-13" data-tags="字串|模擬">
+      <button class="st" type="button" data-n="1844" aria-label="1844 的學習紀錄"></button>
       <span class="pr-num">1844.</span>
       <a class="pr-name" href="problems/1844-replace-all-digits-with-characters.html"><b>Replace All Digits with Characters</b><small>將所有數字用字元替換</small></a>
       <span class="lv easy">Easy</span>
       <span class="pr-date">2026-12-13</span>
       <span class="pr-links"><a href="problems/1844-replace-all-digits-with-characters.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/replace-all-digits-with-characters/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="3732" data-date="2026-12-12">
+    <li data-lv="Medium" data-n="3732" data-date="2026-12-12" data-tags="數學|貪心|一次掃描">
+      <button class="st" type="button" data-n="3732" aria-label="3732 的學習紀錄"></button>
       <span class="pr-num">3732.</span>
       <a class="pr-name" href="problems/3732-maximum-product-of-three-elements-after-one-replacement.html"><b>Maximum Product of Three Elements After One Replacement</b><small>一次替換後的三元素最大乘積</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-12-12</span>
       <span class="pr-links"><a href="problems/3732-maximum-product-of-three-elements-after-one-replacement.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="3983" data-date="2026-12-11">
+    <li data-lv="Medium" data-n="3983" data-date="2026-12-11" data-tags="雙指針|貪心|字串">
+      <button class="st" type="button" data-n="3983" aria-label="3983 的學習紀錄"></button>
       <span class="pr-num">3983.</span>
       <a class="pr-name" href="problems/3983-subsequence-after-one-replacement.html"><b>Subsequence After One Replacement</b><small>一次替換後的子序列</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-12-11</span>
       <span class="pr-links"><a href="problems/3983-subsequence-after-one-replacement.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/subsequence-after-one-replacement/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="2295" data-date="2026-12-10">
+    <li data-lv="Medium" data-n="2295" data-date="2026-12-10" data-tags="雜湊表|陣列|模擬">
+      <button class="st" type="button" data-n="2295" aria-label="2295 的學習紀錄"></button>
       <span class="pr-num">2295.</span>
       <a class="pr-name" href="problems/2295-replace-elements-in-an-array.html"><b>Replace Elements in an Array</b><small>替換陣列中的元素</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-12-10</span>
       <span class="pr-links"><a href="problems/2295-replace-elements-in-an-array.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/replace-elements-in-an-array/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Hard" data-n="2301" data-date="2026-12-09">
+    <li data-lv="Hard" data-n="2301" data-date="2026-12-09" data-tags="字串|雜湊表|枚舉">
+      <button class="st" type="button" data-n="2301" aria-label="2301 的學習紀錄"></button>
       <span class="pr-num">2301.</span>
       <a class="pr-name" href="problems/2301-match-substring-after-replacement.html"><b>Match Substring After Replacement</b><small>替換字元後匹配</small></a>
       <span class="lv hard">Hard</span>
       <span class="pr-date">2026-12-09</span>
       <span class="pr-links"><a href="problems/2301-match-substring-after-replacement.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/match-substring-after-replacement/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="2256" data-date="2026-12-08">
+    <li data-lv="Medium" data-n="2256" data-date="2026-12-08" data-tags="前綴和|陣列">
+      <button class="st" type="button" data-n="2256" aria-label="2256 的學習紀錄"></button>
       <span class="pr-num">2256.</span>
       <a class="pr-name" href="problems/2256-minimum-average-difference.html"><b>Minimum Average Difference</b><small>最小平均差</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-12-08</span>
       <span class="pr-links"><a href="problems/2256-minimum-average-difference.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/minimum-average-difference/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="2086" data-date="2026-12-07">
+    <li data-lv="Medium" data-n="2086" data-date="2026-12-07" data-tags="貪心|字串">
+      <button class="st" type="button" data-n="2086" aria-label="2086 的學習紀錄"></button>
       <span class="pr-num">2086.</span>
       <a class="pr-name" href="problems/2086-minimum-number-of-food-buckets-to-feed-the-hamsters.html"><b>Minimum Number of Food Buckets to Feed the Hamsters</b><small>餵食倉鼠的最少食物桶數</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-12-07</span>
       <span class="pr-links"><a href="problems/2086-minimum-number-of-food-buckets-to-feed-the-hamsters.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/minimum-number-of-food-buckets-to-feed-the-hamsters/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Hard" data-n="2097" data-date="2026-12-06">
+    <li data-lv="Hard" data-n="2097" data-date="2026-12-06" data-tags="圖|深度優先搜尋|歐拉路徑">
+      <button class="st" type="button" data-n="2097" aria-label="2097 的學習紀錄"></button>
       <span class="pr-num">2097.</span>
       <a class="pr-name" href="problems/2097-valid-arrangement-of-pairs.html"><b>Valid Arrangement of Pairs</b><small>合法重新排列數對</small></a>
       <span class="lv hard">Hard</span>
       <span class="pr-date">2026-12-06</span>
       <span class="pr-links"><a href="problems/2097-valid-arrangement-of-pairs.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/valid-arrangement-of-pairs/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="3561" data-date="2026-12-05">
+    <li data-lv="Medium" data-n="3561" data-date="2026-12-05" data-tags="堆疊|字串|模擬">
+      <button class="st" type="button" data-n="3561" aria-label="3561 的學習紀錄"></button>
       <span class="pr-num">3561.</span>
       <a class="pr-name" href="problems/3561-resulting-string-after-adjacent-removals.html"><b>Resulting String After Adjacent Removals</b><small>移除相鄰字元後的結果字串</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-12-05</span>
       <span class="pr-links"><a href="problems/3561-resulting-string-after-adjacent-removals.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/resulting-string-after-adjacent-removals/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Easy" data-n="3884" data-date="2026-12-04">
+    <li data-lv="Easy" data-n="3884" data-date="2026-12-04" data-tags="雙指針|字串">
+      <button class="st" type="button" data-n="3884" aria-label="3884 的學習紀錄"></button>
       <span class="pr-num">3884.</span>
       <a class="pr-name" href="problems/3884-first-matching-character-from-both-ends.html"><b>First Matching Character From Both Ends</b><small>兩端第一個相同字元</small></a>
       <span class="lv easy">Easy</span>
       <span class="pr-date">2026-12-04</span>
       <span class="pr-links"><a href="problems/3884-first-matching-character-from-both-ends.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/first-matching-character-from-both-ends/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Hard" data-n="1203" data-date="2026-12-03">
+    <li data-lv="Hard" data-n="1203" data-date="2026-12-03" data-tags="拓撲排序|圖">
+      <button class="st" type="button" data-n="1203" aria-label="1203 的學習紀錄"></button>
       <span class="pr-num">1203.</span>
       <a class="pr-name" href="problems/1203-sort-items-by-groups-respecting-dependencies.html"><b>Sort Items by Groups Respecting Dependencies</b><small>分組排序並遵守先後關係</small></a>
       <span class="lv hard">Hard</span>
       <span class="pr-date">2026-12-03</span>
       <span class="pr-links"><a href="problems/1203-sort-items-by-groups-respecting-dependencies.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="1202" data-date="2026-12-02">
+    <li data-lv="Medium" data-n="1202" data-date="2026-12-02" data-tags="並查集|字串|排序">
+      <button class="st" type="button" data-n="1202" aria-label="1202 的學習紀錄"></button>
       <span class="pr-num">1202.</span>
       <a class="pr-name" href="problems/1202-smallest-string-with-swaps.html"><b>Smallest String With Swaps</b><small>交換字串中的元素</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-12-02</span>
       <span class="pr-links"><a href="problems/1202-smallest-string-with-swaps.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/smallest-string-with-swaps/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="1201" data-date="2026-12-01">
+    <li data-lv="Medium" data-n="1201" data-date="2026-12-01" data-tags="二分搜尋|數學|排容原理">
+      <button class="st" type="button" data-n="1201" aria-label="1201 的學習紀錄"></button>
       <span class="pr-num">1201.</span>
       <a class="pr-name" href="problems/1201-ugly-number-iii.html"><b>Ugly Number III</b><small>醜數 III</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-12-01</span>
       <span class="pr-links"><a href="problems/1201-ugly-number-iii.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/ugly-number-iii/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="1357" data-date="2026-11-30">
+    <li data-lv="Medium" data-n="1357" data-date="2026-11-30" data-tags="設計|雜湊表">
+      <button class="st" type="button" data-n="1357" aria-label="1357 的學習紀錄"></button>
       <span class="pr-num">1357.</span>
       <a class="pr-name" href="problems/1357-apply-discount-every-n-orders.html"><b>Apply Discount Every n Orders</b><small>每隔 n 個顧客打折</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-11-30</span>
       <span class="pr-links"><a href="problems/1357-apply-discount-every-n-orders.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/apply-discount-every-n-orders/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Hard" data-n="2076" data-date="2026-11-29">
+    <li data-lv="Hard" data-n="2076" data-date="2026-11-29" data-tags="並查集|圖">
+      <button class="st" type="button" data-n="2076" aria-label="2076 的學習紀錄"></button>
       <span class="pr-num">2076.</span>
       <a class="pr-name" href="problems/2076-process-restricted-friend-requests.html"><b>Process Restricted Friend Requests</b><small>含限制的好友請求</small></a>
       <span class="lv hard">Hard</span>
       <span class="pr-date">2026-11-29</span>
       <span class="pr-links"><a href="problems/2076-process-restricted-friend-requests.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/process-restricted-friend-requests/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="3947" data-date="2026-11-28">
+    <li data-lv="Medium" data-n="3947" data-date="2026-11-28" data-tags="貪心|排序|數學">
+      <button class="st" type="button" data-n="3947" aria-label="3947 的學習紀錄"></button>
       <span class="pr-num">3947.</span>
       <a class="pr-name" href="problems/3947-maximum-number-of-items-from-sale-ii.html"><b>Maximum Number of Items From Sale II</b><small>特賣會最多能拿幾件 II</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-11-28</span>
       <span class="pr-links"><a href="problems/3947-maximum-number-of-items-from-sale-ii.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/maximum-number-of-items-from-sale-ii/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="3946" data-date="2026-11-27">
+    <li data-lv="Medium" data-n="3946" data-date="2026-11-27" data-tags="動態規劃|背包|貪心">
+      <button class="st" type="button" data-n="3946" aria-label="3946 的學習紀錄"></button>
       <span class="pr-num">3946.</span>
       <a class="pr-name" href="problems/3946-maximum-number-of-items-from-sale-i.html"><b>Maximum Number of Items From Sale I</b><small>特賣會最多能拿幾件 I</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-11-27</span>
       <span class="pr-links"><a href="problems/3946-maximum-number-of-items-from-sale-i.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/maximum-number-of-items-from-sale-i/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Easy" data-n="3360" data-date="2026-11-26">
+    <li data-lv="Easy" data-n="3360" data-date="2026-11-26" data-tags="模擬|數學">
+      <button class="st" type="button" data-n="3360" aria-label="3360 的學習紀錄"></button>
       <span class="pr-num">3360.</span>
       <a class="pr-name" href="problems/3360-stone-removal-game.html"><b>Stone Removal Game</b><small>移除石頭遊戲</small></a>
       <span class="lv easy">Easy</span>
       <span class="pr-date">2026-11-26</span>
       <span class="pr-links"><a href="problems/3360-stone-removal-game.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/stone-removal-game/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Hard" data-n="3934" data-date="2026-11-25">
+    <li data-lv="Hard" data-n="3934" data-date="2026-11-25" data-tags="二分搜尋|滾動雜湊|雜湊表">
+      <button class="st" type="button" data-n="3934" aria-label="3934 的學習紀錄"></button>
       <span class="pr-num">3934.</span>
       <a class="pr-name" href="problems/3934-smallest-unique-subarray.html"><b>Smallest Unique Subarray</b><small>最短唯一子陣列</small></a>
       <span class="lv hard">Hard</span>
       <span class="pr-date">2026-11-25</span>
       <span class="pr-links"><a href="problems/3934-smallest-unique-subarray.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/smallest-unique-subarray/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Easy" data-n="3411" data-date="2026-11-24">
+    <li data-lv="Easy" data-n="3411" data-date="2026-11-24" data-tags="數學|滑動視窗|枚舉">
+      <button class="st" type="button" data-n="3411" aria-label="3411 的學習紀錄"></button>
       <span class="pr-num">3411.</span>
       <a class="pr-name" href="problems/3411-maximum-subarray-with-equal-products.html"><b>Maximum Subarray With Equal Products</b><small>最長乘積等價子陣列</small></a>
       <span class="lv easy">Easy</span>
       <span class="pr-date">2026-11-24</span>
       <span class="pr-links"><a href="problems/3411-maximum-subarray-with-equal-products.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/maximum-subarray-with-equal-products/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="1352" data-date="2026-11-23">
+    <li data-lv="Medium" data-n="1352" data-date="2026-11-23" data-tags="前綴和|設計|數學">
+      <button class="st" type="button" data-n="1352" aria-label="1352 的學習紀錄"></button>
       <span class="pr-num">1352.</span>
       <a class="pr-name" href="problems/1352-product-of-the-last-k-numbers.html"><b>Product of the Last K Numbers</b><small>最後 K 個數的乘積</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-11-23</span>
       <span class="pr-links"><a href="problems/1352-product-of-the-last-k-numbers.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/product-of-the-last-k-numbers/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Easy" data-n="2124" data-date="2026-11-22">
+    <li data-lv="Easy" data-n="2124" data-date="2026-11-22" data-tags="字串|一次掃描">
+      <button class="st" type="button" data-n="2124" aria-label="2124 的學習紀錄"></button>
       <span class="pr-num">2124.</span>
       <a class="pr-name" href="problems/2124-check-if-all-as-appears-before-all-bs.html"><b>Check if All A's Appears Before All B's</b><small>檢查是否所有 A 都在 B 之前</small></a>
       <span class="lv easy">Easy</span>
       <span class="pr-date">2026-11-22</span>
       <span class="pr-links"><a href="problems/2124-check-if-all-as-appears-before-all-bs.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/check-if-all-as-appears-before-all-bs/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="3331" data-date="2026-11-21">
+    <li data-lv="Medium" data-n="3331" data-date="2026-11-21" data-tags="樹|深度優先搜尋|字串">
+      <button class="st" type="button" data-n="3331" aria-label="3331 的學習紀錄"></button>
       <span class="pr-num">3331.</span>
       <a class="pr-name" href="problems/3331-find-subtree-sizes-after-changes.html"><b>Find Subtree Sizes After Changes</b><small>修改後的子樹大小</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-11-21</span>
       <span class="pr-links"><a href="problems/3331-find-subtree-sizes-after-changes.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/find-subtree-sizes-after-changes/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Hard" data-n="3041" data-date="2026-11-20">
+    <li data-lv="Hard" data-n="3041" data-date="2026-11-20" data-tags="排序|動態規劃|雜湊表">
+      <button class="st" type="button" data-n="3041" aria-label="3041 的學習紀錄"></button>
       <span class="pr-num">3041.</span>
       <a class="pr-name" href="problems/3041-maximize-consecutive-elements-in-an-array-after-modification.html"><b>Maximize Consecutive Elements in an Array After Modification</b><small>修改陣列後最大化陣列中的連續元素數目</small></a>
       <span class="lv hard">Hard</span>
       <span class="pr-date">2026-11-20</span>
       <span class="pr-links"><a href="problems/3041-maximize-consecutive-elements-in-an-array-after-modification.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/maximize-consecutive-elements-in-an-array-after-modification/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="2567" data-date="2026-11-19">
+    <li data-lv="Medium" data-n="2567" data-date="2026-11-19" data-tags="排序|貪心">
+      <button class="st" type="button" data-n="2567" aria-label="2567 的學習紀錄"></button>
       <span class="pr-num">2567.</span>
       <a class="pr-name" href="problems/2567-minimum-score-by-changing-two-elements.html"><b>Minimum Score by Changing Two Elements</b><small>修改兩個元素的最小分數</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-11-19</span>
       <span class="pr-links"><a href="problems/2567-minimum-score-by-changing-two-elements.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/minimum-score-by-changing-two-elements/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="2914" data-date="2026-11-18">
+    <li data-lv="Medium" data-n="2914" data-date="2026-11-18" data-tags="字串|貪心">
+      <button class="st" type="button" data-n="2914" aria-label="2914 的學習紀錄"></button>
       <span class="pr-num">2914.</span>
       <a class="pr-name" href="problems/2914-minimum-number-of-changes-to-make-binary-string-beautiful.html"><b>Minimum Number of Changes to Make Binary String Beautiful</b><small>使二進位字串變美麗的最少修改次數</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-11-18</span>
       <span class="pr-links"><a href="problems/2914-minimum-number-of-changes-to-make-binary-string-beautiful.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/minimum-number-of-changes-to-make-binary-string-beautiful/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Hard" data-n="2911" data-date="2026-11-17">
+    <li data-lv="Hard" data-n="2911" data-date="2026-11-17" data-tags="動態規劃|字串|因數">
+      <button class="st" type="button" data-n="2911" aria-label="2911 的學習紀錄"></button>
       <span class="pr-num">2911.</span>
       <a class="pr-name" href="problems/2911-minimum-changes-to-make-k-semi-palindromes.html"><b>Minimum Changes to Make K Semi-palindromes</b><small>得到 K 個半回文串的最少修改次數</small></a>
       <span class="lv hard">Hard</span>
       <span class="pr-date">2026-11-17</span>
       <span class="pr-links"><a href="problems/2911-minimum-changes-to-make-k-semi-palindromes.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/minimum-changes-to-make-k-semi-palindromes/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Easy" data-n="2243" data-date="2026-11-16">
+    <li data-lv="Easy" data-n="2243" data-date="2026-11-16" data-tags="字串|模擬">
+      <button class="st" type="button" data-n="2243" aria-label="2243 的學習紀錄"></button>
       <span class="pr-num">2243.</span>
       <a class="pr-name" href="problems/2243-calculate-digit-sum-of-a-string.html"><b>Calculate Digit Sum of a String</b><small>計算字串的數字和</small></a>
       <span class="lv easy">Easy</span>
       <span class="pr-date">2026-11-16</span>
       <span class="pr-links"><a href="problems/2243-calculate-digit-sum-of-a-string.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/calculate-digit-sum-of-a-string/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="1524" data-date="2026-11-15">
+    <li data-lv="Medium" data-n="1524" data-date="2026-11-15" data-tags="前綴和|數學|計數">
+      <button class="st" type="button" data-n="1524" aria-label="1524 的學習紀錄"></button>
       <span class="pr-num">1524.</span>
       <a class="pr-name" href="problems/1524-number-of-sub-arrays-with-odd-sum.html"><b>Number of Sub-arrays With Odd Sum</b><small>和為奇數的子陣列數目</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-11-15</span>
       <span class="pr-links"><a href="problems/1524-number-of-sub-arrays-with-odd-sum.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/number-of-sub-arrays-with-odd-sum/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Easy" data-n="3364" data-date="2026-11-14">
+    <li data-lv="Easy" data-n="3364" data-date="2026-11-14" data-tags="陣列|枚舉">
+      <button class="st" type="button" data-n="3364" aria-label="3364 的學習紀錄"></button>
       <span class="pr-num">3364.</span>
       <a class="pr-name" href="problems/3364-minimum-positive-sum-subarray.html"><b>Minimum Positive Sum Subarray</b><small>最小正和子陣列</small></a>
       <span class="lv easy">Easy</span>
       <span class="pr-date">2026-11-14</span>
       <span class="pr-links"><a href="problems/3364-minimum-positive-sum-subarray.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/minimum-positive-sum-subarray/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Hard" data-n="3420" data-date="2026-11-13">
+    <li data-lv="Hard" data-n="3420" data-date="2026-11-13" data-tags="滑動視窗|單調佇列">
+      <button class="st" type="button" data-n="3420" aria-label="3420 的學習紀錄"></button>
       <span class="pr-num">3420.</span>
       <a class="pr-name" href="problems/3420-count-non-decreasing-subarrays.html"><b>Count Non-Decreasing Subarrays After K Operations</b><small>操作後的非遞減子陣列數量</small></a>
       <span class="lv hard">Hard</span>
       <span class="pr-date">2026-11-13</span>
       <span class="pr-links"><a href="problems/3420-count-non-decreasing-subarrays.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/count-non-decreasing-subarrays-after-k-operations/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Easy" data-n="3105" data-date="2026-11-12">
+    <li data-lv="Easy" data-n="3105" data-date="2026-11-12" data-tags="陣列|一次掃描">
+      <button class="st" type="button" data-n="3105" aria-label="3105 的學習紀錄"></button>
       <span class="pr-num">3105.</span>
       <a class="pr-name" href="problems/3105-longest-monotonic-subarray.html"><b>Longest Strictly Increasing or Strictly Decreasing Subarray</b><small>最長的嚴格遞增或遞減子陣列</small></a>
       <span class="lv easy">Easy</span>
       <span class="pr-date">2026-11-12</span>
       <span class="pr-links"><a href="problems/3105-longest-monotonic-subarray.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/longest-strictly-increasing-or-strictly-decreasing-subarray/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="3789" data-date="2026-11-11">
+    <li data-lv="Medium" data-n="3789" data-date="2026-11-11" data-tags="數學|貪心">
+      <button class="st" type="button" data-n="3789" aria-label="3789 的學習紀錄"></button>
       <span class="pr-num">3789.</span>
       <a class="pr-name" href="problems/3789-minimum-cost-to-acquire-required-items.html"><b>Minimum Cost to Acquire Required Items</b><small>取得所需物品的最小花費</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-11-11</span>
       <span class="pr-links"><a href="problems/3789-minimum-cost-to-acquire-required-items.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/minimum-cost-to-acquire-required-items/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="3693" data-date="2026-11-10">
+    <li data-lv="Medium" data-n="3693" data-date="2026-11-10" data-tags="動態規劃">
+      <button class="st" type="button" data-n="3693" aria-label="3693 的學習紀錄"></button>
       <span class="pr-num">3693.</span>
       <a class="pr-name" href="problems/3693-climbing-stairs-ii.html"><b>Climbing Stairs II</b><small>爬樓梯 II</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-11-10</span>
       <span class="pr-links"><a href="problems/3693-climbing-stairs-ii.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/climbing-stairs-ii/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="2466" data-date="2026-11-10">
+    <li data-lv="Medium" data-n="2466" data-date="2026-11-10" data-tags="動態規劃|計數">
+      <button class="st" type="button" data-n="2466" aria-label="2466 的學習紀錄"></button>
       <span class="pr-num">2466.</span>
       <a class="pr-name" href="problems/dp04-counting-stairs.html"><b>Count Ways To Build Good Strings</b><small>統計構造好字串的方案數</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-11-10</span>
       <span class="pr-links"><a href="problems/dp04-counting-stairs.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/count-ways-to-build-good-strings/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="740" data-date="2026-11-10">
+    <li data-lv="Medium" data-n="740" data-date="2026-11-10" data-tags="動態規劃">
+      <button class="st" type="button" data-n="740" aria-label="740 的學習紀錄"></button>
       <span class="pr-num">740.</span>
       <a class="pr-name" href="problems/dp03-delete-and-earn.html"><b>Delete and Earn</b><small>刪除並獲得點數</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-11-10</span>
       <span class="pr-links"><a href="problems/dp03-delete-and-earn.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/delete-and-earn/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="91" data-date="2026-11-10">
+    <li data-lv="Medium" data-n="91" data-date="2026-11-10" data-tags="動態規劃|計數">
+      <button class="st" type="button" data-n="91" aria-label="91 的學習紀錄"></button>
       <span class="pr-num">91.</span>
       <a class="pr-name" href="problems/dp04-counting-stairs.html"><b>Decode Ways</b><small>解碼方法</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-11-10</span>
       <span class="pr-links"><a href="problems/dp04-counting-stairs.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/decode-ways/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Hard" data-n="1606" data-date="2026-11-09">
+    <li data-lv="Hard" data-n="1606" data-date="2026-11-09" data-tags="有序集合|優先佇列">
+      <button class="st" type="button" data-n="1606" aria-label="1606 的學習紀錄"></button>
       <span class="pr-num">1606.</span>
       <a class="pr-name" href="problems/1606-find-servers-that-handled-most-requests.html"><b>Find Servers That Handled Most Number of Requests</b><small>找到處理最多請求的伺服器</small></a>
       <span class="lv hard">Hard</span>
       <span class="pr-date">2026-11-09</span>
       <span class="pr-links"><a href="problems/1606-find-servers-that-handled-most-requests.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/find-servers-that-handled-most-number-of-requests/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="213" data-date="2026-11-09">
+    <li data-lv="Medium" data-n="213" data-date="2026-11-09" data-tags="動態規劃">
+      <button class="st" type="button" data-n="213" aria-label="213 的學習紀錄"></button>
       <span class="pr-num">213.</span>
       <a class="pr-name" href="problems/dp02-house-robber-i-ii.html"><b>House Robber II</b><small>打家劫舍 II</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-11-09</span>
       <span class="pr-links"><a href="problems/dp02-house-robber-i-ii.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/house-robber-ii/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="198" data-date="2026-11-09">
+    <li data-lv="Medium" data-n="198" data-date="2026-11-09" data-tags="動態規劃">
+      <button class="st" type="button" data-n="198" aria-label="198 的學習紀錄"></button>
       <span class="pr-num">198.</span>
       <a class="pr-name" href="problems/dp02-house-robber-i-ii.html"><b>House Robber</b><small>打家劫舍</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-11-09</span>
       <span class="pr-links"><a href="problems/dp02-house-robber-i-ii.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/house-robber/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="1267" data-date="2026-11-08">
+    <li data-lv="Medium" data-n="1267" data-date="2026-11-08" data-tags="計數|矩陣">
+      <button class="st" type="button" data-n="1267" aria-label="1267 的學習紀錄"></button>
       <span class="pr-num">1267.</span>
       <a class="pr-name" href="problems/1267-count-servers-that-communicate.html"><b>Count Servers that Communicate</b><small>統計參與通信的伺服器</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-11-08</span>
       <span class="pr-links"><a href="problems/1267-count-servers-that-communicate.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/count-servers-that-communicate/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Easy" data-n="1137" data-date="2026-11-08">
+    <li data-lv="Easy" data-n="1137" data-date="2026-11-08" data-tags="動態規劃|記憶化">
+      <button class="st" type="button" data-n="1137" aria-label="1137 的學習紀錄"></button>
       <span class="pr-num">1137.</span>
       <a class="pr-name" href="problems/dp01-intro.html"><b>N-th Tribonacci Number</b><small>第 N 個泰波那契數</small></a>
       <span class="lv easy">Easy</span>
       <span class="pr-date">2026-11-08</span>
       <span class="pr-links"><a href="problems/dp01-intro.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/n-th-tribonacci-number/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Easy" data-n="746" data-date="2026-11-08">
+    <li data-lv="Easy" data-n="746" data-date="2026-11-08" data-tags="動態規劃|記憶化">
+      <button class="st" type="button" data-n="746" aria-label="746 的學習紀錄"></button>
       <span class="pr-num">746.</span>
       <a class="pr-name" href="problems/dp01-intro.html"><b>Min Cost Climbing Stairs</b><small>使用最小花費爬樓梯</small></a>
       <span class="lv easy">Easy</span>
       <span class="pr-date">2026-11-08</span>
       <span class="pr-links"><a href="problems/dp01-intro.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/min-cost-climbing-stairs/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Easy" data-n="509" data-date="2026-11-08">
+    <li data-lv="Easy" data-n="509" data-date="2026-11-08" data-tags="動態規劃|記憶化">
+      <button class="st" type="button" data-n="509" aria-label="509 的學習紀錄"></button>
       <span class="pr-num">509.</span>
       <a class="pr-name" href="problems/dp01-intro.html"><b>Fibonacci Number</b><small>費氏數</small></a>
       <span class="lv easy">Easy</span>
       <span class="pr-date">2026-11-08</span>
       <span class="pr-links"><a href="problems/dp01-intro.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/fibonacci-number/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Easy" data-n="70" data-date="2026-11-08">
+    <li data-lv="Easy" data-n="70" data-date="2026-11-08" data-tags="動態規劃|記憶化">
+      <button class="st" type="button" data-n="70" aria-label="70 的學習紀錄"></button>
       <span class="pr-num">70.</span>
       <a class="pr-name" href="problems/dp01-intro.html"><b>Climbing Stairs</b><small>爬樓梯</small></a>
       <span class="lv easy">Easy</span>
       <span class="pr-date">2026-11-08</span>
       <span class="pr-links"><a href="problems/dp01-intro.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/climbing-stairs/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Medium" data-n="1882" data-date="2026-11-07">
+    <li data-lv="Medium" data-n="1882" data-date="2026-11-07" data-tags="優先佇列|模擬">
+      <button class="st" type="button" data-n="1882" aria-label="1882 的學習紀錄"></button>
       <span class="pr-num">1882.</span>
       <a class="pr-name" href="problems/1882-process-tasks-using-servers.html"><b>Process Tasks Using Servers</b><small>使用伺服器處理任務</small></a>
       <span class="lv medium">Med.</span>
       <span class="pr-date">2026-11-07</span>
       <span class="pr-links"><a href="problems/1882-process-tasks-using-servers.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/process-tasks-using-servers/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
-    <li data-lv="Hard" data-n="42" data-date="2026-11-07">
+    <li data-lv="Hard" data-n="42" data-date="2026-11-07" data-tags="雙指針|單調棧|前綴最大值">
+      <button class="st" type="button" data-n="42" aria-label="42 的學習紀錄"></button>
       <span class="pr-num">42.</span>
       <a class="pr-name" href="problems/0042-trapping-rain-water.html"><b>Trapping Rain Water</b><small>接雨水</small></a>
       <span class="lv hard">Hard</span>
@@ -491,6 +567,7 @@
       <span class="pr-links"><a href="problems/0042-trapping-rain-water.html" title="看講解"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://leetcode.com/problems/trapping-rain-water/" target="_blank" rel="noopener" title="到 LeetCode 寫寫看"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></span>
     </li>
     </ul>
+    <p class="pr-empty" id="pr-empty" hidden>沒有符合這些條件的題目。</p>
   </article>
 </main>
 </div>
@@ -507,7 +584,7 @@
     <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 選擇</span><span><kbd>Enter</kbd> 開啟</span><span><kbd>Esc</kbd> 關閉</span></div>
   </div>
 </div>
-<script src="assets/search-index.js?v=5f98f6f2"></script>
-<script src="assets/site.js?v=5f98f6f2"></script>
+<script src="assets/search-index.js?v=5d95b819"></script>
+<script src="assets/site.js?v=5d95b819"></script>
 </body>
 </html>

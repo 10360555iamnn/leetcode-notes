@@ -4,29 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2567. Minimum Score by Changing Two Elements 修改兩個元素的最小分數 · 每日 LeetCode 筆記</title>
-<meta name="description" content="low 一定能變成 0（把改掉的數改成跟別人一樣），所以只剩 high = 最大 − 最小。排序後只有三種改法：改最小的兩個、改最大的兩個、左右各改一個，三者取最小。進階不用排序：一次走訪記下前三小和前三大，O(n) 時間、O(1) 空間。">
+<meta name="description" content="修改兩個元素的最小分數：low 一定能變成 0（把改掉的數改成跟別人一樣），所以只要讓剩下的最大值 − 最小值越小越好。">
+<link rel="canonical" href="https://10360555iamnn.github.io/leetcode-notes/problems/2567-minimum-score-by-changing-two-elements.html">
+<meta property="og:site_name" content="每日 LeetCode 筆記">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="article">
+<meta property="og:title" content="2567. Minimum Score by Changing Two Elements 修改兩個元素的最小分數 · 每日 LeetCode 筆記">
+<meta property="og:description" content="修改兩個元素的最小分數：low 一定能變成 0（把改掉的數改成跟別人一樣），所以只要讓剩下的最大值 − 最小值越小越好。">
+<meta property="og:url" content="https://10360555iamnn.github.io/leetcode-notes/problems/2567-minimum-score-by-changing-two-elements.html">
+<meta property="og:image" content="https://10360555iamnn.github.io/leetcode-notes/assets/og/2567-minimum-score-by-changing-two-elements.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"2567. Minimum Score by Changing Two Elements 修改兩個元素的最小分數","description":"修改兩個元素的最小分數：low 一定能變成 0（把改掉的數改成跟別人一樣），所以只要讓剩下的最大值 − 最小值越小越好。","inLanguage":"zh-Hant","thumbnailUrl":["https://10360555iamnn.github.io/leetcode-notes/assets/og/2567-minimum-score-by-changing-two-elements.jpg"],"uploadDate":"2026-11-19T00:00:00+08:00","embedUrl":"https://www.youtube.com/embed/02haaxOaWts","duration":"PT9M18S","hasPart":[{"@type":"Clip","name":"開場","startOffset":0,"endOffset":17,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2567-minimum-score-by-changing-two-elements.html?t=0"},{"@type":"Clip","name":"題目","startOffset":17,"endOffset":51,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2567-minimum-score-by-changing-two-elements.html?t=17"},{"@type":"Clip","name":"範例","startOffset":51,"endOffset":86,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2567-minimum-score-by-changing-two-elements.html?t=51"},{"@type":"Clip","name":"觀察一：low 一定能變成 0","startOffset":86,"endOffset":128,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2567-minimum-score-by-changing-two-elements.html?t=86"},{"@type":"Clip","name":"觀察二：high = 最大值 − 最小值","startOffset":128,"endOffset":153,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2567-minimum-score-by-changing-two-elements.html?t=128"},{"@type":"Clip","name":"先排序","startOffset":153,"endOffset":195,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2567-minimum-score-by-changing-two-elements.html?t=153"},{"@type":"Clip","name":"三種改法","startOffset":195,"endOffset":254,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2567-minimum-score-by-changing-two-elements.html?t=195"},{"@type":"Clip","name":"注意：別漏了「左右各一個」","startOffset":254,"endOffset":284,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2567-minimum-score-by-changing-two-elements.html?t=254"},{"@type":"Clip","name":"程式碼一：排序","startOffset":284,"endOffset":308,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2567-minimum-score-by-changing-two-elements.html?t=284"},{"@type":"Clip","name":"複雜度：能更快嗎？","startOffset":308,"endOffset":341,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2567-minimum-score-by-changing-two-elements.html?t=308"},{"@type":"Clip","name":"一次走訪：記住前三小","startOffset":341,"endOffset":404,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2567-minimum-score-by-changing-two-elements.html?t=341"},{"@type":"Clip","name":"用前三小、前三大算答案","startOffset":404,"endOffset":433,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2567-minimum-score-by-changing-two-elements.html?t=404"},{"@type":"Clip","name":"程式碼二：一次走訪","startOffset":433,"endOffset":472,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2567-minimum-score-by-changing-two-elements.html?t=433"},{"@type":"Clip","name":"兩種做法比較","startOffset":472,"endOffset":494,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2567-minimum-score-by-changing-two-elements.html?t=472"},{"@type":"Clip","name":"易錯點","startOffset":494,"endOffset":525,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2567-minimum-score-by-changing-two-elements.html?t=494"},{"@type":"Clip","name":"總結 & 相關練習","startOffset":525,"endOffset":558,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/2567-minimum-score-by-changing-two-elements.html?t=525"}]}</script>
 <link rel="icon" href="../assets/img/avatar.jpg" type="image/jpeg">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=5f98f6f2">
+<link rel="stylesheet" href="../assets/style.css?v=5d95b819">
 </head>
 <body data-root="../">
 <header class="nav" id="nav">
   <a class="nav-brand" href="../index.html"><img src="../assets/img/avatar.jpg" alt="">每日 LeetCode 筆記</a>
   <nav class="nav-links" id="nav-links">
-    <a href="../index.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>首頁</a>
-    <a href="../problems.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>題單</a>
-    <a href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>經典題</a>
-    <a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題</a>
-    <a href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>動態規劃刷題單</a>
-    <a href="../about.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
-    <a href="https://www.youtube.com/@nn-leetcode" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>YouTube</a>
+    <a href="../index.html" data-nav="home"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>首頁</a>
+    <a href="../roadmap.html" data-nav="roadmap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>刷題路線</a>
+    <a href="../problems.html" data-nav="problems"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>全部題目</a>
+    <div class="nav-drop"><button type="button" id="nav-series" data-nav="series" aria-expanded="false" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>影片系列<svg class="ic caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-sub"><a href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C">經典題<em>1</em></a><a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C">每日一題<em>48</em></a><a href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE">動態規劃刷題單<em>4</em></a></div></div>
+    <a href="../about.html" data-nav="about"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
   </nav>
   <div class="nav-tools">
     <button class="icon-btn" id="search-btn" type="button" aria-label="搜尋（Ctrl+K）"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
     <button class="icon-btn" id="theme-btn" type="button" aria-label="切換深色模式"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+    <a class="icon-btn nav-yt" href="https://www.youtube.com/@nn-leetcode" target="_blank" rel="noopener" aria-label="YouTube 頻道" title="YouTube 頻道"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
     <button class="icon-btn nav-menu" id="menu-btn" type="button" aria-label="選單" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
@@ -40,7 +52,7 @@
   </div>
 </section>
 <div class="container">
-<aside class="sidebar"><div class="sticky"><div class="side-card profile">
+<aside class="sidebar has-toc"><div class="side-card profile">
   <img class="avatar" src="../assets/img/avatar.jpg" alt="頭像">
   <div class="author">每日leetcode</div>
   <div class="bio">用手寫筆記講解 LeetCode</div>
@@ -58,23 +70,37 @@
     <a class="" href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C" data-series-link="經典題"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>經典題<em>1</em></a>
     <a class="on" href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C" data-series-link="每日一題"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題<em>48</em></a>
     <a class="" href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE" data-series-link="動態規劃刷題單"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>動態規劃刷題單<em>4</em></a>
-    <a class="" href="../problems.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>題目清單<em>58</em></a>
+    <a class="" href="../roadmap.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>刷題路線<em>10</em></a>
+    <a class="" href="../problems.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>全部題目<em>58</em></a>
     <a class="" href="../about.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
   </nav>
 </div>
 <div class="side-card widget toc">
   <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>目錄</h3>
-  <ol><li><a href="#video">講解影片</a></li><li><a href="#notes">重點整理</a></li><li><a href="#code">C++ 解答</a></li><li class="sub"><a href="#code" data-goto-tab="0">排序 O(n log n)</a></li><li class="sub"><a href="#code" data-goto-tab="1">前三小、前三大 O(n)</a></li></ol>
+  <ol><li><a href="#video">講解影片</a></li><li><a href="#chapters">影片章節</a></li><li><a href="#notes">重點整理</a></li><li><a href="#code">C++ 解答</a></li><li class="sub"><a href="#code" data-goto-tab="0">排序 O(n log n)</a></li><li class="sub"><a href="#code" data-goto-tab="1">前三小、前三大 O(n)</a></li><li><a href="#related">相關題目</a></li></ol>
 </div>
-</div></aside>
-<main class="main">
+</aside>
+<main class="main with-toc">
+  <nav class="toc-m" aria-label="目錄"><a href="#video">講解影片</a><a href="#chapters">影片章節</a><a href="#notes">重點整理</a><a href="#code">C++ 解答</a><a href="#related">相關題目</a></nav>
   <article class="article">
     <p class="art-cat"><a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題</a></p>
     <h2 class="sec" id="video">講解影片</h2>
-    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/02haaxOaWts" title="2567. Minimum Score by Changing Two Elements" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    <div class="video"><iframe id="player" src="https://www.youtube-nocookie.com/embed/02haaxOaWts" title="2567. Minimum Score by Changing Two Elements" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
     <p class="art-links"><a class="btn lc" href="https://leetcode.com/problems/minimum-score-by-changing-two-elements/" target="_blank" rel="noopener">LeetCode 2567 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a><a class="btn yt" href="https://www.youtube.com/watch?v=02haaxOaWts" target="_blank" rel="noopener">在 YouTube 觀看 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></p>
+    <details class="chaps" id="chapters" open><summary>影片章節<em>16 段 · 點了就跳到那裡</em></summary>
+      <ol><li><a href="https://www.youtube.com/watch?v=02haaxOaWts&amp;t=0s" data-t="0" target="_blank" rel="noopener"><time>0:00</time><span>開場</span></a></li><li><a href="https://www.youtube.com/watch?v=02haaxOaWts&amp;t=17s" data-t="17" target="_blank" rel="noopener"><time>0:17</time><span>題目</span></a></li><li><a href="https://www.youtube.com/watch?v=02haaxOaWts&amp;t=51s" data-t="51" target="_blank" rel="noopener"><time>0:51</time><span>範例</span></a></li><li><a href="https://www.youtube.com/watch?v=02haaxOaWts&amp;t=86s" data-t="86" target="_blank" rel="noopener"><time>1:26</time><span>觀察一：low 一定能變成 0</span></a></li><li><a href="https://www.youtube.com/watch?v=02haaxOaWts&amp;t=128s" data-t="128" target="_blank" rel="noopener"><time>2:08</time><span>觀察二：high = 最大值 − 最小值</span></a></li><li><a href="https://www.youtube.com/watch?v=02haaxOaWts&amp;t=153s" data-t="153" target="_blank" rel="noopener"><time>2:33</time><span>先排序</span></a></li><li><a href="https://www.youtube.com/watch?v=02haaxOaWts&amp;t=195s" data-t="195" target="_blank" rel="noopener"><time>3:15</time><span>三種改法</span></a></li><li><a href="https://www.youtube.com/watch?v=02haaxOaWts&amp;t=254s" data-t="254" target="_blank" rel="noopener"><time>4:14</time><span>注意：別漏了「左右各一個」</span></a></li><li><a href="https://www.youtube.com/watch?v=02haaxOaWts&amp;t=284s" data-t="284" target="_blank" rel="noopener"><time>4:44</time><span>程式碼一：排序</span></a></li><li><a href="https://www.youtube.com/watch?v=02haaxOaWts&amp;t=308s" data-t="308" target="_blank" rel="noopener"><time>5:08</time><span>複雜度：能更快嗎？</span></a></li><li><a href="https://www.youtube.com/watch?v=02haaxOaWts&amp;t=341s" data-t="341" target="_blank" rel="noopener"><time>5:41</time><span>一次走訪：記住前三小</span></a></li><li><a href="https://www.youtube.com/watch?v=02haaxOaWts&amp;t=404s" data-t="404" target="_blank" rel="noopener"><time>6:44</time><span>用前三小、前三大算答案</span></a></li><li><a href="https://www.youtube.com/watch?v=02haaxOaWts&amp;t=433s" data-t="433" target="_blank" rel="noopener"><time>7:13</time><span>程式碼二：一次走訪</span></a></li><li><a href="https://www.youtube.com/watch?v=02haaxOaWts&amp;t=472s" data-t="472" target="_blank" rel="noopener"><time>7:52</time><span>兩種做法比較</span></a></li><li><a href="https://www.youtube.com/watch?v=02haaxOaWts&amp;t=494s" data-t="494" target="_blank" rel="noopener"><time>8:14</time><span>易錯點</span></a></li><li><a href="https://www.youtube.com/watch?v=02haaxOaWts&amp;t=525s" data-t="525" target="_blank" rel="noopener"><time>8:45</time><span>總結 &amp; 相關練習</span></a></li></ol>
+    </details><script>if(matchMedia('(max-width:767px)').matches)document.getElementById('chapters').open=false</script>
+    <div class="prog"><div class="prog-head"><b>學習紀錄</b><small>存在這個瀏覽器裡，換裝置不會同步</small></div>
+      <div class="prog-row"><span>2567. Minimum Score by Changing Two Elements</span><button type="button" data-prog="2567" data-set="done" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>已完成</button><button type="button" data-prog="2567" data-set="review" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v5h-5"/></svg>要複習</button></div>
+    </div>
     <h2 class="sec" id="notes">重點整理</h2>
-    <p>low 一定能變成 0（把改掉的數改成跟別人一樣），所以只剩 high = 最大 − 最小。排序後只有三種改法：改最小的兩個、改最大的兩個、左右各改一個，三者取最小。進階不用排序：一次走訪記下前三小和前三大，O(n) 時間、O(1) 空間。</p>
+    <div class="note-idea"><b>核心想法</b><p>low 一定能變成 0（把改掉的數改成跟別人一樣），所以只要讓剩下的最大值 − 最小值越小越好。</p></div>
+    <h3 class="note-h">步驟</h3>
+    <ol class="note-steps"><li>排序後只有三種改法：改最小的兩個、改最大的兩個、左右各改一個。</li><li>三種情況的差取最小。</li><li>進階：不用整個排序，走一遍記住前三小和前三大就夠了。</li></ol>
+    <h3 class="note-h">複雜度</h3>
+    <div class="note-cx"><table><thead><tr><th>做法</th><th>時間</th><th>空間</th></tr></thead><tbody><tr><td>排序</td><td>O(n log n)</td><td>O(log n)</td></tr><tr><td>前三小、前三大</td><td>O(n)</td><td>O(1)</td></tr></tbody></table></div>
+    <h3 class="note-h">易錯點</h3>
+    <ul class="note-pits"><li>別漏了「左右各改一個」，像 [1,5,6,10] 就是這種最好。</li><li>不用真的去算 low，它一定可以是 0。</li><li>一次走訪時，一樣大的數也要能放進去：[5,5,5] 的前三小就是 5、5、5。</li></ul>
     <p class="art-tags"><a href="../index.html#tag%3A%E6%8E%92%E5%BA%8F"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>排序</a><a href="../index.html#tag%3A%E8%B2%AA%E5%BF%83"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>貪心</a></p>
     <h2 class="sec" id="code">C++ 解答 <a class="dl" href="../solutions/2567-minimum-score-by-changing-two-elements.cpp" download>下載 .cpp</a></h2>
     <div class="code"><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="0">排序 O(n log n)</button><button role="tab" aria-selected="false" data-tab="1" class="best" title="最佳解">前三小、前三大 O(n)</button></div><div class="pane" data-pane="0"><div class="pane-bar"><span class="dots"><i></i><i></i><i></i></span><span>C++</span><button class="copy" type="button">複製</button></div><pre><code class="language-cpp">class Solution {
@@ -105,6 +131,8 @@ public:
     }
 };
 </code></pre></div></div>
+    <h2 class="sec" id="related">相關題目</h2>
+    <div class="rel"><a href="3947-maximum-number-of-items-from-sale-ii.html"><img src="../assets/img/3947-maximum-number-of-items-from-sale-ii.webp" alt="" loading="lazy"><b>3947. Maximum Number of Items From Sale II</b><small>特賣會最多能拿幾件 II</small><span><i class="lv medium">Medium</i>排序、貪心</span></a><a href="3545-minimum-deletions-for-at-most-k-distinct-characters.html"><img src="../assets/img/3545-minimum-deletions-for-at-most-k-distinct-characters.webp" alt="" loading="lazy"><b>3545. Minimum Deletions for At Most K Distinct Characters</b><small>不同字元數量最多為 K 時的最少刪除數</small><span><i class="lv easy">Easy</i>排序、貪心</span></a><a href="1202-smallest-string-with-swaps.html"><img src="../assets/img/1202-smallest-string-with-swaps.webp" alt="" loading="lazy"><b>1202. Smallest String With Swaps</b><small>交換字串中的元素</small><span><i class="lv medium">Medium</i>排序</span></a><a href="3041-maximize-consecutive-elements-in-an-array-after-modification.html"><img src="../assets/img/3041-maximize-consecutive-elements-in-an-array-after-modification.webp" alt="" loading="lazy"><b>3041. Maximize Consecutive Elements in an Array After Modification</b><small>修改陣列後最大化陣列中的連續元素數目</small><span><i class="lv hard">Hard</i>排序</span></a></div>
   </article>
   <nav class="art-nav">
       <a class="prev" href="2914-minimum-number-of-changes-to-make-binary-string-beautiful.html" style="--cover:url('img/2914-minimum-number-of-changes-to-make-binary-string-beautiful.webp')"><small><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>上一篇</small><b>2914. Minimum Number of Changes to Make Binary String Beautiful</b></a>
@@ -125,7 +153,7 @@ public:
     <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 選擇</span><span><kbd>Enter</kbd> 開啟</span><span><kbd>Esc</kbd> 關閉</span></div>
   </div>
 </div>
-<script src="../assets/search-index.js?v=5f98f6f2"></script>
-<script src="../assets/site.js?v=5f98f6f2"></script>
+<script src="../assets/search-index.js?v=5d95b819"></script>
+<script src="../assets/site.js?v=5d95b819"></script>
 </body>
 </html>

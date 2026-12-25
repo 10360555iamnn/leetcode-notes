@@ -4,29 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1961. Check If String Is a Prefix of Array 檢查字串是否為陣列前綴 · 每日 LeetCode 筆記</title>
-<meta name="description" content="判斷 s 能不能由 words 的前 k 個單字串接而成。直接做法是把單字一個一個接起來，一夠長就和 s 比，要多一個字串 O(m) 空間。改用一個指標記住 s 比到哪裡、逐字比對，重點是 s 的結尾一定要剛好落在單字的接縫。時間 O(m)，空間 O(1)。">
+<meta name="description" content="檢查字串是否為陣列前綴：s 的結尾一定要剛好落在單字的接縫，不能停在單字中間。">
+<link rel="canonical" href="https://10360555iamnn.github.io/leetcode-notes/problems/1961-check-if-string-is-a-prefix-of-array.html">
+<meta property="og:site_name" content="每日 LeetCode 筆記">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="article">
+<meta property="og:title" content="1961. Check If String Is a Prefix of Array 檢查字串是否為陣列前綴 · 每日 LeetCode 筆記">
+<meta property="og:description" content="檢查字串是否為陣列前綴：s 的結尾一定要剛好落在單字的接縫，不能停在單字中間。">
+<meta property="og:url" content="https://10360555iamnn.github.io/leetcode-notes/problems/1961-check-if-string-is-a-prefix-of-array.html">
+<meta property="og:image" content="https://10360555iamnn.github.io/leetcode-notes/assets/og/1961-check-if-string-is-a-prefix-of-array.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"1961. Check If String Is a Prefix of Array 檢查字串是否為陣列前綴","description":"檢查字串是否為陣列前綴：s 的結尾一定要剛好落在單字的接縫，不能停在單字中間。","inLanguage":"zh-Hant","thumbnailUrl":["https://10360555iamnn.github.io/leetcode-notes/assets/og/1961-check-if-string-is-a-prefix-of-array.jpg"],"uploadDate":"2026-12-19T00:00:00+08:00","embedUrl":"https://www.youtube.com/embed/Z1F4ArKg3TQ","duration":"PT7M20S","hasPart":[{"@type":"Clip","name":"開場","startOffset":0,"endOffset":19,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/1961-check-if-string-is-a-prefix-of-array.html?t=0"},{"@type":"Clip","name":"先認識兩個觀念","startOffset":19,"endOffset":44,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/1961-check-if-string-is-a-prefix-of-array.html?t=19"},{"@type":"Clip","name":"題目","startOffset":44,"endOffset":68,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/1961-check-if-string-is-a-prefix-of-array.html?t=44"},{"@type":"Clip","name":"範例","startOffset":68,"endOffset":97,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/1961-check-if-string-is-a-prefix-of-array.html?t=68"},{"@type":"Clip","name":"直接做法：真的接起來比","startOffset":97,"endOffset":132,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/1961-check-if-string-is-a-prefix-of-array.html?t=97"},{"@type":"Clip","name":"觀察①：結尾要剛好落在接縫","startOffset":132,"endOffset":158,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/1961-check-if-string-is-a-prefix-of-array.html?t=132"},{"@type":"Clip","name":"觀察②：一個指標，逐字比對","startOffset":158,"endOffset":198,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/1961-check-if-string-is-a-prefix-of-array.html?t=158"},{"@type":"Clip","name":"實際跑一次（範例一）","startOffset":198,"endOffset":235,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/1961-check-if-string-is-a-prefix-of-array.html?t=198"},{"@type":"Clip","name":"邊寫程式邊講解","startOffset":235,"endOffset":299,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/1961-check-if-string-is-a-prefix-of-array.html?t=235"},{"@type":"Clip","name":"程式複習①：三個出口","startOffset":299,"endOffset":325,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/1961-check-if-string-is-a-prefix-of-array.html?t=299"},{"@type":"Clip","name":"程式複習②：跟著程式走一遍","startOffset":325,"endOffset":355,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/1961-check-if-string-is-a-prefix-of-array.html?t=325"},{"@type":"Clip","name":"複雜度：兩種做法比較","startOffset":355,"endOffset":380,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/1961-check-if-string-is-a-prefix-of-array.html?t=355"},{"@type":"Clip","name":"易錯點","startOffset":380,"endOffset":411,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/1961-check-if-string-is-a-prefix-of-array.html?t=380"},{"@type":"Clip","name":"總結 & 相關練習","startOffset":411,"endOffset":440,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/1961-check-if-string-is-a-prefix-of-array.html?t=411"}]}</script>
 <link rel="icon" href="../assets/img/avatar.jpg" type="image/jpeg">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=5f98f6f2">
+<link rel="stylesheet" href="../assets/style.css?v=5d95b819">
 </head>
 <body data-root="../">
 <header class="nav" id="nav">
   <a class="nav-brand" href="../index.html"><img src="../assets/img/avatar.jpg" alt="">每日 LeetCode 筆記</a>
   <nav class="nav-links" id="nav-links">
-    <a href="../index.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>首頁</a>
-    <a href="../problems.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>題單</a>
-    <a href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>經典題</a>
-    <a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題</a>
-    <a href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>動態規劃刷題單</a>
-    <a href="../about.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
-    <a href="https://www.youtube.com/@nn-leetcode" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>YouTube</a>
+    <a href="../index.html" data-nav="home"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>首頁</a>
+    <a href="../roadmap.html" data-nav="roadmap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>刷題路線</a>
+    <a href="../problems.html" data-nav="problems"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>全部題目</a>
+    <div class="nav-drop"><button type="button" id="nav-series" data-nav="series" aria-expanded="false" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>影片系列<svg class="ic caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-sub"><a href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C">經典題<em>1</em></a><a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C">每日一題<em>48</em></a><a href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE">動態規劃刷題單<em>4</em></a></div></div>
+    <a href="../about.html" data-nav="about"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
   </nav>
   <div class="nav-tools">
     <button class="icon-btn" id="search-btn" type="button" aria-label="搜尋（Ctrl+K）"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
     <button class="icon-btn" id="theme-btn" type="button" aria-label="切換深色模式"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+    <a class="icon-btn nav-yt" href="https://www.youtube.com/@nn-leetcode" target="_blank" rel="noopener" aria-label="YouTube 頻道" title="YouTube 頻道"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
     <button class="icon-btn nav-menu" id="menu-btn" type="button" aria-label="選單" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
@@ -40,7 +52,7 @@
   </div>
 </section>
 <div class="container">
-<aside class="sidebar"><div class="sticky"><div class="side-card profile">
+<aside class="sidebar has-toc"><div class="side-card profile">
   <img class="avatar" src="../assets/img/avatar.jpg" alt="頭像">
   <div class="author">每日leetcode</div>
   <div class="bio">用手寫筆記講解 LeetCode</div>
@@ -58,23 +70,38 @@
     <a class="" href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C" data-series-link="經典題"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>經典題<em>1</em></a>
     <a class="on" href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C" data-series-link="每日一題"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題<em>48</em></a>
     <a class="" href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE" data-series-link="動態規劃刷題單"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>動態規劃刷題單<em>4</em></a>
-    <a class="" href="../problems.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>題目清單<em>58</em></a>
+    <a class="" href="../roadmap.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>刷題路線<em>10</em></a>
+    <a class="" href="../problems.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>全部題目<em>58</em></a>
     <a class="" href="../about.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
   </nav>
 </div>
 <div class="side-card widget toc">
   <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>目錄</h3>
-  <ol><li><a href="#video">講解影片</a></li><li><a href="#notes">重點整理</a></li><li><a href="#code">C++ 解答</a></li><li class="sub"><a href="#code" data-goto-tab="0">做法一：真的接起來比</a></li><li class="sub"><a href="#code" data-goto-tab="1">做法二：一個指標逐字比對 O(1) 空間</a></li></ol>
+  <ol><li><a href="#video">講解影片</a></li><li><a href="#chapters">影片章節</a></li><li><a href="#notes">重點整理</a></li><li><a href="#code">C++ 解答</a></li><li class="sub"><a href="#code" data-goto-tab="0">做法一：真的接起來比</a></li><li class="sub"><a href="#code" data-goto-tab="1">做法二：一個指標逐字比對 O(1) 空間</a></li><li><a href="#related">相關題目</a></li></ol>
 </div>
-</div></aside>
-<main class="main">
+</aside>
+<main class="main with-toc">
+  <nav class="toc-m" aria-label="目錄"><a href="#video">講解影片</a><a href="#chapters">影片章節</a><a href="#notes">重點整理</a><a href="#code">C++ 解答</a><a href="#related">相關題目</a></nav>
   <article class="article">
     <p class="art-cat"><a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題</a></p>
     <h2 class="sec" id="video">講解影片</h2>
-    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/Z1F4ArKg3TQ" title="1961. Check If String Is a Prefix of Array" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    <div class="video"><iframe id="player" src="https://www.youtube-nocookie.com/embed/Z1F4ArKg3TQ" title="1961. Check If String Is a Prefix of Array" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
     <p class="art-links"><a class="btn lc" href="https://leetcode.com/problems/1961-check-if-string-is-a-prefix-of-array/" target="_blank" rel="noopener">LeetCode 1961 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a><a class="btn yt" href="https://www.youtube.com/watch?v=Z1F4ArKg3TQ" target="_blank" rel="noopener">在 YouTube 觀看 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></p>
+    <details class="chaps" id="chapters" open><summary>影片章節<em>14 段 · 點了就跳到那裡</em></summary>
+      <ol><li><a href="https://www.youtube.com/watch?v=Z1F4ArKg3TQ&amp;t=0s" data-t="0" target="_blank" rel="noopener"><time>0:00</time><span>開場</span></a></li><li><a href="https://www.youtube.com/watch?v=Z1F4ArKg3TQ&amp;t=19s" data-t="19" target="_blank" rel="noopener"><time>0:19</time><span>先認識兩個觀念</span></a></li><li><a href="https://www.youtube.com/watch?v=Z1F4ArKg3TQ&amp;t=44s" data-t="44" target="_blank" rel="noopener"><time>0:44</time><span>題目</span></a></li><li><a href="https://www.youtube.com/watch?v=Z1F4ArKg3TQ&amp;t=68s" data-t="68" target="_blank" rel="noopener"><time>1:08</time><span>範例</span></a></li><li><a href="https://www.youtube.com/watch?v=Z1F4ArKg3TQ&amp;t=97s" data-t="97" target="_blank" rel="noopener"><time>1:37</time><span>直接做法：真的接起來比</span></a></li><li><a href="https://www.youtube.com/watch?v=Z1F4ArKg3TQ&amp;t=132s" data-t="132" target="_blank" rel="noopener"><time>2:12</time><span>觀察①：結尾要剛好落在接縫</span></a></li><li><a href="https://www.youtube.com/watch?v=Z1F4ArKg3TQ&amp;t=158s" data-t="158" target="_blank" rel="noopener"><time>2:38</time><span>觀察②：一個指標，逐字比對</span></a></li><li><a href="https://www.youtube.com/watch?v=Z1F4ArKg3TQ&amp;t=198s" data-t="198" target="_blank" rel="noopener"><time>3:18</time><span>實際跑一次（範例一）</span></a></li><li><a href="https://www.youtube.com/watch?v=Z1F4ArKg3TQ&amp;t=235s" data-t="235" target="_blank" rel="noopener"><time>3:55</time><span>邊寫程式邊講解</span></a></li><li><a href="https://www.youtube.com/watch?v=Z1F4ArKg3TQ&amp;t=299s" data-t="299" target="_blank" rel="noopener"><time>4:59</time><span>程式複習①：三個出口</span></a></li><li><a href="https://www.youtube.com/watch?v=Z1F4ArKg3TQ&amp;t=325s" data-t="325" target="_blank" rel="noopener"><time>5:25</time><span>程式複習②：跟著程式走一遍</span></a></li><li><a href="https://www.youtube.com/watch?v=Z1F4ArKg3TQ&amp;t=355s" data-t="355" target="_blank" rel="noopener"><time>5:55</time><span>複雜度：兩種做法比較</span></a></li><li><a href="https://www.youtube.com/watch?v=Z1F4ArKg3TQ&amp;t=380s" data-t="380" target="_blank" rel="noopener"><time>6:20</time><span>易錯點</span></a></li><li><a href="https://www.youtube.com/watch?v=Z1F4ArKg3TQ&amp;t=411s" data-t="411" target="_blank" rel="noopener"><time>6:51</time><span>總結 &amp; 相關練習</span></a></li></ol>
+    </details><script>if(matchMedia('(max-width:767px)').matches)document.getElementById('chapters').open=false</script>
+    <div class="prog"><div class="prog-head"><b>學習紀錄</b><small>存在這個瀏覽器裡，換裝置不會同步</small></div>
+      <div class="prog-row"><span>1961. Check If String Is a Prefix of Array</span><button type="button" data-prog="1961" data-set="done" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>已完成</button><button type="button" data-prog="1961" data-set="review" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v5h-5"/></svg>要複習</button></div>
+    </div>
     <h2 class="sec" id="notes">重點整理</h2>
-    <p>判斷 s 能不能由 words 的前 k 個單字串接而成。直接做法是把單字一個一個接起來，一夠長就和 s 比，要多一個字串 O(m) 空間。改用一個指標記住 s 比到哪裡、逐字比對，重點是 s 的結尾一定要剛好落在單字的接縫。時間 O(m)，空間 O(1)。</p>
+    <div class="note-idea"><b>核心想法</b><p>s 的結尾一定要剛好落在單字的接縫，不能停在單字中間。</p></div>
+    <h3 class="note-h">步驟</h3>
+    <ol class="note-steps"><li>用一個指針 i 記住 s 比到哪裡。</li><li>逐個單字、逐個字元比對，不同就回傳 false。</li><li>每比完一個單字，看 i 是不是剛好走完 s。</li></ol>
+    <h3 class="note-h">複雜度</h3>
+    <div class="note-cx"><table><thead><tr><th>做法</th><th>時間</th><th>空間</th></tr></thead><tbody><tr><td>真的接起來比</td><td>O(m)</td><td>O(m)</td></tr><tr><td>一個指針逐字比對</td><td>O(m)</td><td>O(1)</td></tr></tbody></table></div>
+    <p class="note-sub">m = s 的長度</p>
+    <h3 class="note-h">易錯點</h3>
+    <ul class="note-pits"><li>只檢查「s 是不是開頭」不夠，在單字中間結束會誤判成 true。</li><li>要先檢查 i 有沒有超出，再比 <code>s[i]</code>。</li><li>單字用完但 s 還有剩，要回傳 false。</li></ul>
     <p class="art-tags"><a href="../index.html#tag%3A%E9%99%A3%E5%88%97"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>陣列</a><a href="../index.html#tag%3A%E5%AD%97%E4%B8%B2"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>字串</a><a href="../index.html#tag%3A%E9%9B%99%E6%8C%87%E9%87%9D"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>雙指針</a></p>
     <h2 class="sec" id="code">C++ 解答 <a class="dl" href="../solutions/1961-check-if-string-is-a-prefix-of-array.cpp" download>下載 .cpp</a></h2>
     <div class="code"><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="0">做法一：真的接起來比</button><button role="tab" aria-selected="false" data-tab="1" class="best" title="最佳解">做法二：一個指標逐字比對 O(1) 空間</button></div><div class="pane" data-pane="0"><div class="pane-bar"><span class="dots"><i></i><i></i><i></i></span><span>C++</span><button class="copy" type="button">複製</button></div><pre><code class="language-cpp">class Solution {
@@ -103,6 +130,8 @@ public:
     }
 };
 </code></pre></div></div>
+    <h2 class="sec" id="related">相關題目</h2>
+    <div class="rel"><a href="3884-first-matching-character-from-both-ends.html"><img src="../assets/img/3884-first-matching-character-from-both-ends.webp" alt="" loading="lazy"><b>3884. First Matching Character From Both Ends</b><small>兩端第一個相同字元</small><span><i class="lv easy">Easy</i>字串、雙指針</span></a><a href="3983-subsequence-after-one-replacement.html"><img src="../assets/img/3983-subsequence-after-one-replacement.webp" alt="" loading="lazy"><b>3983. Subsequence After One Replacement</b><small>一次替換後的子序列</small><span><i class="lv medium">Medium</i>字串、雙指針</span></a><a href="0042-trapping-rain-water.html"><img src="../assets/img/0042-trapping-rain-water.webp" alt="" loading="lazy"><b>42. Trapping Rain Water</b><small>接雨水</small><span><i class="lv hard">Hard</i>雙指針</span></a><a href="3364-minimum-positive-sum-subarray.html"><img src="../assets/img/3364-minimum-positive-sum-subarray.webp" alt="" loading="lazy"><b>3364. Minimum Positive Sum Subarray</b><small>最小正和子陣列</small><span><i class="lv easy">Easy</i>陣列</span></a></div>
   </article>
   <nav class="art-nav">
       <a class="prev" href="3500-minimum-cost-to-divide-array-into-subarrays.html" style="--cover:url('img/3500-minimum-cost-to-divide-array-into-subarrays.webp')"><small><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>上一篇</small><b>3500. Minimum Cost to Divide Array Into Subarrays</b></a>
@@ -123,7 +152,7 @@ public:
     <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 選擇</span><span><kbd>Enter</kbd> 開啟</span><span><kbd>Esc</kbd> 關閉</span></div>
   </div>
 </div>
-<script src="../assets/search-index.js?v=5f98f6f2"></script>
-<script src="../assets/site.js?v=5f98f6f2"></script>
+<script src="../assets/search-index.js?v=5d95b819"></script>
+<script src="../assets/site.js?v=5d95b819"></script>
 </body>
 </html>
