@@ -104,6 +104,37 @@ function showTab(box, i) {
 $$('.tabs button').forEach(b => b.addEventListener('click', () => showTab(b.closest('.code'), b.dataset.tab)));
 $$('[data-goto-tab]').forEach(a => a.addEventListener('click', () => { const box = $('.code'); if (box) showTab(box, a.dataset.gotoTab); }));
 
+// 複製按鈕
+$$('.copy').forEach(b => b.addEventListener('click', async () => {
+  const txt = b.closest('.pane').querySelector('code').textContent;
+  try { await navigator.clipboard.writeText(txt); b.textContent = '已複製！'; }
+  catch {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      b.textContent = document.execCommand('copy') ? '已複製！' : '複製失敗';
+      ta.remove();
+    } catch { b.textContent = '複製失敗'; }
+  }
+  clearTimeout(b._t);
+  b._t = setTimeout(() => { b.textContent = '複製'; }, 1500);
+}));
+
+// 熱力圖在窄螢幕要捲動時，預設顯示最近的日期
+$$('.heat-scroll').forEach(el => { el.scrollLeft = el.scrollWidth; });
+// 點熱力圖格子：顯示當天發佈的影片（再點一次收起）
+$$('.heat-grid i').forEach(cell => cell.addEventListener('click', () => {
+  const day = cell.dataset.day, was = cell.classList.contains('sel');
+  $$('.heat-grid i.sel').forEach(c => c.classList.remove('sel'));
+  $$('.heat-day').forEach(p => { p.hidden = true; });
+  if (was) return;
+  cell.classList.add('sel');
+  const panel = $(`.heat-day[data-day="${day}"]`);
+  if (panel) panel.hidden = false;
+  else { const none = $('.heat-none'); $('span', none).textContent = day.replace(/-/g, '/'); none.hidden = false; }
+}));
+
 // 目錄：捲動時標出目前段落（桌機左邊的目錄和手機上方的目錄列一起更新）
 const tocLinks = $$('.toc li:not(.sub) a, .toc-m a');
 if (tocLinks.length) {
