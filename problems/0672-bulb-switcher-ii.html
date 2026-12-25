@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>672. Bulb Switcher II 燈泡開關 II · 每日 LeetCode 筆記</title>
+<meta name="description" content="燈泡開關 II：按鍵順序不重要、同一顆按兩次抵消，所以四顆按鈕只看奇偶（共 16 種組合）；四種按鈕週期為 1、2、2、3，最小公倍數是 6，最多只看前 6 顆燈泡。">
+<link rel="canonical" href="https://10360555iamnn.github.io/leetcode-notes/problems/0672-bulb-switcher-ii.html">
+<meta property="og:site_name" content="每日 LeetCode 筆記">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="article">
+<meta property="og:title" content="672. Bulb Switcher II 燈泡開關 II · 每日 LeetCode 筆記">
+<meta property="og:description" content="燈泡開關 II：按鍵順序不重要、同一顆按兩次抵消，所以四顆按鈕只看奇偶（共 16 種組合）；四種按鈕週期為 1、2、2、3，最小公倍數是 6，最多只看前 6 顆燈泡。">
+<meta property="og:url" content="https://10360555iamnn.github.io/leetcode-notes/problems/0672-bulb-switcher-ii.html">
+<meta property="og:image" content="https://10360555iamnn.github.io/leetcode-notes/assets/og/0672-bulb-switcher-ii.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"672. Bulb Switcher II 燈泡開關 II","description":"燈泡開關 II：按鍵順序不重要、同一顆按兩次抵消，所以四顆按鈕只看奇偶（共 16 種組合）；四種按鈕週期為 1、2、2、3，最小公倍數是 6，最多只看前 6 顆燈泡。","inLanguage":"zh-Hant","thumbnailUrl":["https://10360555iamnn.github.io/leetcode-notes/assets/og/0672-bulb-switcher-ii.jpg"],"uploadDate":"2026-12-25T00:00:00+08:00","embedUrl":"https://www.youtube.com/embed/aVPdyn4WVeY","duration":"PT11M29S","hasPart":[{"@type":"Clip","name":"開場","startOffset":0,"endOffset":22,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0672-bulb-switcher-ii.html?t=0"},{"@type":"Clip","name":"先認識兩個觀念","startOffset":22,"endOffset":67,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0672-bulb-switcher-ii.html?t=22"},{"@type":"Clip","name":"題目","startOffset":67,"endOffset":107,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0672-bulb-switcher-ii.html?t=67"},{"@type":"Clip","name":"範例","startOffset":107,"endOffset":148,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0672-bulb-switcher-ii.html?t=107"},{"@type":"Clip","name":"為什麼不能直接暴力搜尋？","startOffset":148,"endOffset":180,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0672-bulb-switcher-ii.html?t=148"},{"@type":"Clip","name":"觀察①：4¹⁰⁰⁰ 種按法 → 只剩 16 種組合","startOffset":180,"endOffset":226,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0672-bulb-switcher-ii.html?t=180"},{"@type":"Clip","name":"觀察②：哪些組合能「剛好按 presses 次」？","startOffset":226,"endOffset":271,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0672-bulb-switcher-ii.html?t=226"},{"@type":"Clip","name":"觀察③：1000 顆燈泡 → 只要看前 6 顆！","startOffset":271,"endOffset":318,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0672-bulb-switcher-ii.html?t=271"},{"@type":"Clip","name":"觀察④：進階彩蛋——5 行數學分類表","startOffset":318,"endOffset":365,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0672-bulb-switcher-ii.html?t=318"},{"@type":"Clip","name":"實際跑一次（n = 3, presses = 1）","startOffset":365,"endOffset":411,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0672-bulb-switcher-ii.html?t=365"},{"@type":"Clip","name":"邊寫程式邊講解","startOffset":411,"endOffset":493,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0672-bulb-switcher-ii.html?t=411"},{"@type":"Clip","name":"程式複習①：四個區塊","startOffset":493,"endOffset":532,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0672-bulb-switcher-ii.html?t=493"},{"@type":"Clip","name":"程式複習②：跟著程式走一遍","startOffset":532,"endOffset":578,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0672-bulb-switcher-ii.html?t=532"},{"@type":"Clip","name":"複雜度：三種做法比較","startOffset":578,"endOffset":612,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0672-bulb-switcher-ii.html?t=578"},{"@type":"Clip","name":"易錯點","startOffset":612,"endOffset":649,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0672-bulb-switcher-ii.html?t=612"},{"@type":"Clip","name":"總結 & 相關練習","startOffset":649,"endOffset":689,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0672-bulb-switcher-ii.html?t=649"}]}</script>
+<link rel="icon" href="../assets/img/avatar.jpg" type="image/jpeg">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=bdc36a4a">
+</head>
+<body data-root="../">
+<header class="nav" id="nav">
+  <a class="nav-brand" href="../index.html"><img src="../assets/img/avatar.jpg" alt="">每日 LeetCode 筆記</a>
+  <nav class="nav-links" id="nav-links">
+    <a href="../index.html" data-nav="home"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>首頁</a>
+    <a href="../roadmap.html" data-nav="roadmap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>刷題路線</a>
+    <a href="../problems.html" data-nav="problems"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>全部題目</a>
+    <div class="nav-drop"><button type="button" id="nav-series" data-nav="series" aria-expanded="false" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>影片系列<svg class="ic caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-sub"><a href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C">經典題<em>1</em></a><a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C">每日一題<em>49</em></a><a href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE">動態規劃刷題單<em>4</em></a></div></div>
+    <a href="../about.html" data-nav="about"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
+  </nav>
+  <div class="nav-tools">
+    <button class="icon-btn" id="search-btn" type="button" aria-label="搜尋（Ctrl+K）"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+    <button class="icon-btn" id="theme-btn" type="button" aria-label="切換深色模式"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+    <a class="icon-btn nav-yt" href="https://www.youtube.com/@nn-leetcode" target="_blank" rel="noopener" aria-label="YouTube 頻道" title="YouTube 頻道"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
+    <button class="icon-btn nav-menu" id="menu-btn" type="button" aria-label="選單" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<section class="banner post-banner" style="--banner:url('img/0672-bulb-switcher-ii.webp')">
+  <div class="banner-inner">
+    <h1>672. Bulb Switcher II</h1>
+    <p class="banner-sub">燈泡開關 II</p>
+    <div class="art-meta">
+      <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>2026-12-25</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>11 分鐘</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg>2 段程式碼</span><span id="busuanzi_container_page_pv" style="display:none"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="busuanzi_value_page_pv">–</span> 次閱讀</span><span class="lv medium">Medium</span>
+    </div>
+  </div>
+</section>
+<div class="container">
+<aside class="sidebar has-toc"><div class="side-card profile">
+  <img class="avatar" src="../assets/img/avatar.jpg" alt="頭像">
+  <div class="author">每日leetcode</div>
+  <div class="bio">用手寫筆記講解 LeetCode</div>
+  <div class="stats">
+    <a href="../index.html"><span>影片</span><b>54</b></a>
+    <a href="../index.html#categories"><span>系列</span><b>3</b></a>
+    <a href="../problems.html"><span>題目</span><b>59</b></a>
+  </div>
+  <div class="social">
+    <a href="https://www.youtube.com/@nn-leetcode" target="_blank" rel="noopener" aria-label="YouTube"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
+    <a href="https://github.com/10360555iamnn/leetcode-notes" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.8 2.8 5.8 3.1 5.8 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  </div>
+  <nav class="side-nav">
+    <a class="" href="../index.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>首頁</a>
+    <a class="" href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C" data-series-link="經典題"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>經典題<em>1</em></a>
+    <a class="on" href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C" data-series-link="每日一題"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題<em>49</em></a>
+    <a class="" href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE" data-series-link="動態規劃刷題單"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>動態規劃刷題單<em>4</em></a>
+    <a class="" href="../roadmap.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>刷題路線<em>10</em></a>
+    <a class="" href="../problems.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>全部題目<em>59</em></a>
+    <a class="" href="../about.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
+  </nav>
+</div>
+<div class="side-card widget toc">
+  <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>目錄</h3>
+  <ol><li><a href="#video">講解影片</a></li><li><a href="#chapters">影片章節</a></li><li><a href="#notes">重點整理</a></li><li><a href="#code">C++ 解答</a></li><li class="sub"><a href="#code" data-goto-tab="0">做法一：枚舉 16 組合 + 位元遮罩 O(1)</a></li><li class="sub"><a href="#code" data-goto-tab="1">做法二：數學分類公式 O(1)</a></li><li><a href="#related">相關題目</a></li></ol>
+</div>
+</aside>
+<main class="main with-toc">
+  <nav class="toc-m" aria-label="目錄"><a href="#video">講解影片</a><a href="#chapters">影片章節</a><a href="#notes">重點整理</a><a href="#code">C++ 解答</a><a href="#related">相關題目</a></nav>
+  <article class="article">
+    <p class="art-cat"><a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題</a></p>
+    <h2 class="sec" id="video">講解影片</h2>
+    <div class="video"><iframe id="player" src="https://www.youtube-nocookie.com/embed/aVPdyn4WVeY" title="672. Bulb Switcher II" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    <p class="art-links"><a class="btn lc" href="https://leetcode.com/problems/bulb-switcher-ii/" target="_blank" rel="noopener">LeetCode 672 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a><a class="btn yt" href="https://www.youtube.com/watch?v=aVPdyn4WVeY" target="_blank" rel="noopener">在 YouTube 觀看 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></p>
+    <details class="chaps" id="chapters" open><summary>影片章節<em>16 段 · 點了就跳到那裡</em></summary>
+      <ol><li><a href="https://www.youtube.com/watch?v=aVPdyn4WVeY&amp;t=0s" data-t="0" target="_blank" rel="noopener"><time>0:00</time><span>開場</span></a></li><li><a href="https://www.youtube.com/watch?v=aVPdyn4WVeY&amp;t=22s" data-t="22" target="_blank" rel="noopener"><time>0:22</time><span>先認識兩個觀念</span></a></li><li><a href="https://www.youtube.com/watch?v=aVPdyn4WVeY&amp;t=67s" data-t="67" target="_blank" rel="noopener"><time>1:07</time><span>題目</span></a></li><li><a href="https://www.youtube.com/watch?v=aVPdyn4WVeY&amp;t=107s" data-t="107" target="_blank" rel="noopener"><time>1:47</time><span>範例</span></a></li><li><a href="https://www.youtube.com/watch?v=aVPdyn4WVeY&amp;t=148s" data-t="148" target="_blank" rel="noopener"><time>2:28</time><span>為什麼不能直接暴力搜尋？</span></a></li><li><a href="https://www.youtube.com/watch?v=aVPdyn4WVeY&amp;t=180s" data-t="180" target="_blank" rel="noopener"><time>3:00</time><span>觀察①：4¹⁰⁰⁰ 種按法 → 只剩 16 種組合</span></a></li><li><a href="https://www.youtube.com/watch?v=aVPdyn4WVeY&amp;t=226s" data-t="226" target="_blank" rel="noopener"><time>3:46</time><span>觀察②：哪些組合能「剛好按 presses 次」？</span></a></li><li><a href="https://www.youtube.com/watch?v=aVPdyn4WVeY&amp;t=271s" data-t="271" target="_blank" rel="noopener"><time>4:31</time><span>觀察③：1000 顆燈泡 → 只要看前 6 顆！</span></a></li><li><a href="https://www.youtube.com/watch?v=aVPdyn4WVeY&amp;t=318s" data-t="318" target="_blank" rel="noopener"><time>5:18</time><span>觀察④：進階彩蛋——5 行數學分類表</span></a></li><li><a href="https://www.youtube.com/watch?v=aVPdyn4WVeY&amp;t=365s" data-t="365" target="_blank" rel="noopener"><time>6:05</time><span>實際跑一次（n = 3, presses = 1）</span></a></li><li><a href="https://www.youtube.com/watch?v=aVPdyn4WVeY&amp;t=411s" data-t="411" target="_blank" rel="noopener"><time>6:51</time><span>邊寫程式邊講解</span></a></li><li><a href="https://www.youtube.com/watch?v=aVPdyn4WVeY&amp;t=493s" data-t="493" target="_blank" rel="noopener"><time>8:13</time><span>程式複習①：四個區塊</span></a></li><li><a href="https://www.youtube.com/watch?v=aVPdyn4WVeY&amp;t=532s" data-t="532" target="_blank" rel="noopener"><time>8:52</time><span>程式複習②：跟著程式走一遍</span></a></li><li><a href="https://www.youtube.com/watch?v=aVPdyn4WVeY&amp;t=578s" data-t="578" target="_blank" rel="noopener"><time>9:38</time><span>複雜度：三種做法比較</span></a></li><li><a href="https://www.youtube.com/watch?v=aVPdyn4WVeY&amp;t=612s" data-t="612" target="_blank" rel="noopener"><time>10:12</time><span>易錯點</span></a></li><li><a href="https://www.youtube.com/watch?v=aVPdyn4WVeY&amp;t=649s" data-t="649" target="_blank" rel="noopener"><time>10:49</time><span>總結 &amp; 相關練習</span></a></li></ol>
+    </details><script>if(matchMedia('(max-width:767px)').matches)document.getElementById('chapters').open=false</script>
+    <div class="prog"><div class="prog-head"><b>學習紀錄</b><small>存在這個瀏覽器裡，換裝置不會同步</small></div>
+      <div class="prog-row"><span>672. Bulb Switcher II</span><button type="button" data-prog="672" data-set="done" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>已完成</button><button type="button" data-prog="672" data-set="review" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v5h-5"/></svg>要複習</button></div>
+    </div>
+    <h2 class="sec" id="notes">重點整理</h2>
+    <div class="note-idea"><b>核心想法</b><p>按鍵順序不重要、同一顆按兩次抵消，所以四顆按鈕只看奇偶（共 16 種組合）；四種按鈕週期為 1、2、2、3，最小公倍數是 6，最多只看前 6 顆燈泡。</p></div>
+    <h3 class="note-h">步驟</h3>
+    <ol class="note-steps"><li>截斷燈泡數 <code>m = min(n, 6)</code>，全亮遮罩 <code>full = (1 &lt;&lt; m) - 1</code>。</li><li>枚舉 <code>mask = 0 ~ 15</code> 拆出四顆按鈕的 0/1，算出奇數顆數 <code>cnt</code>。</li><li>檢查合法性：<code>cnt &lt;= presses</code> 且 <code>(presses - cnt) % 2 == 0</code>（剩餘次數要能成對抵消）。</li><li>從 <code>full</code> 開始依按鈕做 XOR 翻轉並 <code>&amp; full</code> 裁掉高位，用 <code>seen[64]</code> 去重計數；也可直接整理成數學分類公式。</li></ol>
+    <h3 class="note-h">複雜度</h3>
+    <div class="note-cx"><table><thead><tr><th>做法</th><th>時間</th><th>空間</th></tr></thead><tbody><tr><td>暴力搜尋</td><td>O(4^p)</td><td>O(p)</td></tr><tr><td>枚舉 16 組合 + 位元遮罩</td><td>O(1)</td><td>O(1)</td></tr><tr><td>數學分類公式</td><td>O(1)</td><td>O(1)</td></tr></tbody></table></div>
+    <p class="note-sub">兩種最佳解皆為常數時間與空間；枚舉 16 種組合免背表、不易寫錯</p>
+    <h3 class="note-h">易錯點</h3>
+    <ul class="note-pits"><li>忘了同奇偶檢查：只寫 <code>cnt &lt;= presses</code> 會讓奇數剩餘次數的組合混進來。</li><li><code>presses = 0</code> 時一次都不按，初始全亮也算 1 種狀態，不是 0。</li><li>位元翻轉要記得 <code>&amp; full</code>，否則 <code>n &lt; 6</code> 時高位被翻出 1 會把同狀態重複計數。</li></ul>
+    <p class="art-tags"><a href="../index.html#tag%3A%E6%95%B8%E5%AD%B8"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>數學</a><a href="../index.html#tag%3A%E4%BD%8D%E5%85%83%E9%81%8B%E7%AE%97"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>位元運算</a><a href="../index.html#tag%3A%E6%9E%9A%E8%88%89"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>枚舉</a></p>
+    <h2 class="sec" id="code">C++ 解答 <a class="dl" href="../solutions/0672-bulb-switcher-ii.cpp" download>下載 .cpp</a></h2>
+    <div class="code"><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="0" class="best" title="最佳解">做法一：枚舉 16 組合 + 位元遮罩 O(1)</button><button role="tab" aria-selected="false" data-tab="1" class="best" title="最佳解">做法二：數學分類公式 O(1)</button></div><div class="pane" data-pane="0"><div class="pane-bar"><span class="dots"><i></i><i></i><i></i></span><span>C++</span><button class="copy" type="button">複製</button></div><pre><code class="language-cpp">class Solution {
+public:
+    int flipLights(int n, int presses) {
+        int m = min(n, 6), full = (1 &lt;&lt; m) - 1;
+        bool seen[64] = {};
+        int ans = 0;
+        for (int mask = 0; mask &lt; 16; mask++) {
+            int b1 = mask &amp; 1, b2 = (mask &gt;&gt; 1) &amp; 1;
+            int b3 = (mask &gt;&gt; 2) &amp; 1, b4 = (mask &gt;&gt; 3) &amp; 1;
+            int cnt = b1 + b2 + b3 + b4;
+            if (cnt &gt; presses || (presses - cnt) % 2 != 0) continue;
+            int st = full;
+            if (b1) st ^= full;
+            if (b2) st ^= 0b101010 &amp; full;
+            if (b3) st ^= 0b010101 &amp; full;
+            if (b4) st ^= 0b001001 &amp; full;
+            if (!seen[st]) { seen[st] = true; ans++; }
+        }
+        return ans;
+    }
+};
+</code></pre></div><div class="pane" data-pane="1" hidden><div class="pane-bar"><span class="dots"><i></i><i></i><i></i></span><span>C++</span><button class="copy" type="button">複製</button></div><pre><code class="language-cpp">class Solution {
+public:
+    int flipLights(int n, int presses) {
+        if (presses == 0) return 1;
+        if (n == 1) return 2;
+        if (n == 2) return presses == 1 ? 3 : 4;
+        return presses == 1 ? 4 : (presses == 2 ? 7 : 8);
+    }
+};
+</code></pre></div></div>
+    <h2 class="sec" id="related">相關題目</h2>
+    <div class="rel"><a href="3411-maximum-subarray-with-equal-products.html"><img src="../assets/img/3411-maximum-subarray-with-equal-products.webp" alt="" loading="lazy"><b>3411. Maximum Subarray With Equal Products</b><small>最長乘積等價子陣列</small><span><i class="lv easy">Easy</i>數學、枚舉</span></a><a href="2301-match-substring-after-replacement.html"><img src="../assets/img/2301-match-substring-after-replacement.webp" alt="" loading="lazy"><b>2301. Match Substring After Replacement</b><small>替換字元後匹配</small><span><i class="lv hard">Hard</i>枚舉</span></a><a href="3364-minimum-positive-sum-subarray.html"><img src="../assets/img/3364-minimum-positive-sum-subarray.webp" alt="" loading="lazy"><b>3364. Minimum Positive Sum Subarray</b><small>最小正和子陣列</small><span><i class="lv easy">Easy</i>枚舉</span></a><a href="0319-bulb-switcher.html"><img src="../assets/img/0319-bulb-switcher.webp" alt="" loading="lazy"><b>319. Bulb Switcher</b><small>燈泡開關</small><span><i class="lv medium">Medium</i>數學</span></a></div>
+  </article>
+  <nav class="art-nav">
+      <a class="prev" href="0319-bulb-switcher.html" style="--cover:url('img/0319-bulb-switcher.webp')"><small><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>上一篇</small><b>319. Bulb Switcher</b></a>
+      <span></span>
+    </nav>
+</main>
+</div>
+<footer class="foot">
+  <div>© 2026 每日leetcode · 影片在 <a href="https://www.youtube.com/@nn-leetcode" target="_blank" rel="noopener">YouTube</a> · 原始碼在 <a href="https://github.com/10360555iamnn/leetcode-notes" target="_blank" rel="noopener">GitHub</a></div>
+  <div class="foot-small">版面參考 hugo-theme-reimu（MIT） · 解答使用 C++</div>
+  <div class="foot-small foot-count" id="busuanzi_container_site_pv" style="display:none"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>本站總訪問量 <b id="busuanzi_value_site_pv">–</b> 次<span id="busuanzi_container_site_uv" style="display:none"> · 訪客數 <b id="busuanzi_value_site_uv">–</b> 人</span></div>
+</footer>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<div class="search" id="search" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="搜尋">
+    <div class="search-head"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="search-input" type="search" placeholder="搜尋題號、題名、標籤…（例如 1882、堆積、DP）" autocomplete="off"><button class="icon-btn" id="search-close" type="button" aria-label="關閉"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <ul class="search-results" id="search-results"></ul>
+    <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 選擇</span><span><kbd>Enter</kbd> 開啟</span><span><kbd>Esc</kbd> 關閉</span></div>
+  </div>
+</div>
+<script src="../assets/search-index.js?v=bdc36a4a"></script>
+<script src="../assets/site.js?v=bdc36a4a"></script>
+</body>
+</html>

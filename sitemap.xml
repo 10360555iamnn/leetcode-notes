@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://10360555iamnn.github.io/leetcode-notes/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://10360555iamnn.github.io/leetcode-notes/roadmap.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://10360555iamnn.github.io/leetcode-notes/problems.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://10360555iamnn.github.io/leetcode-notes/about.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://10360555iamnn.github.io/leetcode-notes/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://10360555iamnn.github.io/leetcode-notes/roadmap.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://10360555iamnn.github.io/leetcode-notes/problems.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://10360555iamnn.github.io/leetcode-notes/about.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://10360555iamnn.github.io/leetcode-notes/problems/0672-bulb-switcher-ii.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://10360555iamnn.github.io/leetcode-notes/problems/0319-bulb-switcher.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://10360555iamnn.github.io/leetcode-notes/problems/2262-total-appeal-of-a-string.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://10360555iamnn.github.io/leetcode-notes/problems/3545-minimum-deletions-for-at-most-k-distinct-characters.html</loc><lastmod>2026-12-22</lastmod></url>
