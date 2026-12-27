@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3894. Traffic Signal Color 交通號誌燈的顏色 · 每日 LeetCode 筆記</title>
+<meta name="description" content="交通號誌燈的顏色：把四條規則寫成平排的「早回傳（Early Return）」，不用深層巢狀 if-else；區間條件在 C++ 裡一定要用 &amp;&amp; 拆成兩個比較。">
+<link rel="canonical" href="https://10360555iamnn.github.io/leetcode-notes/problems/3894-traffic-signal-color.html">
+<meta property="og:site_name" content="每日 LeetCode 筆記">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="article">
+<meta property="og:title" content="3894. Traffic Signal Color 交通號誌燈的顏色 · 每日 LeetCode 筆記">
+<meta property="og:description" content="交通號誌燈的顏色：把四條規則寫成平排的「早回傳（Early Return）」，不用深層巢狀 if-else；區間條件在 C++ 裡一定要用 &amp;&amp; 拆成兩個比較。">
+<meta property="og:url" content="https://10360555iamnn.github.io/leetcode-notes/problems/3894-traffic-signal-color.html">
+<meta property="og:image" content="https://10360555iamnn.github.io/leetcode-notes/assets/og/3894-traffic-signal-color.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"3894. Traffic Signal Color 交通號誌燈的顏色","description":"交通號誌燈的顏色：把四條規則寫成平排的「早回傳（Early Return）」，不用深層巢狀 if-else；區間條件在 C++ 裡一定要用 && 拆成兩個比較。","inLanguage":"zh-Hant","thumbnailUrl":["https://10360555iamnn.github.io/leetcode-notes/assets/og/3894-traffic-signal-color.jpg"],"uploadDate":"2026-12-27T00:00:00+08:00","embedUrl":"https://www.youtube.com/embed/6n6JGd6aiE8","duration":"PT5M7S","hasPart":[{"@type":"Clip","name":"開場","startOffset":0,"endOffset":19,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3894-traffic-signal-color.html?t=0"},{"@type":"Clip","name":"題目與規則數線","startOffset":19,"endOffset":49,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3894-traffic-signal-color.html?t=19"},{"@type":"Clip","name":"範例","startOffset":49,"endOffset":79,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3894-traffic-signal-color.html?t=49"},{"@type":"Clip","name":"觀念①：C++ 的連寫比較陷阱！","startOffset":79,"endOffset":124,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3894-traffic-signal-color.html?t=79"},{"@type":"Clip","name":"觀念②：巢狀 if-else vs 早回傳","startOffset":124,"endOffset":147,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3894-traffic-signal-color.html?t=124"},{"@type":"Clip","name":"邊寫程式邊講解","startOffset":147,"endOffset":181,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3894-traffic-signal-color.html?t=147"},{"@type":"Clip","name":"程式複習①：四個出口","startOffset":181,"endOffset":199,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3894-traffic-signal-color.html?t=181"},{"@type":"Clip","name":"程式複習②：跟著程式走一遍","startOffset":199,"endOffset":224,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3894-traffic-signal-color.html?t=199"},{"@type":"Clip","name":"複雜度分析","startOffset":224,"endOffset":245,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3894-traffic-signal-color.html?t=224"},{"@type":"Clip","name":"易錯點","startOffset":245,"endOffset":275,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3894-traffic-signal-color.html?t=245"},{"@type":"Clip","name":"總結 & 相關練習","startOffset":275,"endOffset":307,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/3894-traffic-signal-color.html?t=275"}]}</script>
+<link rel="icon" href="../assets/img/avatar.jpg" type="image/jpeg">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=d8e89fb3">
+</head>
+<body data-root="../">
+<header class="nav" id="nav">
+  <a class="nav-brand" href="../index.html"><img src="../assets/img/avatar.jpg" alt="">每日 LeetCode 筆記</a>
+  <nav class="nav-links" id="nav-links">
+    <a href="../index.html" data-nav="home"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>首頁</a>
+    <a href="../roadmap.html" data-nav="roadmap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>刷題路線</a>
+    <a href="../problems.html" data-nav="problems"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>全部題目</a>
+    <div class="nav-drop"><button type="button" id="nav-series" data-nav="series" aria-expanded="false" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>影片系列<svg class="ic caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-sub"><a href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C">經典題<em>1</em></a><a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C">每日一題<em>51</em></a><a href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE">動態規劃刷題單<em>4</em></a></div></div>
+    <a href="../about.html" data-nav="about"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
+  </nav>
+  <div class="nav-tools">
+    <button class="icon-btn" id="search-btn" type="button" aria-label="搜尋（Ctrl+K）"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+    <button class="icon-btn" id="theme-btn" type="button" aria-label="切換深色模式"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+    <a class="icon-btn nav-yt" href="https://www.youtube.com/@nn-leetcode" target="_blank" rel="noopener" aria-label="YouTube 頻道" title="YouTube 頻道"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
+    <button class="icon-btn nav-menu" id="menu-btn" type="button" aria-label="選單" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<section class="banner post-banner" style="--banner:url('img/3894-traffic-signal-color.webp')">
+  <div class="banner-inner">
+    <h1>3894. Traffic Signal Color</h1>
+    <p class="banner-sub">交通號誌燈的顏色</p>
+    <div class="art-meta">
+      <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>2026-12-27</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 分鐘</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg>2 段程式碼</span><span id="busuanzi_container_page_pv" style="display:none"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="busuanzi_value_page_pv">–</span> 次閱讀</span><span class="lv easy">Easy</span>
+    </div>
+  </div>
+</section>
+<div class="container">
+<aside class="sidebar has-toc"><div class="side-card profile">
+  <img class="avatar" src="../assets/img/avatar.jpg" alt="頭像">
+  <div class="author">每日leetcode</div>
+  <div class="bio">用手寫筆記講解 LeetCode</div>
+  <div class="stats">
+    <a href="../index.html"><span>影片</span><b>56</b></a>
+    <a href="../index.html#categories"><span>系列</span><b>3</b></a>
+    <a href="../problems.html"><span>題目</span><b>61</b></a>
+  </div>
+  <div class="social">
+    <a href="https://www.youtube.com/@nn-leetcode" target="_blank" rel="noopener" aria-label="YouTube"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
+    <a href="https://github.com/10360555iamnn/leetcode-notes" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.8 2.8 5.8 3.1 5.8 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  </div>
+  <nav class="side-nav">
+    <a class="" href="../index.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>首頁</a>
+    <a class="" href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C" data-series-link="經典題"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>經典題<em>1</em></a>
+    <a class="on" href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C" data-series-link="每日一題"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題<em>51</em></a>
+    <a class="" href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE" data-series-link="動態規劃刷題單"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>動態規劃刷題單<em>4</em></a>
+    <a class="" href="../roadmap.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>刷題路線<em>10</em></a>
+    <a class="" href="../problems.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>全部題目<em>61</em></a>
+    <a class="" href="../about.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
+  </nav>
+</div>
+<div class="side-card widget toc">
+  <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>目錄</h3>
+  <ol><li><a href="#video">講解影片</a></li><li><a href="#chapters">影片章節</a></li><li><a href="#notes">重點整理</a></li><li><a href="#code">C++ 解答</a></li><li class="sub"><a href="#code" data-goto-tab="0">寫法一：巢狀 if-else</a></li><li class="sub"><a href="#code" data-goto-tab="1">寫法二：早回傳 O(1)</a></li><li><a href="#related">相關題目</a></li></ol>
+</div>
+</aside>
+<main class="main with-toc">
+  <nav class="toc-m" aria-label="目錄"><a href="#video">講解影片</a><a href="#chapters">影片章節</a><a href="#notes">重點整理</a><a href="#code">C++ 解答</a><a href="#related">相關題目</a></nav>
+  <article class="article">
+    <p class="art-cat"><a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題</a></p>
+    <h2 class="sec" id="video">講解影片</h2>
+    <div class="video"><iframe id="player" src="https://www.youtube-nocookie.com/embed/6n6JGd6aiE8" title="3894. Traffic Signal Color" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    <p class="art-links"><a class="btn lc" href="https://leetcode.com/problems/traffic-signal-color/" target="_blank" rel="noopener">LeetCode 3894 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a><a class="btn yt" href="https://www.youtube.com/watch?v=6n6JGd6aiE8" target="_blank" rel="noopener">在 YouTube 觀看 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></p>
+    <details class="chaps" id="chapters" open><summary>影片章節</summary>
+      <ol><li><a href="https://www.youtube.com/watch?v=6n6JGd6aiE8&amp;t=0s" data-t="0" target="_blank" rel="noopener"><time>0:00</time><span>開場</span></a></li><li><a href="https://www.youtube.com/watch?v=6n6JGd6aiE8&amp;t=19s" data-t="19" target="_blank" rel="noopener"><time>0:19</time><span>題目與規則數線</span></a></li><li><a href="https://www.youtube.com/watch?v=6n6JGd6aiE8&amp;t=49s" data-t="49" target="_blank" rel="noopener"><time>0:49</time><span>範例</span></a></li><li><a href="https://www.youtube.com/watch?v=6n6JGd6aiE8&amp;t=79s" data-t="79" target="_blank" rel="noopener"><time>1:19</time><span>觀念①：C++ 的連寫比較陷阱！</span></a></li><li><a href="https://www.youtube.com/watch?v=6n6JGd6aiE8&amp;t=124s" data-t="124" target="_blank" rel="noopener"><time>2:04</time><span>觀念②：巢狀 if-else vs 早回傳</span></a></li><li><a href="https://www.youtube.com/watch?v=6n6JGd6aiE8&amp;t=147s" data-t="147" target="_blank" rel="noopener"><time>2:27</time><span>邊寫程式邊講解</span></a></li><li><a href="https://www.youtube.com/watch?v=6n6JGd6aiE8&amp;t=181s" data-t="181" target="_blank" rel="noopener"><time>3:01</time><span>程式複習①：四個出口</span></a></li><li><a href="https://www.youtube.com/watch?v=6n6JGd6aiE8&amp;t=199s" data-t="199" target="_blank" rel="noopener"><time>3:19</time><span>程式複習②：跟著程式走一遍</span></a></li><li><a href="https://www.youtube.com/watch?v=6n6JGd6aiE8&amp;t=224s" data-t="224" target="_blank" rel="noopener"><time>3:44</time><span>複雜度分析</span></a></li><li><a href="https://www.youtube.com/watch?v=6n6JGd6aiE8&amp;t=245s" data-t="245" target="_blank" rel="noopener"><time>4:05</time><span>易錯點</span></a></li><li><a href="https://www.youtube.com/watch?v=6n6JGd6aiE8&amp;t=275s" data-t="275" target="_blank" rel="noopener"><time>4:35</time><span>總結 &amp; 相關練習</span></a></li></ol>
+    </details><script>if(matchMedia('(max-width:767px)').matches)document.getElementById('chapters').open=false</script>
+    <div class="prog"><div class="prog-head"><b>學習紀錄</b></div>
+      <div class="prog-row"><a href="https://leetcode.com/problems/traffic-signal-color/" target="_blank" rel="noopener">3894. Traffic Signal Color <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a><button type="button" data-prog="3894" data-set="done" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>已完成</button><button type="button" data-prog="3894" data-set="review" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v5h-5"/></svg>要複習</button></div>
+    </div>
+    <h2 class="sec" id="notes">重點整理</h2>
+    <div class="note-idea"><b>核心想法</b><p>把四條規則寫成平排的「早回傳（Early Return）」，不用深層巢狀 if-else；區間條件在 C++ 裡一定要用 <code>&amp;&amp;</code> 拆成兩個比較。</p></div>
+    <h3 class="note-h">步驟</h3>
+    <ol class="note-steps"><li><code>timer == 0</code> 直接回傳 <code>&quot;Green&quot;</code>。</li><li><code>timer == 30</code> 直接回傳 <code>&quot;Orange&quot;</code>。</li><li><code>timer &gt; 30 &amp;&amp; timer &lt;= 90</code> 直接回傳 <code>&quot;Red&quot;</code>。</li><li>以上都不符合時，最後兜底回傳 <code>&quot;Invalid&quot;</code>。</li></ol>
+    <h3 class="note-h">複雜度</h3>
+    <div class="note-cx"><table><thead><tr><th>做法</th><th>時間</th><th>空間</th></tr></thead><tbody><tr><td>巢狀 if-else</td><td>O(1)</td><td>O(1)</td></tr><tr><td>早回傳</td><td>O(1)</td><td>O(1)</td></tr></tbody></table></div>
+    <p class="note-sub">最多只做 3 次整數比較，短字串也不會動態配置記憶體</p>
+    <h3 class="note-h">易錯點</h3>
+    <ul class="note-pits"><li>C++ 不能連寫 <code>30 &lt; timer &lt;= 90</code>（會先算成 0 或 1，再 <code>&lt;= 90</code> 永遠為 true），必須寫 <code>timer &gt; 30 &amp;&amp; timer &lt;= 90</code>。</li><li>30 秒是橘燈、嚴格大於 30（31～90）才是紅燈，不要誤寫成 <code>&gt;= 30</code>。</li><li>回傳字串首字要大寫，且是 <code>&quot;Orange&quot;</code> 不是 <code>&quot;Yellow&quot;</code>。</li></ul>
+    <p class="art-tags"><a href="../index.html#tag%3A%E6%A8%A1%E6%93%AC"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>模擬</a></p>
+    <h2 class="sec" id="code">C++ 解答 <a class="dl" href="../solutions/3894-traffic-signal-color.cpp" download>下載 .cpp</a></h2>
+    <div class="code"><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="0">寫法一：巢狀 if-else</button><button role="tab" aria-selected="false" data-tab="1" class="best" title="最佳解">寫法二：早回傳 O(1)</button></div><div class="pane" data-pane="0"><div class="pane-bar"><span class="dots"><i></i><i></i><i></i></span><span>C++</span><button class="copy" type="button">複製</button></div><pre><code class="language-cpp">class Solution {
+public:
+    string trafficSignal(int timer) {
+        if (timer == 0) {
+            return &quot;Green&quot;;
+        } else {
+            if (timer == 30) {
+                return &quot;Orange&quot;;
+            } else if (timer &gt; 30 &amp;&amp; timer &lt;= 90) {
+                return &quot;Red&quot;;
+            } else {
+                return &quot;Invalid&quot;;
+            }
+        }
+    }
+};
+</code></pre></div><div class="pane" data-pane="1" hidden><div class="pane-bar"><span class="dots"><i></i><i></i><i></i></span><span>C++</span><button class="copy" type="button">複製</button></div><pre><code class="language-cpp">class Solution {
+public:
+    string trafficSignal(int timer) {
+        if (timer == 0) return &quot;Green&quot;;
+        if (timer == 30) return &quot;Orange&quot;;
+        if (timer &gt; 30 &amp;&amp; timer &lt;= 90) return &quot;Red&quot;;
+        return &quot;Invalid&quot;;
+    }
+};
+</code></pre></div></div>
+    <h2 class="sec" id="related">相關題目</h2>
+    <div class="rel"><a href="3842-toggle-light-bulbs.html"><img src="../assets/img/3842-toggle-light-bulbs.webp" alt="" loading="lazy"><b>3842. Toggle Light Bulbs</b><small>切換打開燈泡</small><span><i class="lv easy">Easy</i>模擬</span></a><a href="1844-replace-all-digits-with-characters.html"><img src="../assets/img/1844-replace-all-digits-with-characters.webp" alt="" loading="lazy"><b>1844. Replace All Digits with Characters</b><small>將所有數字用字元替換</small><span><i class="lv easy">Easy</i>模擬</span></a><a href="3360-stone-removal-game.html"><img src="../assets/img/3360-stone-removal-game.webp" alt="" loading="lazy"><b>3360. Stone Removal Game</b><small>移除石頭遊戲</small><span><i class="lv easy">Easy</i>模擬</span></a><a href="2243-calculate-digit-sum-of-a-string.html"><img src="../assets/img/2243-calculate-digit-sum-of-a-string.webp" alt="" loading="lazy"><b>2243. Calculate Digit Sum of a String</b><small>計算字串的數字和</small><span><i class="lv easy">Easy</i>模擬</span></a></div>
+  </article>
+  <nav class="art-nav">
+      <a class="prev" href="3842-toggle-light-bulbs.html" style="--cover:url('img/3842-toggle-light-bulbs.webp')"><small><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>上一篇</small><b>3842. Toggle Light Bulbs</b></a>
+      <span></span>
+    </nav>
+</main>
+</div>
+<footer class="foot">
+  <div>© 2026 每日leetcode · 影片在 <a href="https://www.youtube.com/@nn-leetcode" target="_blank" rel="noopener">YouTube</a> · 原始碼在 <a href="https://github.com/10360555iamnn/leetcode-notes" target="_blank" rel="noopener">GitHub</a></div>
+  <div class="foot-small">版面參考 hugo-theme-reimu（MIT） · 解答使用 C++</div>
+  <div class="foot-small foot-count" id="busuanzi_container_site_pv" style="display:none"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>本站總訪問量 <b id="busuanzi_value_site_pv">–</b> 次<span id="busuanzi_container_site_uv" style="display:none"> · 訪客數 <b id="busuanzi_value_site_uv">–</b> 人</span></div>
+</footer>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<div class="search" id="search" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="搜尋">
+    <div class="search-head"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="search-input" type="search" placeholder="搜尋題號、題名、標籤…（例如 1882、堆積、DP）" autocomplete="off"><button class="icon-btn" id="search-close" type="button" aria-label="關閉"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <ul class="search-results" id="search-results"></ul>
+    <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 選擇</span><span><kbd>Enter</kbd> 開啟</span><span><kbd>Esc</kbd> 關閉</span></div>
+  </div>
+</div>
+<script src="../assets/search-index.js?v=d8e89fb3"></script>
+<script src="../assets/site.js?v=d8e89fb3"></script>
+</body>
+</html>
