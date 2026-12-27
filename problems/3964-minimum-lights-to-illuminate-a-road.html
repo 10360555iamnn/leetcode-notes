@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3964. Minimum Lights to Illuminate a Road 照亮道路的最少燈泡數 · 每日 LeetCode 筆記</title>
+<meta name="description" content="照亮道路的最少燈泡數：先用差分陣列 O(1) 標記原有燈泡的亮區，再一邊算前綴和、一邊用貪心把新燈泡裝在暗格右邊一格（一口氣照亮 i, i+1, i+2）。">
+<link rel="canonical" href="https://10360555iamnn.github.io/leetcode-notes/problems/3964-minimum-lights-to-illuminate-a-road.html">
+<meta property="og:site_name" content="每日 LeetCode 筆記">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="article">
+<meta property="og:title" content="3964. Minimum Lights to Illuminate a Road 照亮道路的最少燈泡數 · 每日 LeetCode 筆記">
+<meta property="og:description" content="照亮道路的最少燈泡數：先用差分陣列 O(1) 標記原有燈泡的亮區，再一邊算前綴和、一邊用貪心把新燈泡裝在暗格右邊一格（一口氣照亮 i, i+1, i+2）。">
+<meta property="og:url" content="https://10360555iamnn.github.io/leetcode-notes/problems/3964-minimum-lights-to-illuminate-a-road.html">
+<meta property="og:image" content="https://10360555iamnn.github.io/leetcode-notes/assets/og/3964-minimum-lights-to-illuminate-a-road.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/avatar.jpg" type="image/jpeg">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=c81d33a3">
+</head>
+<body data-root="../">
+<header class="nav" id="nav">
+  <a class="nav-brand" href="../index.html"><img src="../assets/img/avatar.jpg" alt="">每日 LeetCode 筆記</a>
+  <nav class="nav-links" id="nav-links">
+    <a href="../index.html" data-nav="home"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>首頁</a>
+    <a href="../roadmap.html" data-nav="roadmap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>刷題路線</a>
+    <a href="../problems.html" data-nav="problems"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>全部題目</a>
+    <div class="nav-drop"><button type="button" id="nav-series" data-nav="series" aria-expanded="false" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>影片系列<svg class="ic caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-sub"><a href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C">經典題<em>1</em></a><a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C">每日一題<em>52</em></a><a href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE">動態規劃刷題單<em>4</em></a></div></div>
+    <a href="../about.html" data-nav="about"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
+  </nav>
+  <div class="nav-tools">
+    <button class="icon-btn" id="search-btn" type="button" aria-label="搜尋（Ctrl+K）"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+    <button class="icon-btn" id="theme-btn" type="button" aria-label="切換深色模式"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+    <a class="icon-btn nav-yt" href="https://www.youtube.com/@nn-leetcode" target="_blank" rel="noopener" aria-label="YouTube 頻道" title="YouTube 頻道"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
+    <button class="icon-btn nav-menu" id="menu-btn" type="button" aria-label="選單" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<section class="banner post-banner" style="--banner:url('img/3964-minimum-lights-to-illuminate-a-road.webp')">
+  <div class="banner-inner">
+    <h1>3964. Minimum Lights to Illuminate a Road</h1>
+    <p class="banner-sub">照亮道路的最少燈泡數</p>
+    <div class="art-meta">
+      <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>2026-12-28</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>9 分鐘</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg>2 段程式碼</span><span id="busuanzi_container_page_pv" style="display:none"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="busuanzi_value_page_pv">–</span> 次閱讀</span><span class="lv medium">Medium</span>
+    </div>
+  </div>
+</section>
+<div class="container">
+<aside class="sidebar has-toc"><div class="side-card profile">
+  <img class="avatar" src="../assets/img/avatar.jpg" alt="頭像">
+  <div class="author">每日leetcode</div>
+  <div class="bio">用手寫筆記講解 LeetCode</div>
+  <div class="stats">
+    <a href="../index.html"><span>影片</span><b>57</b></a>
+    <a href="../index.html#categories"><span>系列</span><b>3</b></a>
+    <a href="../problems.html"><span>題目</span><b>62</b></a>
+  </div>
+  <div class="social">
+    <a href="https://www.youtube.com/@nn-leetcode" target="_blank" rel="noopener" aria-label="YouTube"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
+    <a href="https://github.com/10360555iamnn/leetcode-notes" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.8 2.8 5.8 3.1 5.8 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  </div>
+  <nav class="side-nav">
+    <a class="" href="../index.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>首頁</a>
+    <a class="" href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C" data-series-link="經典題"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>經典題<em>1</em></a>
+    <a class="on" href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C" data-series-link="每日一題"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題<em>52</em></a>
+    <a class="" href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE" data-series-link="動態規劃刷題單"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>動態規劃刷題單<em>4</em></a>
+    <a class="" href="../roadmap.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>刷題路線<em>10</em></a>
+    <a class="" href="../problems.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>全部題目<em>62</em></a>
+    <a class="" href="../about.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
+  </nav>
+</div>
+<div class="side-card widget toc">
+  <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>目錄</h3>
+  <ol><li><a href="#video">講解影片</a></li><li><a href="#notes">重點整理</a></li><li><a href="#code">C++ 解答</a></li><li class="sub"><a href="#code" data-goto-tab="0">做法一：暴力逐格塗亮 O(n²)</a></li><li class="sub"><a href="#code" data-goto-tab="1">做法二：靜態差分陣列 + 前綴和 + 貪心覆蓋 O(n)</a></li><li><a href="#related">相關題目</a></li></ol>
+</div>
+</aside>
+<main class="main with-toc">
+  <nav class="toc-m" aria-label="目錄"><a href="#video">講解影片</a><a href="#notes">重點整理</a><a href="#code">C++ 解答</a><a href="#related">相關題目</a></nav>
+  <article class="article">
+    <p class="art-cat"><a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題</a></p>
+    <h2 class="sec" id="video">講解影片</h2>
+    <div class="video soon" style="--cover:url('img/3964-minimum-lights-to-illuminate-a-road.webp')"><span>影片即將上架</span></div>
+    <p class="art-links"><a class="btn lc" href="https://leetcode.com/problems/minimum-lights-to-illuminate-a-road/" target="_blank" rel="noopener">LeetCode 3964 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></p>
+    <div class="prog"><div class="prog-head"><b>學習紀錄</b></div>
+      <div class="prog-row"><a href="https://leetcode.com/problems/minimum-lights-to-illuminate-a-road/" target="_blank" rel="noopener">3964. Minimum Lights to Illuminate a Road <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a><button type="button" data-prog="3964" data-set="done" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>已完成</button><button type="button" data-prog="3964" data-set="review" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v5h-5"/></svg>要複習</button></div>
+    </div>
+    <h2 class="sec" id="notes">重點整理</h2>
+    <div class="note-idea"><b>核心想法</b><p>先用差分陣列 O(1) 標記原有燈泡的亮區，再一邊算前綴和、一邊用貪心把新燈泡裝在暗格右邊一格（一口氣照亮 <code>i, i+1, i+2</code>）。</p></div>
+    <h3 class="note-h">步驟</h3>
+    <ol class="note-steps"><li>準備靜態共用差分陣列 <code>static int diff[100005]</code>，每筆只清零前 <code>n + 1</code> 格。</li><li>走訪 <code>lights</code>：對每顆 <code>v &gt; 0</code> 的燈泡，執行 <code>diff[max(0, i - v)]++</code> 與 <code>diff[min(n, i + v + 1)]--</code>。</li><li>從左到右掃描，每格累加前綴和 <code>cur += diff[i]</code>（不可跳過任何一格）。</li><li>若 <code>cur == 0 &amp;&amp; i &gt; cover</code>（原本是暗的且超出新燈泡覆蓋範圍），就 <code>ans++</code> 並把覆蓋右界推到 <code>cover = i + 2</code>。</li></ol>
+    <h3 class="note-h">複雜度</h3>
+    <div class="note-cx"><table><thead><tr><th>做法</th><th>時間</th><th>空間</th></tr></thead><tbody><tr><td>暴力逐格塗亮</td><td>O(n²)</td><td>O(n)</td></tr><tr><td>靜態差分陣列 + 貪心覆蓋</td><td>O(n)</td><td>O(n)</td></tr></tbody></table></div>
+    <p class="note-sub">靜態共用陣列零動態配置，200 筆 n = 100000 實測僅需約 35.6 ms</p>
+    <h3 class="note-h">易錯點</h3>
+    <ul class="note-pits"><li>千萬別在前綴和迴圈裡直接 <code>i += 2</code> 跳格，會漏吃中間的 <code>diff[k]</code> 導致前綴和算錯；一定要改用 <code>cover</code> 變數。</li><li>差分邊界要夾在 <code>[0, n]</code>（<code>max(0, i - v)</code> 與 <code>min(n, i + v + 1)</code>），否則半徑很大時會越界。</li><li><code>static</code> 共用陣列跨測資共用記憶體，每筆開頭一定要清零前 <code>n + 1</code> 格。</li></ul>
+    <p class="art-tags"><a href="../index.html#tag%3A%E5%B7%AE%E5%88%86%E9%99%A3%E5%88%97"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>差分陣列</a><a href="../index.html#tag%3A%E5%89%8D%E7%B6%B4%E5%92%8C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>前綴和</a><a href="../index.html#tag%3A%E8%B2%AA%E5%BF%83"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>貪心</a></p>
+    <h2 class="sec" id="code">C++ 解答 <a class="dl" href="../solutions/3964-minimum-lights-to-illuminate-a-road.cpp" download>下載 .cpp</a></h2>
+    <div class="code"><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="0" title="資料量大時會超過時間限制（Time Limit Exceeded）">做法一：暴力逐格塗亮 O(n²)<span class="tle">TLE</span></button><button role="tab" aria-selected="false" data-tab="1" class="best" title="最佳解">做法二：靜態差分陣列 + 前綴和 + 貪心覆蓋 O(n)</button></div><div class="pane" data-pane="0"><div class="pane-bar"><span class="dots"><i></i><i></i><i></i></span><span>C++</span><button class="copy" type="button">複製</button></div><pre><code class="language-cpp">class Solution {
+public:
+    int minLights(vector&lt;int&gt;&amp; lights) {
+        int n = lights.size();
+        vector&lt;bool&gt; lit(n, false);
+        for (int i = 0; i &lt; n; i++) {
+            if (lights[i] == 0) continue;
+            int L = max(0, i - lights[i]);
+            int R = min(n - 1, i + lights[i]);
+            for (int k = L; k &lt;= R; k++) lit[k] = true;
+        }
+        int ans = 0, cover = -1;
+        for (int i = 0; i &lt; n; i++)
+            if (!lit[i] &amp;&amp; i &gt; cover) { ans++; cover = i + 2; }
+        return ans;
+    }
+};
+</code></pre></div><div class="pane" data-pane="1" hidden><div class="pane-bar"><span class="dots"><i></i><i></i><i></i></span><span>C++</span><button class="copy" type="button">複製</button></div><pre><code class="language-cpp">class Solution {
+public:
+    int minLights(vector&lt;int&gt;&amp; lights) {
+        static int diff[100005];
+        int n = lights.size();
+        memset(diff, 0, (n + 1) * sizeof(int));
+        for (int i = 0; i &lt; n; i++) {
+            int v = lights[i];
+            if (v &gt; 0) {
+                diff[max(0, i - v)]++;
+                diff[min(n, i + v + 1)]--;
+            }
+        }
+        int ans = 0, cur = 0, cover = -1;
+        for (int i = 0; i &lt; n; i++) {
+            cur += diff[i];
+            if (cur == 0 &amp;&amp; i &gt; cover) {
+                ans++;
+                cover = i + 2;
+            }
+        }
+        return ans;
+    }
+};
+</code></pre></div></div>
+    <h2 class="sec" id="related">相關題目</h2>
+    <div class="rel"><a href="2256-minimum-average-difference.html"><img src="../assets/img/2256-minimum-average-difference.webp" alt="" loading="lazy"><b>2256. Minimum Average Difference</b><small>最小平均差</small><span><i class="lv medium">Medium</i>前綴和</span></a><a href="1352-product-of-the-last-k-numbers.html"><img src="../assets/img/1352-product-of-the-last-k-numbers.webp" alt="" loading="lazy"><b>1352. Product of the Last K Numbers</b><small>最後 K 個數的乘積</small><span><i class="lv medium">Medium</i>前綴和</span></a><a href="1524-number-of-sub-arrays-with-odd-sum.html"><img src="../assets/img/1524-number-of-sub-arrays-with-odd-sum.webp" alt="" loading="lazy"><b>1524. Number of Sub-arrays With Odd Sum</b><small>和為奇數的子陣列數目</small><span><i class="lv medium">Medium</i>前綴和</span></a><a href="3500-minimum-cost-to-divide-array-into-subarrays.html"><img src="../assets/img/3500-minimum-cost-to-divide-array-into-subarrays.webp" alt="" loading="lazy"><b>3500. Minimum Cost to Divide Array Into Subarrays</b><small>將陣列分割成子陣列的最小成本</small><span><i class="lv hard">Hard</i>前綴和</span></a></div>
+  </article>
+  <nav class="art-nav">
+      <a class="prev" href="3894-traffic-signal-color.html" style="--cover:url('img/3894-traffic-signal-color.webp')"><small><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>上一篇</small><b>3894. Traffic Signal Color</b></a>
+      <span></span>
+    </nav>
+</main>
+</div>
+<footer class="foot">
+  <div>© 2026 每日leetcode · 影片在 <a href="https://www.youtube.com/@nn-leetcode" target="_blank" rel="noopener">YouTube</a> · 原始碼在 <a href="https://github.com/10360555iamnn/leetcode-notes" target="_blank" rel="noopener">GitHub</a></div>
+  <div class="foot-small">版面參考 hugo-theme-reimu（MIT） · 解答使用 C++</div>
+  <div class="foot-small foot-count" id="busuanzi_container_site_pv" style="display:none"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>本站總訪問量 <b id="busuanzi_value_site_pv">–</b> 次<span id="busuanzi_container_site_uv" style="display:none"> · 訪客數 <b id="busuanzi_value_site_uv">–</b> 人</span></div>
+</footer>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<div class="search" id="search" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="搜尋">
+    <div class="search-head"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="search-input" type="search" placeholder="搜尋題號、題名、標籤…（例如 1882、堆積、DP）" autocomplete="off"><button class="icon-btn" id="search-close" type="button" aria-label="關閉"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <ul class="search-results" id="search-results"></ul>
+    <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 選擇</span><span><kbd>Enter</kbd> 開啟</span><span><kbd>Esc</kbd> 關閉</span></div>
+  </div>
+</div>
+<script src="../assets/search-index.js?v=c81d33a3"></script>
+<script src="../assets/site.js?v=c81d33a3"></script>
+</body>
+</html>
