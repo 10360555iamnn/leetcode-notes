@@ -2,7 +2,7 @@
 
 用手寫筆記風格講解 LeetCode，附上重點整理與完整 C++ 解答。
 
-> 目前收錄 **57 支影片** · **62 道題目**（Easy 16 / Medium 32 / Hard 14）
+> 目前收錄 **58 支影片** · **63 道題目**（Easy 16 / Medium 32 / Hard 15）
 
 - **筆記網站**：https://10360555iamnn.github.io/leetcode-notes/
 - **刷題路線**：https://10360555iamnn.github.io/leetcode-notes/roadmap.html
@@ -14,19 +14,20 @@
 
 | 日期 | 題目 | 難度 | 連結 |
 |---|---|---|---|
+| 2026-12-29 | [3530. 有向無環圖中合法拓撲排序的最大利潤](https://10360555iamnn.github.io/leetcode-notes/problems/3530-maximum-profit-from-valid-topological-order-in-dag.html) | Hard | [影片](https://www.youtube.com/watch?v=XASaIhI6Was) · [C++](solutions/3530-maximum-profit-from-valid-topological-order-in-dag.cpp) |
 | 2026-12-28 | [3964. 照亮道路的最少燈泡數](https://10360555iamnn.github.io/leetcode-notes/problems/3964-minimum-lights-to-illuminate-a-road.html) | Medium | [影片](https://www.youtube.com/watch?v=-iBpEdXvFH0) · [C++](solutions/3964-minimum-lights-to-illuminate-a-road.cpp) |
 | 2026-12-27 | [3894. 交通號誌燈的顏色](https://10360555iamnn.github.io/leetcode-notes/problems/3894-traffic-signal-color.html) | Easy | [影片](https://www.youtube.com/watch?v=6n6JGd6aiE8) · [C++](solutions/3894-traffic-signal-color.cpp) |
 | 2026-12-26 | [3842. 切換打開燈泡](https://10360555iamnn.github.io/leetcode-notes/problems/3842-toggle-light-bulbs.html) | Easy | [影片](https://www.youtube.com/watch?v=jDky_86oSjE) · [C++](solutions/3842-toggle-light-bulbs.cpp) |
 | 2026-12-25 | [672. 燈泡開關 II](https://10360555iamnn.github.io/leetcode-notes/problems/0672-bulb-switcher-ii.html) | Medium | [影片](https://www.youtube.com/watch?v=aVPdyn4WVeY) · [C++](solutions/0672-bulb-switcher-ii.cpp) |
-| 2026-12-24 | [319. 燈泡開關](https://10360555iamnn.github.io/leetcode-notes/problems/0319-bulb-switcher.html) | Medium | [影片](https://www.youtube.com/watch?v=w3ORUjSBjdU) · [C++](solutions/0319-bulb-switcher.cpp) |
 
 ## 完整目錄
 
 <details>
-<summary><b>每日一題</b>（52 支）</summary>
+<summary><b>每日一題</b>（53 支）</summary>
 
 | 日期 | 題目 | 難度 | 連結 |
 |---|---|---|---|
+| 2026-12-29 | [3530. 有向無環圖中合法拓撲排序的最大利潤](https://10360555iamnn.github.io/leetcode-notes/problems/3530-maximum-profit-from-valid-topological-order-in-dag.html) | Hard | [影片](https://www.youtube.com/watch?v=XASaIhI6Was) · [C++](solutions/3530-maximum-profit-from-valid-topological-order-in-dag.cpp) |
 | 2026-12-28 | [3964. 照亮道路的最少燈泡數](https://10360555iamnn.github.io/leetcode-notes/problems/3964-minimum-lights-to-illuminate-a-road.html) | Medium | [影片](https://www.youtube.com/watch?v=-iBpEdXvFH0) · [C++](solutions/3964-minimum-lights-to-illuminate-a-road.cpp) |
 | 2026-12-27 | [3894. 交通號誌燈的顏色](https://10360555iamnn.github.io/leetcode-notes/problems/3894-traffic-signal-color.html) | Easy | [影片](https://www.youtube.com/watch?v=6n6JGd6aiE8) · [C++](solutions/3894-traffic-signal-color.cpp) |
 | 2026-12-26 | [3842. 切換打開燈泡](https://10360555iamnn.github.io/leetcode-notes/problems/3842-toggle-light-bulbs.html) | Easy | [影片](https://www.youtube.com/watch?v=jDky_86oSjE) · [C++](solutions/3842-toggle-light-bulbs.cpp) |
