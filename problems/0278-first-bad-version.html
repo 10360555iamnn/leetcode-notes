@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>278. First Bad Version 第一個錯誤的版本 · 每日 LeetCode 筆記</title>
+<meta name="description" content="第一個錯誤的版本：版本狀態呈現「前面全好、後面全壞」的單調性，用二分搜尋每次砍掉一半，最多 31 次就能從 21.4 億個版本中找出第一個壞版本。">
+<link rel="canonical" href="https://10360555iamnn.github.io/leetcode-notes/problems/0278-first-bad-version.html">
+<meta property="og:site_name" content="每日 LeetCode 筆記">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="article">
+<meta property="og:title" content="278. First Bad Version 第一個錯誤的版本 · 每日 LeetCode 筆記">
+<meta property="og:description" content="第一個錯誤的版本：版本狀態呈現「前面全好、後面全壞」的單調性，用二分搜尋每次砍掉一半，最多 31 次就能從 21.4 億個版本中找出第一個壞版本。">
+<meta property="og:url" content="https://10360555iamnn.github.io/leetcode-notes/problems/0278-first-bad-version.html">
+<meta property="og:image" content="https://10360555iamnn.github.io/leetcode-notes/assets/og/0278-first-bad-version.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"278. First Bad Version 第一個錯誤的版本","description":"第一個錯誤的版本：版本狀態呈現「前面全好、後面全壞」的單調性，用二分搜尋每次砍掉一半，最多 31 次就能從 21.4 億個版本中找出第一個壞版本。","inLanguage":"zh-Hant","thumbnailUrl":["https://10360555iamnn.github.io/leetcode-notes/assets/og/0278-first-bad-version.jpg"],"uploadDate":"2027-01-01T00:00:00+08:00","embedUrl":"https://www.youtube.com/embed/om1TDjPcMOo","duration":"PT7M6S","hasPart":[{"@type":"Clip","name":"開場","startOffset":0,"endOffset":24,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0278-first-bad-version.html?t=0"},{"@type":"Clip","name":"題目說明與單調性","startOffset":24,"endOffset":68,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0278-first-bad-version.html?t=24"},{"@type":"Clip","name":"範例一與範例二","startOffset":68,"endOffset":92,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0278-first-bad-version.html?t=68"},{"@type":"Clip","name":"做法一：線性掃描（會超時！）","startOffset":92,"endOffset":115,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0278-first-bad-version.html?t=92"},{"@type":"Clip","name":"做法二：二分搜尋找左邊界","startOffset":115,"endOffset":177,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0278-first-bad-version.html?t=115"},{"@type":"Clip","name":"完整二分搜尋模擬","startOffset":177,"endOffset":222,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0278-first-bad-version.html?t=177"},{"@type":"Clip","name":"邊寫程式邊講解","startOffset":222,"endOffset":267,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0278-first-bad-version.html?t=222"},{"@type":"Clip","name":"程式複習①：三個區塊","startOffset":267,"endOffset":290,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0278-first-bad-version.html?t=267"},{"@type":"Clip","name":"程式複習②：跟著程式走範例一","startOffset":290,"endOffset":323,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0278-first-bad-version.html?t=290"},{"@type":"Clip","name":"複雜度與呼叫次數比較","startOffset":323,"endOffset":345,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0278-first-bad-version.html?t=323"},{"@type":"Clip","name":"二分搜尋三大經典陷阱","startOffset":345,"endOffset":389,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0278-first-bad-version.html?t=345"},{"@type":"Clip","name":"總結 & 相關練習","startOffset":389,"endOffset":426,"url":"https://10360555iamnn.github.io/leetcode-notes/problems/0278-first-bad-version.html?t=389"}]}</script>
+<link rel="icon" href="../assets/img/avatar.jpg" type="image/jpeg">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=aa14d616">
+</head>
+<body data-root="../">
+<header class="nav" id="nav">
+  <a class="nav-brand" href="../index.html"><img src="../assets/img/avatar.jpg" alt="">每日 LeetCode 筆記</a>
+  <nav class="nav-links" id="nav-links">
+    <a href="../index.html" data-nav="home"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>首頁</a>
+    <a href="../roadmap.html" data-nav="roadmap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>刷題路線</a>
+    <a href="../problems.html" data-nav="problems"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>全部題目</a>
+    <div class="nav-drop"><button type="button" id="nav-series" data-nav="series" aria-expanded="false" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>影片系列<svg class="ic caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-sub"><a href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C">經典題<em>1</em></a><a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C">每日一題<em>56</em></a><a href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE">動態規劃刷題單<em>4</em></a></div></div>
+    <a href="../about.html" data-nav="about"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
+  </nav>
+  <div class="nav-tools">
+    <button class="icon-btn" id="search-btn" type="button" aria-label="搜尋（Ctrl+K）"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+    <button class="icon-btn" id="theme-btn" type="button" aria-label="切換深色模式"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+    <a class="icon-btn nav-yt" href="https://www.youtube.com/@nn-leetcode" target="_blank" rel="noopener" aria-label="YouTube 頻道" title="YouTube 頻道"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
+    <button class="icon-btn nav-menu" id="menu-btn" type="button" aria-label="選單" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<section class="banner post-banner" style="--banner:url('img/0278-first-bad-version.webp')">
+  <div class="banner-inner">
+    <h1>278. First Bad Version</h1>
+    <p class="banner-sub">第一個錯誤的版本</p>
+    <div class="art-meta">
+      <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>2027-01-01</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>7 分鐘</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg>2 段程式碼</span><span id="busuanzi_container_page_pv" style="display:none"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="busuanzi_value_page_pv">–</span> 次閱讀</span><span class="lv easy">Easy</span>
+    </div>
+  </div>
+</section>
+<div class="container">
+<aside class="sidebar has-toc"><div class="side-card profile">
+  <img class="avatar" src="../assets/img/avatar.jpg" alt="頭像">
+  <div class="author">每日leetcode</div>
+  <div class="bio">用手寫筆記講解 LeetCode</div>
+  <div class="stats">
+    <a href="../index.html"><span>影片</span><b>61</b></a>
+    <a href="../index.html#categories"><span>系列</span><b>3</b></a>
+    <a href="../problems.html"><span>題目</span><b>66</b></a>
+  </div>
+  <div class="social">
+    <a href="https://www.youtube.com/@nn-leetcode" target="_blank" rel="noopener" aria-label="YouTube"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
+    <a href="https://github.com/10360555iamnn/leetcode-notes" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.8 2.8 5.8 3.1 5.8 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  </div>
+  <nav class="side-nav">
+    <a class="" href="../index.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>首頁</a>
+    <a class="" href="../index.html#%E7%B6%93%E5%85%B8%E9%A1%8C" data-series-link="經典題"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>經典題<em>1</em></a>
+    <a class="on" href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C" data-series-link="每日一題"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題<em>56</em></a>
+    <a class="" href="../index.html#%E5%8B%95%E6%85%8B%E8%A6%8F%E5%8A%83%E5%88%B7%E9%A1%8C%E5%96%AE" data-series-link="動態規劃刷題單"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>動態規劃刷題單<em>4</em></a>
+    <a class="" href="../roadmap.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>刷題路線<em>10</em></a>
+    <a class="" href="../problems.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>全部題目<em>66</em></a>
+    <a class="" href="../about.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>關於</a>
+  </nav>
+</div>
+<div class="side-card widget toc">
+  <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>目錄</h3>
+  <ol><li><a href="#video">講解影片</a></li><li><a href="#chapters">影片章節</a></li><li><a href="#notes">重點整理</a></li><li><a href="#code">C++ 解答</a></li><li class="sub"><a href="#code" data-goto-tab="0">做法一：線性掃描 O(n)</a></li><li class="sub"><a href="#code" data-goto-tab="1">做法二：二分搜尋找左邊界 O(log n)</a></li><li><a href="#related">相關題目</a></li></ol>
+</div>
+</aside>
+<main class="main with-toc">
+  <nav class="toc-m" aria-label="目錄"><a href="#video">講解影片</a><a href="#chapters">影片章節</a><a href="#notes">重點整理</a><a href="#code">C++ 解答</a><a href="#related">相關題目</a></nav>
+  <article class="article">
+    <p class="art-cat"><a href="../index.html#%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A1%8C"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>每日一題</a></p>
+    <h2 class="sec" id="video">講解影片</h2>
+    <div class="video"><iframe id="player" src="https://www.youtube-nocookie.com/embed/om1TDjPcMOo" title="278. First Bad Version" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    <p class="art-links"><a class="btn lc" href="https://leetcode.com/problems/first-bad-version/" target="_blank" rel="noopener">LeetCode 278 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a><a class="btn yt" href="https://www.youtube.com/watch?v=om1TDjPcMOo" target="_blank" rel="noopener">在 YouTube 觀看 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></p>
+    <details class="chaps" id="chapters" open><summary>影片章節</summary>
+      <ol><li><a href="https://www.youtube.com/watch?v=om1TDjPcMOo&amp;t=0s" data-t="0" target="_blank" rel="noopener"><time>0:00</time><span>開場</span></a></li><li><a href="https://www.youtube.com/watch?v=om1TDjPcMOo&amp;t=24s" data-t="24" target="_blank" rel="noopener"><time>0:24</time><span>題目說明與單調性</span></a></li><li><a href="https://www.youtube.com/watch?v=om1TDjPcMOo&amp;t=68s" data-t="68" target="_blank" rel="noopener"><time>1:08</time><span>範例一與範例二</span></a></li><li><a href="https://www.youtube.com/watch?v=om1TDjPcMOo&amp;t=92s" data-t="92" target="_blank" rel="noopener"><time>1:32</time><span>做法一：線性掃描（會超時！）</span></a></li><li><a href="https://www.youtube.com/watch?v=om1TDjPcMOo&amp;t=115s" data-t="115" target="_blank" rel="noopener"><time>1:55</time><span>做法二：二分搜尋找左邊界</span></a></li><li><a href="https://www.youtube.com/watch?v=om1TDjPcMOo&amp;t=177s" data-t="177" target="_blank" rel="noopener"><time>2:57</time><span>完整二分搜尋模擬</span></a></li><li><a href="https://www.youtube.com/watch?v=om1TDjPcMOo&amp;t=222s" data-t="222" target="_blank" rel="noopener"><time>3:42</time><span>邊寫程式邊講解</span></a></li><li><a href="https://www.youtube.com/watch?v=om1TDjPcMOo&amp;t=267s" data-t="267" target="_blank" rel="noopener"><time>4:27</time><span>程式複習①：三個區塊</span></a></li><li><a href="https://www.youtube.com/watch?v=om1TDjPcMOo&amp;t=290s" data-t="290" target="_blank" rel="noopener"><time>4:50</time><span>程式複習②：跟著程式走範例一</span></a></li><li><a href="https://www.youtube.com/watch?v=om1TDjPcMOo&amp;t=323s" data-t="323" target="_blank" rel="noopener"><time>5:23</time><span>複雜度與呼叫次數比較</span></a></li><li><a href="https://www.youtube.com/watch?v=om1TDjPcMOo&amp;t=345s" data-t="345" target="_blank" rel="noopener"><time>5:45</time><span>二分搜尋三大經典陷阱</span></a></li><li><a href="https://www.youtube.com/watch?v=om1TDjPcMOo&amp;t=389s" data-t="389" target="_blank" rel="noopener"><time>6:29</time><span>總結 &amp; 相關練習</span></a></li></ol>
+    </details><script>if(matchMedia('(max-width:767px)').matches)document.getElementById('chapters').open=false</script>
+    <div class="prog"><div class="prog-head"><b>學習紀錄</b></div>
+      <div class="prog-row"><a href="https://leetcode.com/problems/first-bad-version/" target="_blank" rel="noopener">278. First Bad Version <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a><button type="button" data-prog="278" data-set="done" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>已完成</button><button type="button" data-prog="278" data-set="review" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v5h-5"/></svg>要複習</button></div>
+    </div>
+    <h2 class="sec" id="notes">重點整理</h2>
+    <div class="note-idea"><b>核心想法</b><p>版本狀態呈現「前面全好、後面全壞」的單調性，用二分搜尋每次砍掉一半，最多 31 次就能從 21.4 億個版本中找出第一個壞版本。</p></div>
+    <h3 class="note-h">步驟</h3>
+    <ol class="note-steps"><li>設定搜尋區間 <code>left = 1, right = n</code>，迴圈條件寫嚴格小於 <code>while (left &lt; right)</code>。</li><li>用防溢位寫法算中點：<code>mid = left + (right - left) / 2</code>。</li><li>若 <code>isBadVersion(mid)</code> 為真，答案是 <code>mid</code> 或在其左邊，縮右界 <code>right = mid</code>（保留 <code>mid</code>）；否則左半全好，推左界 <code>left = mid + 1</code>。</li><li>跳出迴圈時 <code>left == right</code> 只剩唯一一格，直接回傳 <code>left</code>。</li></ol>
+    <h3 class="note-h">複雜度</h3>
+    <div class="note-cx"><table><thead><tr><th>做法</th><th>時間</th><th>空間</th></tr></thead><tbody><tr><td>線性掃描</td><td>O(n)</td><td>O(1)</td></tr><tr><td>二分搜尋找左邊界</td><td>O(log n)</td><td>O(1)</td></tr></tbody></table></div>
+    <p class="note-sub">n 最大達 2^31 − 1（約 21.4 億），二分搜尋最多只需要呼叫 31 次 API</p>
+    <h3 class="note-h">易錯點</h3>
+    <ul class="note-pits"><li>算中點千萬別寫 <code>(left + right) / 2</code>，兩個十幾億相加會整數溢位，一定要寫 <code>left + (right - left) / 2</code>。</li><li><code>while (left &lt;= right)</code> 搭配 <code>right = mid</code> 會在左右碰頭時進入無窮迴圈，一定要用 <code>left &lt; right</code>。</li><li>看到 <code>mid</code> 壞了不能寫 <code>right = mid - 1</code>，因為 <code>mid</code> 本身可能就是第一個壞版本。</li></ul>
+    <p class="art-tags"><a href="../index.html#tag%3A%E4%BA%8C%E5%88%86%E6%90%9C%E5%B0%8B"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>二分搜尋</a></p>
+    <h2 class="sec" id="code">C++ 解答 <a class="dl" href="../solutions/0278-first-bad-version.cpp" download>下載 .cpp</a></h2>
+    <div class="code"><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="0" title="資料量大時會超過時間限制（Time Limit Exceeded）">做法一：線性掃描 O(n)<span class="tle">TLE</span></button><button role="tab" aria-selected="false" data-tab="1" class="best" title="最佳解">做法二：二分搜尋找左邊界 O(log n)</button></div><div class="pane" data-pane="0"><div class="pane-bar"><span class="dots"><i></i><i></i><i></i></span><span>C++</span><button class="copy" type="button">複製</button></div><pre><code class="language-cpp">class Solution {
+public:
+    int firstBadVersion(int n) {
+        for (int i = 1; i &lt;= n; ++i) {
+            if (isBadVersion(i)) {
+                return i;
+            }
+        }
+        return n;
+    }
+};
+</code></pre></div><div class="pane" data-pane="1" hidden><div class="pane-bar"><span class="dots"><i></i><i></i><i></i></span><span>C++</span><button class="copy" type="button">複製</button></div><pre><code class="language-cpp">class Solution {
+public:
+    int firstBadVersion(int n) {
+        int left = 1, right = n;
+        while (left &lt; right) {
+            int mid = left + (right - left) / 2;
+            if (isBadVersion(mid)) {
+                right = mid;
+            } else {
+                left = mid + 1;
+            }
+        }
+        return left;
+    }
+};
+</code></pre></div></div>
+    <h2 class="sec" id="related">相關題目</h2>
+    <div class="rel"><a href="1201-ugly-number-iii.html"><img src="../assets/img/1201-ugly-number-iii.webp" alt="" loading="lazy"><b>1201. Ugly Number III</b><small>醜數 III</small><span><i class="lv medium">Medium</i>二分搜尋</span></a><a href="3934-smallest-unique-subarray.html"><img src="../assets/img/3934-smallest-unique-subarray.webp" alt="" loading="lazy"><b>3934. Smallest Unique Subarray</b><small>最短唯一子陣列</small><span><i class="lv hard">Hard</i>二分搜尋</span></a></div>
+  </article>
+  <nav class="art-nav">
+      <a class="prev" href="1791-find-center-of-star-graph.html" style="--cover:url('img/1791-find-center-of-star-graph.webp')"><small><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>上一篇</small><b>1791. Find Center of Star Graph</b></a>
+      <span></span>
+    </nav>
+</main>
+</div>
+<footer class="foot">
+  <div>© 2026 每日leetcode · 影片在 <a href="https://www.youtube.com/@nn-leetcode" target="_blank" rel="noopener">YouTube</a> · 原始碼在 <a href="https://github.com/10360555iamnn/leetcode-notes" target="_blank" rel="noopener">GitHub</a></div>
+  <div class="foot-small">版面參考 hugo-theme-reimu（MIT） · 解答使用 C++</div>
+  <div class="foot-small foot-count" id="busuanzi_container_site_pv" style="display:none"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>本站總訪問量 <b id="busuanzi_value_site_pv">–</b> 次<span id="busuanzi_container_site_uv" style="display:none"> · 訪客數 <b id="busuanzi_value_site_uv">–</b> 人</span></div>
+</footer>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<div class="search" id="search" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="搜尋">
+    <div class="search-head"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="search-input" type="search" placeholder="搜尋題號、題名、標籤…（例如 1882、堆積、DP）" autocomplete="off"><button class="icon-btn" id="search-close" type="button" aria-label="關閉"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <ul class="search-results" id="search-results"></ul>
+    <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 選擇</span><span><kbd>Enter</kbd> 開啟</span><span><kbd>Esc</kbd> 關閉</span></div>
+  </div>
+</div>
+<script src="../assets/search-index.js?v=aa14d616"></script>
+<script src="../assets/site.js?v=aa14d616"></script>
+</body>
+</html>
