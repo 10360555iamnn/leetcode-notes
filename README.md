@@ -2,7 +2,7 @@
 
 用手寫筆記風格講解 LeetCode，附上重點整理與完整 C++ 解答。
 
-> 目前收錄 **62 支影片** · **67 道題目**（Easy 20 / Medium 32 / Hard 15）
+> 目前收錄 **63 支影片** · **68 道題目**（Easy 21 / Medium 32 / Hard 15）
 
 - **筆記網站**：https://10360555iamnn.github.io/leetcode-notes/
 - **刷題路線**：https://10360555iamnn.github.io/leetcode-notes/roadmap.html
@@ -14,19 +14,20 @@
 
 | 日期 | 題目 | 難度 | 連結 |
 |---|---|---|---|
+| 2027-01-03 | [414. 第三大的數](https://10360555iamnn.github.io/leetcode-notes/problems/0414-third-maximum-number.html) | Easy | [影片](https://www.youtube.com/watch?v=llk7SfX6G7k) · [C++](solutions/0414-third-maximum-number.cpp) |
 | 2027-01-02 | [1796. 字串中第二大的數字](https://10360555iamnn.github.io/leetcode-notes/problems/1796-second-largest-digit-in-a-string.html) | Easy | [影片](https://www.youtube.com/watch?v=o-XrO8TNn2A) · [C++](solutions/1796-second-largest-digit-in-a-string.cpp) |
 | 2027-01-01 | [278. 第一個錯誤的版本](https://10360555iamnn.github.io/leetcode-notes/problems/0278-first-bad-version.html) | Easy | [影片](https://www.youtube.com/watch?v=om1TDjPcMOo) · [C++](solutions/0278-first-bad-version.cpp) |
 | 2026-12-31 | [1791. 找出星型圖的中心節點](https://10360555iamnn.github.io/leetcode-notes/problems/1791-find-center-of-star-graph.html) | Easy | [影片](https://www.youtube.com/watch?v=xjR0G-uZWx8) · [C++](solutions/1791-find-center-of-star-graph.cpp) |
 | 2026-12-30 | [2053. 陣列中第 K 個獨一無二的字串](https://10360555iamnn.github.io/leetcode-notes/problems/2053-kth-distinct-string-in-an-array.html) | Easy | [影片](https://www.youtube.com/watch?v=4zKhLpJBW7Q) · [C++](solutions/2053-kth-distinct-string-in-an-array.cpp) |
-| 2026-12-29 | [3530. 有向無環圖中合法拓撲排序的最大利潤](https://10360555iamnn.github.io/leetcode-notes/problems/3530-maximum-profit-from-valid-topological-order-in-dag.html) | Hard | [影片](https://www.youtube.com/watch?v=XASaIhI6Was) · [C++](solutions/3530-maximum-profit-from-valid-topological-order-in-dag.cpp) |
 
 ## 完整目錄
 
 <details>
-<summary><b>每日一題</b>（57 支）</summary>
+<summary><b>每日一題</b>（58 支）</summary>
 
 | 日期 | 題目 | 難度 | 連結 |
 |---|---|---|---|
+| 2027-01-03 | [414. 第三大的數](https://10360555iamnn.github.io/leetcode-notes/problems/0414-third-maximum-number.html) | Easy | [影片](https://www.youtube.com/watch?v=llk7SfX6G7k) · [C++](solutions/0414-third-maximum-number.cpp) |
 | 2027-01-02 | [1796. 字串中第二大的數字](https://10360555iamnn.github.io/leetcode-notes/problems/1796-second-largest-digit-in-a-string.html) | Easy | [影片](https://www.youtube.com/watch?v=o-XrO8TNn2A) · [C++](solutions/1796-second-largest-digit-in-a-string.cpp) |
 | 2027-01-01 | [278. 第一個錯誤的版本](https://10360555iamnn.github.io/leetcode-notes/problems/0278-first-bad-version.html) | Easy | [影片](https://www.youtube.com/watch?v=om1TDjPcMOo) · [C++](solutions/0278-first-bad-version.cpp) |
 | 2026-12-31 | [1791. 找出星型圖的中心節點](https://10360555iamnn.github.io/leetcode-notes/problems/1791-find-center-of-star-graph.html) | Easy | [影片](https://www.youtube.com/watch?v=xjR0G-uZWx8) · [C++](solutions/1791-find-center-of-star-graph.cpp) |
